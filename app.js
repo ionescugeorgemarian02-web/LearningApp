@@ -1,4 +1,4 @@
-import {blankState,validateState,validateCatalog,metrics,dayKey,dueCards,scheduleReview,shuffle} from './core.js';
+import {topics,goals,blankState,validateState,validateCatalog,metrics,dayKey,dueCards,scheduleReview,shuffle} from './core.js';
 import {readState,writeState,readCatalog,saveCatalog,clearCatalog,parseFile,downloadJSON} from './storage.js';
 const $=s=>document.querySelector(s),root=$('#main');
 const initial=readState();let state=initial.state, catalog=validateCatalog({version:1,modules:[],sources:[],lessons:[],cards:[]}), bundled=catalog, ready=false, libraryError='', timerStart=null,timerAccum=0, toastId, lessonSession=null, reviewId=null,revealed=false;
@@ -27,8 +27,65 @@ function buildNav(){for(const id of ['desktop-nav','mobile-nav']){const node=doc
 function stat(label,value,i){return card(icon(i),el('strong','stat',String(value)),el('small','',label));}
 function progressBar(n){const bar=box('bar',el('span'));bar.firstChild.style.width=Math.max(0,Math.min(100,n))+'%';return bar;}
 function libraryEmpty(){return empty(ready?'Biblioteca este pregătită':'Se încarcă biblioteca',ready?'Nu există lecții publicate. Conținutul va fi adăugat după audit. Poți importa un pachet valid din setări.':'Verificăm conținutul disponibil pe dispozitiv.',ready?link('Gestionează biblioteca','settings'):null);}
-function home(){const m=metrics(state),p=Math.round(m.todaySeconds/(state.goal*60)*100),done=catalog.lessons.filter(l=>state.completed.some(x=>x.id===l.id)).length;const ring=box('ring',box('ring-inner',el('strong','',Math.min(p,100)+'%'),el('small','','Obiectiv zilnic')));ring.style.setProperty('--percent',Math.min(p,100)+'%');ring.setAttribute('role','img');ring.setAttribute('aria-label','Obiectiv zilnic '+p+' la sută');
-root.append(heading('Academia personală','Construiește-ți competențele.','Un spațiu de studiu, practică și reflecție, în ritmul tău.'),box('hero',box('',el('span','eyebrow','FOCUS / ASTĂZI'),el('h2','','Antrenamentul tău începe aici'),el('p','',Math.floor(m.todaySeconds/60)+' din '+state.goal+' minute de concentrare înregistrate.'),link('Începe o sesiune','train','')),ring),box('stats',stat('Zile consecutive',m.streak,'train'),stat('Lecții parcurse',done,'check'),stat('Minute studiate',Math.floor(m.totalSeconds/60),'clock')),box('section-title',el('h2','','Traseul tău')),catalog.lessons.length?moduleCards(catalog.modules.slice(0,4)):libraryEmpty(),box('grid two',card(icon('journal'),el('h3','','Jurnal de reflecție'),el('p','','Documentează deciziile și observațiile tale.'),link('Deschide jurnalul','journal')),card(icon('progress'),el('h3','','Analiza progresului'),el('p','','Urmărește efortul real, fără punctaje inventate.'),link('Vezi progresul','progress'))));}
+function recommendedModules() {
+  const match = module => state.topics.some(topic =>
+    (module.topic || module.title).toLocaleLowerCase('ro').includes(topic.toLocaleLowerCase('ro')));
+  return [...catalog.modules].sort((a, b) => Number(match(b)) - Number(match(a)));
+}
+
+function onboarding() {
+  const dialog = el('dialog', 'onboarding');
+  const title = el('h2', '', 'Configurează planul tău');
+  title.id = 'onboarding-title';
+  dialog.setAttribute('aria-labelledby', title.id);
+  dialog.addEventListener('cancel', event => event.preventDefault());
+
+  const form = el('form');
+  const time = el('fieldset');
+  time.append(el('legend', '', 'Câte minute pe zi vrei să înveți?'));
+  for (const minutes of [...new Set([10, 20, 30, state.goal])].sort((a, b) => a - b)) {
+    const input = el('input');
+    input.type = 'radio';
+    input.name = 'goal';
+    input.value = minutes;
+    input.checked = state.goal === minutes;
+    const label = el('label', 'choice');
+    label.append(input, document.createTextNode(minutes + ' minute'));
+    time.append(label);
+  }
+
+  const interests = el('fieldset');
+  interests.append(el('legend', '', 'Domenii de interes (opțional)'));
+  for (const topic of topics) {
+    const input = el('input');
+    input.type = 'checkbox';
+    input.name = 'topics';
+    input.value = topic;
+    const label = el('label', 'choice');
+    label.append(input, document.createTextNode(topic));
+    interests.append(label);
+  }
+
+  const submit = el('button', 'btn', 'Salvează planul');
+  form.append(time, interests, submit);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    if (!commit({...state, onboardDone: true, goal: Number(data.get('goal')), topics: data.getAll('topics')})) return;
+    dialog.close();
+    dialog.remove();
+    render();
+    root.focus();
+  });
+  dialog.append(title, form);
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
+function home(){const recommended = recommendedModules();
+const firstLesson = recommended.map(module => catalog.lessons.find(lesson => lesson.moduleId === module.id)).find(Boolean);
+const m=metrics(state),p=Math.round(m.todaySeconds/(state.goal*60)*100),done=catalog.lessons.filter(l=>state.completed.some(x=>x.id===l.id)).length;const ring=box('ring',box('ring-inner',el('strong','',Math.min(p,100)+'%'),el('small','','Obiectiv zilnic')));ring.style.setProperty('--percent',Math.min(p,100)+'%');ring.setAttribute('role','img');ring.setAttribute('aria-label','Obiectiv zilnic '+p+' la sută');
+root.append(heading('Astăzi','Bun venit la LearningApp!', state.topics.length ? 'Interese: ' + state.topics.join(', ') : 'Obiectiv: ' + state.goal + ' min/zi.'),box('hero',box('',el('span','eyebrow','FOCUS / ASTĂZI'),el('h2','','Antrenamentul tău începe aici'),el('p','',Math.floor(m.todaySeconds/60)+' din '+state.goal+' minute de concentrare înregistrate.'),link('Începe sesiune', firstLesson ? 'lesson/' + firstLesson.id : 'train','')),ring),box('stats',stat('Zile consecutive',m.streak,'train'),stat('Lecții parcurse',done,'check'),stat('Minute studiate',Math.floor(m.totalSeconds/60),'clock')),card(el('h2','','Progres competențe'),el('p','','Progresul va apărea după exercițiile de evaluare.')),box('section-title',el('h2','','Traseul tău')),catalog.lessons.length?moduleCards(recommended.slice(0,4)):libraryEmpty(),box('grid two',card(icon('journal'),el('h3','','Jurnal de reflecție'),el('p','','Documentează deciziile și observațiile tale.'),link('Deschide jurnalul','journal')),card(icon('progress'),el('h3','','Analiza progresului'),el('p','','Urmărește efortul real, fără punctaje inventate.'),link('Vezi progresul','progress'))));}
 function moduleCards(modules){const grid=box('grid two');for(const m of modules){const ls=catalog.lessons.filter(l=>l.moduleId===m.id),done=ls.filter(l=>state.completed.some(x=>x.id===l.id)).length;const d=card(icon('library'),el('h3','',m.title),el('p','',m.description),el('small','',done+' / '+ls.length+' lecții'),progressBar(ls.length?done/ls.length*100:0));for(const l of ls)d.append(link((state.completed.some(x=>x.id===l.id)?'✓ ':'')+l.title,'lesson/'+l.id));grid.append(d);}return grid;}
 function library(){root.append(heading('Bibliotecă','Cursuri și surse','Materialele sunt afișate numai când există un catalog valid.'),box('stats',stat('Module',catalog.modules.length,'library'),stat('Lecții',catalog.lessons.length,'check'),stat('Surse',catalog.sources.length,'library')));if(!catalog.modules.length){root.append(libraryEmpty());return;}const search=el('input');search.type='search';search.placeholder='Caută un curs sau o lecție';search.setAttribute('aria-label','Caută în bibliotecă');const results=box('');function filter(){const q=search.value.toLocaleLowerCase('ro').trim();const rows=catalog.modules.filter(m=>(m.title+' '+m.description).toLocaleLowerCase('ro').includes(q)||catalog.lessons.some(l=>l.moduleId===m.id&&l.title.toLocaleLowerCase('ro').includes(q)));results.replaceChildren(rows.length?moduleCards(rows):empty('Niciun rezultat','Schimbă termenul căutat.'));}search.addEventListener('input',filter);filter();root.append(search,results,el('h2','','Surse bibliografice'));for(const s of catalog.sources){const d=card(el('h3','',s.title),el('p','',s.author),el('small','','Licență: '+s.license));if(s.url){const a=el('a','','Deschide sursa');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';d.append(a);}root.append(d);}}
 function seconds(){return Math.min(86400,Math.floor((timerAccum+(timerStart===null?0:Date.now()-timerStart))/1000));}
@@ -37,7 +94,7 @@ function train(){const t=el('div','timer','00:00');t.id='timer';root.append(head
 function journal(){const input=el('textarea');input.id='journal-input';input.maxLength=10000;input.placeholder='Ce am observat? Ce aș face diferit?';const label=el('label','','Reflecția ta');label.htmlFor=input.id;root.append(heading('Reflecție','Jurnal personal','Intrările rămân pe dispozitivul tău. Evită datele sensibile despre alte persoane.'),card(box('field',label,input),btn('Salvează reflecția',()=>{const value=input.value.trim();if(!value){notify('Scrie mai întâi o reflecție.');return;}if(commit({...state,journal:[{id:crypto.randomUUID(),at:new Date().toISOString(),text:value},...state.journal]})){render();notify('Reflecție salvată.');}})));if(!state.journal.length)root.append(empty('Jurnalul este gol','Prima ta reflecție va apărea aici.'));for(const entry of state.journal)root.append(card(el('small','',new Date(entry.at).toLocaleString('ro-RO')),el('p','journal-text',entry.text),btn('Șterge',()=>{if(confirm('Ștergi această reflecție?')&&commit({...state,journal:state.journal.filter(x=>x.id!==entry.id)}))render();},'danger')));}
 function progress(){const m=metrics(state);const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push({date:d,seconds:state.sessions.filter(s=>dayKey(s.at)===dayKey(d)).reduce((a,s)=>a+s.seconds,0)});}const max=Math.max(state.goal*60,...days.map(d=>d.seconds));const week=box('week');for(const d of days){const bar=box('week-track',el('span'));bar.firstChild.style.height=d.seconds/max*100+'%';week.append(box('week-day',el('span','',Math.floor(d.seconds/60)+'m'),bar,el('span','',d.date.toLocaleDateString('ro-RO',{weekday:'short'}))));}root.append(heading('Statistici','Progresul tău','Indicatori calculați exclusiv din activitatea înregistrată.'),box('stats',stat('Minute totale',Math.floor(m.totalSeconds/60),'clock'),stat('Sesiuni',state.sessions.length,'train'),stat('Reflecții',state.journal.length,'journal')),card(el('h2','','Ultimele 7 zile'),week,el('p','','Minute de concentrare salvate; nu reprezintă o măsură a competenței.')),card(el('h2','','Activitate recentă'),...(state.sessions.length?[...state.sessions].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,10).map(s=>el('p','',new Date(s.at).toLocaleString('ro-RO')+' · '+Math.floor(s.seconds/60)+' min '+s.seconds%60+' sec')):[el('p','','Nu există sesiuni salvate.')])))}
 function fileField(label,fn){const i=el('input');i.type='file';i.accept='.json,application/json';i.setAttribute('aria-label',label);i.addEventListener('change',async()=>{i.disabled=true;try{const v=await parseFile(i.files[0]);await fn(v);}catch(e){notify(e.message||'Import eșuat.');}finally{i.value='';i.disabled=false;}});return box('field',el('span','',label),i);}
-function settings(){const themes=box('grid');for(const [id,n] of Object.entries(themeNames)){const b=btn(n,()=>{if(commit({...state,theme:id}))render();},'secondary theme-choice');b.setAttribute('aria-pressed',String(state.theme===id));themes.append(b);}const goal=el('select');goal.id='daily-goal';for(const n of [15,20,30,45,60]){const o=el('option','',n+' minute');o.value=String(n);goal.append(o);}goal.value=String(state.goal);goal.addEventListener('change',()=>{if(commit({...state,goal:Number(goal.value)}))notify('Obiectiv actualizat.');});const label=el('label','','Obiectiv zilnic');label.htmlFor=goal.id;
+function settings(){const themes=box('grid');for(const [id,n] of Object.entries(themeNames)){const b=btn(n,()=>{if(commit({...state,theme:id}))render();},'secondary theme-choice');b.setAttribute('aria-pressed',String(state.theme===id));themes.append(b);}const goal=el('select');goal.id='daily-goal';for(const n of goals){const o=el('option','',n+' minute');o.value=String(n);goal.append(o);}goal.value=String(state.goal);goal.addEventListener('change',()=>{if(commit({...state,goal:Number(goal.value)}))notify('Obiectiv actualizat.');});const label=el('label','','Obiectiv zilnic');label.htmlFor=goal.id;
 root.append(heading('Preferințe','Configurează academia','Date locale, accesibilitate și control asupra conținutului.'),card(el('h2','','Aspect'),themes,box('field',label,goal)),card(el('h2','','Bibliotecă locală'),el('p','','Importă numai un pachet normalizat, verificat. Importul înlocuiește biblioteca locală, nu publică nimic pe internet.'),fileField('Import catalog JSON',async v=>{validateCatalog(v);if(!confirm('Înlocuiești catalogul local? Progresul rămâne separat.'))return;await saveCatalog(v);catalog=v;lessonSession=null;render();notify('Catalog importat.');}),box('actions',btn('Export catalog',()=>downloadJSON(catalog,'learningapp-catalog.json'),'secondary'),btn('Elimină catalogul local',async()=>{if(!confirm('Elimini catalogul importat?'))return;try{await clearCatalog();catalog=bundled;lessonSession=null;render();notify('Catalog local eliminat.');}catch(e){notify(e.message);}},'secondary'))),card(el('h2','','Backup și confidențialitate'),el('p','','Progresul și jurnalul se păstrează în browser. Exportă o copie înainte de a șterge datele sau de a schimba dispozitivul.'),btn('Exportă progresul',()=>downloadJSON(state,'learningapp-progress.json')),fileField('Restaurează progres JSON',async v=>{const next=validateState(v);if(confirm('Înlocuiești progresul curent cu backup-ul?')&&commit(next)){render();notify('Backup restaurat.');}}),btn('Șterge progresul local',()=>{if(confirm('Ștergi definitiv progresul și jurnalul local?')&&commit({...blankState(),theme:state.theme,goal:state.goal})){render();notify('Progres resetat.');}},'danger')),card(el('h2','','Instalare pe telefon'),el('p','','În Safari: Partajare → Adaugă pe ecranul principal. În Chrome: meniul browserului → Instalează aplicația / Adaugă pe ecranul principal, dacă opțiunea este disponibilă.'),el('small','','Necesită HTTPS. Disponibilitatea offline depinde de stocarea browserului și de încărcarea inițială.')));}
 function lesson(id){const l=catalog.lessons.find(x=>x.id===id);if(!l){root.append(empty('Lecție indisponibilă','Lecția nu există în catalogul activ.',link('Bibliotecă','library')));return;}if(lessonSession?.id!==id)lessonSession={id,answers:new Map(),options:l.questions.map(q=>shuffle(q.options))};const session=lessonSession;root.append(heading('Lecție',l.title,l.minutes+' minute estimate'),link('Înapoi la bibliotecă','library'));for(const s of l.sections)root.append(card(el('h2','',s.heading),el('p','lesson-text',s.text)));for(const [i,q] of l.questions.entries()){const d=card(el('h3','',q.prompt));const chosen=session.answers.get(i);for(const [j,o] of session.options[i].entries()){const b=btn(o.text,()=>{session.answers.set(i,j);render();},'option');b.setAttribute('aria-pressed',String(chosen===j));b.disabled=chosen!==undefined;d.append(b);}if(chosen!==undefined){const o=session.options[i][chosen];d.append(el('p','notice',(o.correct?'Corect. ':'De revizuit. ')+o.feedback));}root.append(d);}const refs=card(el('h2','','Referințe'));for(const r of l.references){const s=catalog.sources.find(x=>x.id===r.sourceId);refs.append(el('p','',s.author+' — '+s.title+' · '+r.locator));}root.append(refs);const all=session.answers.size===l.questions.length;const mark=btn(state.completed.some(x=>x.id===id)?'Parcursă':'Marchează ca parcursă',()=>{if(commit({...state,completed:[...state.completed,{id,at:new Date().toISOString()}]})){render();notify('Lecție înregistrată.');}});mark.disabled=!all||state.completed.some(x=>x.id===id);root.append(mark);if(l.questions.length)root.append(btn('Reia întrebările',()=>{lessonSession=null;render();},'secondary'));}
 function profile() {
@@ -53,6 +110,6 @@ document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();
 applyTheme();$('#date-label').textContent=new Date().toLocaleDateString('ro-RO',{weekday:'long',day:'numeric',month:'long'});$('#theme-shortcut').addEventListener('click',() => {
   const names = Object.keys(themeNames);
   if (commit({...state, theme: names[(names.indexOf(state.theme) + 1) % names.length]}) && route() === 'settings') render();
-});window.addEventListener('online',connectivity);window.addEventListener('offline',connectivity);window.addEventListener('hashchange',()=>{render();root.focus();window.scrollTo(0,0);});setInterval(updateClock,250);connectivity();render();if(initial.warning)notify(initial.warning);
+});window.addEventListener('online',connectivity);window.addEventListener('offline',connectivity);window.addEventListener('hashchange',()=>{render();root.focus();window.scrollTo(0,0);});setInterval(updateClock,250);connectivity();render();if(initial.warning)notify(initial.warning);if(!state.onboardDone)onboarding();
 (async()=>{try{const r=await fetch('./content/catalog.json');if(!r.ok)throw Error('Catalogul implicit nu a putut fi încărcat.');bundled=validateCatalog(await r.json());catalog=bundled;}catch(e){libraryError=e.message;}try{const local=await readCatalog();if(local){catalog=local;libraryError='';}}catch(e){libraryError='Stocarea bibliotecii locale indisponibilă: '+e.message;}ready=true;render();})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>notify('Modul offline nu a putut fi activat.'));

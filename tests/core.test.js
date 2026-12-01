@@ -6,3 +6,11 @@ test('state roundtrip',()=>assert.deepEqual(validateState(blankState()),blankSta
 test('metrics start at zero',()=>assert.deepEqual(metrics(blankState()),{todaySeconds:0,totalSeconds:0,streak:0,completed:0}));
 test('review bounds',()=>{assert.equal(scheduleReview('x',null,'again',0).due,new Date(600000).toISOString());assert.equal(scheduleReview('x',{step:6},'easy',0).step,6);});
 test('shuffle preserves input',()=>{const a=[1,2,3];assert.deepEqual(shuffle(a,()=>0),[2,3,1]);assert.deepEqual(a,[1,2,3]);});
+
+test('onboarding preferences survive validation and legacy state is upgraded', () => {
+  const legacy = {version:1,theme:'midnight',goal:45,journal:[],sessions:[],completed:[],reviews:[]};
+  assert.deepEqual(validateState(legacy), {...blankState(),goal:45});
+  const personalized = {...blankState(),goal:10,onboardDone:true,topics:['Negociere']};
+  assert.deepEqual(validateState(personalized), personalized);
+  assert.throws(() => validateState({...personalized,topics:['Necunoscut']}));
+});

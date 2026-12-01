@@ -29,3 +29,18 @@ main { padding-inline: max(var(--space-16), env(safe-area-inset-left)) max(var(-
   .topbar { flex-wrap: wrap; }
   .mobile-brand .logo { display: none; }
 }
+
+.onboarding {
+  width: min(38rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+.onboarding::backdrop { background: rgb(0 0 0 / 75%); }
+.onboarding form { display: grid; gap: var(--space-16); margin-top: var(--space-16); }
+fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 12px; }
+.choice { display: flex; gap: var(--space-8); align-items: center; min-height: var(--target); }
+.choice input { width: 1.15rem; min-height: 0; height: 1.15rem; margin: 0; accent-color: var(--accent); }
