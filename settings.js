@@ -86,7 +86,5 @@ export function renderSettings({root, el, btn, card, box, heading, state, themeN
           restore(await deleteData(), true);
           notify('Datele locale au fost șterse.');
         } catch (error) { report(error); }
-      }, 'danger')),
-    card(el('h2', '', 'Instalare pe telefon'),
-      el('p', '', 'În Safari: Partajare → Adaugă pe ecranul principal. În Chrome: meniul browserului → Instalează aplicația, dacă opțiunea este disponibilă.')));
+      }, 'danger')));
 }
