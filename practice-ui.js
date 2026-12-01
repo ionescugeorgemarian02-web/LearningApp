@@ -85,9 +85,10 @@ export function renderPractice({root, el, btn, card, heading, link, notify, rend
       form.append(el('button', 'btn', 'Salvează rezultatul'));
       form.addEventListener('submit', async event => {
         event.preventDefault();
+        if (!run) return;
         const assessment = Object.fromEntries([...new FormData(form)].filter(([, value]) => value).map(([id, value]) => [id, Number(value)]));
         const result = {id: run.scenario.id, at: new Date().toISOString(), ending: node.id, scores, rubric: assessment};
-        if (!await commit({...state, simulations: [...state.simulations.filter(row => row.id !== result.id), result]})) return;
+        if (!await commit(current => ({...current, simulations: [...current.simulations.filter(row => row.id !== result.id), result]}))) return;
         resetPractice();
         render();
         root.focus();
@@ -130,7 +131,7 @@ export function renderPractice({root, el, btn, card, heading, link, notify, rend
     root.append(card(el('h3', '', mission.title), el('p', '', mission.text), label, statusLabel,
       btn('Salvează misiunea', async () => {
         const next = {id: mission.id, day, status: select.value, note: note.value};
-        if (await commit({...state, missions: [...state.missions.filter(row => row.day !== day || row.id !== mission.id), next]})) {
+        if (await commit(current => ({...current, missions: [...current.missions.filter(row => row.day !== day || row.id !== mission.id), next]}))) {
           notify('Misiune salvată.');
         }
       })));
