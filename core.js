@@ -14,6 +14,7 @@ export function validateCatalog(c){
  for(const m of modules.values())if(!isText(m.title,200)||!isText(m.description,2000))throw Error("Modul invalid.");
  for(const s of sources.values()){if(!isText(s.title,300)||!isText(s.author,300)||!isText(s.license,300))throw Error("Sursă incompletă.");if(s.url!=null){let u;try{u=new URL(s.url);}catch{throw Error("URL invalid.");}if(u.protocol!=="https:"&&u.protocol!=="http:")throw Error("Protocol nepermis.");}}
  for(const l of lessons.values()){if(!modules.has(l.moduleId)||!isText(l.title,200)||!Number.isInteger(l.minutes)||l.minutes<1||l.minutes>180||!Array.isArray(l.sections)||!l.sections.length||!l.sections.every(s=>s&&isText(s.heading,200)&&isText(s.text))||!Array.isArray(l.references)||!l.references.length||!l.references.every(r=>r&&sources.has(r.sourceId)&&isText(r.locator,500))||!Array.isArray(l.questions))throw Error("Lecție invalidă: "+l.id);
+ if (l.language != null && (typeof l.language !== "string" || !/^[a-z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$/.test(l.language))) throw Error("Limba lecției este invalidă: " + l.id);
  const keys = new Set();
  for(const [index, q] of l.questions.entries()){if(!q||!isText(q.prompt,2000)||!Array.isArray(q.options)||q.options.length<2||q.options.length>8||!q.options.every(o=>o&&isText(o.text,2000)&&typeof o.correct==="boolean"&&isText(o.feedback,3000))||q.options.filter(o=>o.correct).length!==1)throw Error("Întrebare invalidă: "+l.id);
  const key = String(q.id ?? index);

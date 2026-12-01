@@ -291,7 +291,7 @@ function applyData(data) {
 
 function settings() {
   renderSettings({
-    root, el, btn, card, box, heading, state, themeNames, commit, notify,
+    root, el, btn, card, box, heading, state, themeNames, commit, notify, bundled,
     useCatalog(value) {
       if (value === 'download') { downloadJSON(catalog, 'learningapp-catalog.json'); return; }
       useCatalog(value);
@@ -407,7 +407,17 @@ function lesson(id) {
   const [tools, notes, audioStatus] = readerTools({lesson,state,el,btn,card,commit,notify});
   root.append(heading('Lecție', lesson.title, 'Durată estimată: ' + lesson.minutes + ' min'), link('Înapoi la bibliotecă', 'library'), tools);
   if (audioStatus) root.append(audioStatus);
-  for (const section of lesson.sections) root.append(card(el('h2', '', section.heading), el('p', 'lesson-text', section.text)));
+  const language = lesson.language ?? 'ro';
+  if (language.split('-')[0] !== 'ro') {
+    let name = language;
+    try { name = new Intl.DisplayNames(['ro'], {type:'language'}).of(language); } catch { /* Display the language tag on older browsers. */ }
+    root.append(el('p', 'notice', 'Traducerea în română nu este disponibilă. Limba materialului: ' + name + '.'));
+  }
+  for (const section of lesson.sections) {
+    const text = card(el('h2', '', section.heading), el('p', 'lesson-text', section.text));
+    text.lang = language;
+    root.append(text);
+  }
   if (session.index < session.items.length) root.append(quizCard(session));
   else if (session.items.length) root.append(quizEnd(session, {lessonId: id}));
   else {

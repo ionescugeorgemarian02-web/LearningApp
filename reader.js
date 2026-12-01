@@ -49,9 +49,10 @@ export function readerTools({lesson, state, el, btn, card, commit, notify}) {
       if (activeSpeech !== playback) return;
       if (index >= parts.length) { cleanup(); return; }
       const utterance = new SpeechSynthesisUtterance(parts[index]);
-      utterance.lang = 'ro-RO';
-      const romanian = synthesis.getVoices().find(voice => /^ro(?:-|$)/i.test(voice.lang));
-      if (romanian) utterance.voice = romanian;
+      utterance.lang = lesson.language || 'ro-RO';
+      const baseLanguage = utterance.lang.split('-')[0].toLowerCase();
+      const voice = synthesis.getVoices().find(item => item.lang.split('-')[0].toLowerCase() === baseLanguage);
+      if (voice) utterance.voice = voice;
       utterance.onend = () => speak(index + 1);
       utterance.onerror = () => {
         if (activeSpeech !== playback) return;
