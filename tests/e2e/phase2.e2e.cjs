@@ -190,13 +190,13 @@ async function backupModule() { return import(pathToFileURL(path.join(REPO, 'bac
     const cat = JSON.stringify({ version: 1, modules: [{ id: 'm1', title: 'Modul', description: 'D' }], sources: [{ id: 's1', title: 'T', author: 'A', license: 'CC-BY' }],
       lessons: [{ id: 'l1', moduleId: 'm1', title: 'Lecție', minutes: 5, sections: [{ heading: 'H', text: 'T' }], references: [{ sourceId: 's1', locator: 'p1' }], questions: [] }], cards: [] });
     await go(page, 'settings'); page.dialogPlan.push({ accept: true });
-    await page.setInputFiles('input[aria-label="Import catalog JSON"]', { name: 'c.json', mimeType: 'application/json', buffer: Buffer.from(cat) }); await page.waitForTimeout(700);
-    assert((await toast(page)).includes('Catalog importat'), 'import valid: ' + await toast(page));
+    await page.setInputFiles('input[aria-label="Import pachet v2 sau catalog v1"]', { name: 'c.json', mimeType: 'application/json', buffer: Buffer.from(cat) }); await page.waitForTimeout(700);
+    assert((await toast(page)).includes("Catalog v1 importat"), 'import valid: ' + await toast(page));
     const bad = cat.replace('"moduleId":"m1"', '"moduleId":"inexistent"');
-    await page.setInputFiles('input[aria-label="Import catalog JSON"]', { name: 'c.json', mimeType: 'application/json', buffer: Buffer.from(bad) }); await page.waitForTimeout(600);
+    await page.setInputFiles('input[aria-label="Import pachet v2 sau catalog v1"]', { name: 'c.json', mimeType: 'application/json', buffer: Buffer.from(bad) }); await page.waitForTimeout(600);
     assert(/Lecție invalidă/.test(await toast(page)), 'respingere: ' + await toast(page));
     const lib = await idbDump(page, 'learningapp.library.v1'); assert(lib.packs.active.modules[0].title === 'Modul', 'catalogul existent s-a modificat');
-    await page.setInputFiles('input[aria-label="Import catalog JSON"]', { name: 'c.json', mimeType: 'application/json', buffer: Buffer.from('{"version":1,') }); await page.waitForTimeout(500);
+    await page.setInputFiles('input[aria-label="Import pachet v2 sau catalog v1"]', { name: 'c.json', mimeType: 'application/json', buffer: Buffer.from('{"version":1,') }); await page.waitForTimeout(500);
     assert(/nu este JSON valid/.test(await toast(page)), 'JSON trunchiat: ' + await toast(page));
     await ctx.close();
   });
@@ -253,9 +253,9 @@ async function backupModule() { return import(pathToFileURL(path.join(REPO, 'bac
     await p2.waitForTimeout(1500); await p2.close(); await new Promise(r => setTimeout(r, 2500));
 
     const p3 = await open(ctx, origin); let keys = [];
-    for (let i = 0; i < 20; i++) { keys = await p3.evaluate(() => caches.keys()); if (keys.includes('learningapp-shell-v3') && !keys.includes('learningapp-shell-v2')) break; await p3.waitForTimeout(500); }
-    assert(keys.includes('learningapp-shell-v3') && !keys.includes('learningapp-shell-v2'), 'noul Service Worker nu s-a activat: ' + keys);
-    const cached = await p3.evaluate(async () => (await (await caches.open('learningapp-shell-v3')).keys()).map(r => new URL(r.url).pathname));
+    for (let i = 0; i < 20; i++) { keys = await p3.evaluate(() => caches.keys()); if (keys.includes('learningapp-shell-v4') && !keys.includes('learningapp-shell-v2')) break; await p3.waitForTimeout(500); }
+    assert(keys.includes('learningapp-shell-v4') && !keys.includes('learningapp-shell-v2'), 'noul Service Worker nu s-a activat: ' + keys);
+    const cached = await p3.evaluate(async () => (await (await caches.open('learningapp-shell-v4')).keys()).map(r => new URL(r.url).pathname));
     for (const f of ['/store.js', '/backup.js', '/idb.js', '/safety-ui.js', '/app.js']) assert(cached.includes(f), 'lipsește din cache: ' + f);
     await p3.reload(); await p3.waitForTimeout(600);
     await ctx.setOffline(true); await p3.reload(); await p3.waitForFunction(() => document.querySelector('main h1'), null, { timeout: 15000 });

@@ -1,6 +1,6 @@
 # Starea proiectului
 
-Ultima actualizare: 2026-12-01 · Faza curentă: **F3A încheiată (validator academic și contract v2), în revizuire** · Ramura: `claude/phase3a-contract-hardening`
+Ultima actualizare: 2026-12-02 · Faza curentă: **F3B încheiată (contractul v2 în aplicație), în revizuire** · Ramura: `claude/phase3b-integration`
 
 ## Lanțul de PR-uri (de integrat în ordine; doar proprietarul face merge)
 
@@ -8,56 +8,63 @@ Ultima actualizare: 2026-12-01 · Faza curentă: **F3A încheiată (validator ac
 |---|---|---|
 | #11 (F1) | audit, arhitectură, standarde | integrat în `main` |
 | #12 (F2) | siguranța datelor | draft, neintegrat |
-| F3A (acest PR) | validator academic, contract v2 | draft, **bazat pe ramura F2**: depinde de #12 (nu doar în sens logic, ci și git: pornește din `claude/phase2-data-safety`) |
+| #13 (F3A) | validator academic, contract v2 | draft, bazat pe ramura F2 |
+| F3B (acest PR) | importator v2, backup complet, migrare din versiunea publicată, CSP | draft, **bazat pe ramura F3A** (`claude/phase3a-contract-hardening`): depinde de #13 și, prin el, de #12 |
 
-Dacă #12 se integrează înaintea acestui PR, ramura F3A trebuie rebazată pe `main` (conflictele așteptate sunt zero: F3A modifică doar `tools/`, `tests/`, `.claude/skills/` și documentația, iar F2 nu le-a atins în aceleași locuri, cu excepția fișierelor de documentație).
+Dacă un PR dependent se integrează înaintea celui pe care se sprijină, ramura următoare se rebazează pe `main`. F3B atinge fișiere noi și `app.js`, `core.js`, `backup.js`, `safety-ui.js`, `sw.js`, `index.html`, `package.json`; F3A nu le modifică (doar `tools/`, `tests/`, skilluri, documentație), deci conflictele așteptate sunt în documentație.
 
-## Ce s-a livrat în F3A
+## Ce s-a livrat în F3B
 
-Constatările auditului Codex, toate reproduse înainte de corecție (commit-urile `075ebd7`, `32194b4`):
-
-| # | Constatare | Remediere | Dovadă |
+| # | Obiectiv | Realizare | Dovadă |
 |---|---|---|---|
-| 1 | Afirmații neverificabile puteau fi aprobate | G3 aplicat de validator: verdict aprobator obligatoriu, abstract-only limitat | 10 teste (5 verdicte blocante) |
-| 2 | Surse inaccesibile/fără secțiuni consultate susțineau afirmații verificate | `unavailable`, `consulted` gol, locator în afara `consulted`, dată invalidă sau viitoare: respinse | 6 teste |
-| 3 | Recenzii nelegate de afirmație/revizie | Recenzii cu `targetId`+`targetRev`+`fingerprint` (conținut și dovezi), dată, evaluator, rol, justificare; se invalidează la orice modificare | 34 de teste |
-| 4 | `doi_check.py` raporta CONSISTENT cu metadate lipsă | Cod 4 „verificare incompletă”; fișiere ilizibile = cod 2 | 7 teste noi |
-| 5 | Distribuție comercială cu licențe incompatibile | Tabel de licențe, contradicții, derivate, `permission`; blocare comercială | 13 teste |
-| 6 | Înlocuitori retrași fără verificare | Tip, status, compatibilitate cu progresul, lanțuri circulare, tombstone obligatoriu | 9 teste |
-| 7 | `TypeError` la `simulations[].variables` | Validare de formă pentru toate listele + protecție internă care raportează, nu ascunde; fuzz pe fiecare câmp | 56 de excepții reproduse → 0 |
-| 8 | Authoring și catalog amestecabile | `pack.channel` obligatoriu = mod; mod necunoscut respins; implicit `catalog`; referințe doar către `approved` | 5 teste |
+| 1 | Același validator în importator | `library.js` apelează `validatePack(…, {mode:'catalog'})` din `tools/content/contract.mjs`; `core.js` folosește regulile comune de text/URL din `integrity.mjs`. Un test verifică lipsa unei implementări paralele | `library.test.js` |
+| 2 | Doar pachete conforme în catalog | `authoring`, incomplete, referințe sau tipuri invalide, recenzii expirate, verdict G3 blocant, HTML, caractere ascunse: respinse cu mesaj și cale | `library.test.js`, e2e |
+| 3 | Import atomic | validare → plan (fără scriere) → o singură tranzacție (`v2:library` + `v2:library.previous`), verificare `revision` (două file), recitire; eroare de cotă/abort/commit lasă totul neatins | `library.test.js`, e2e (cotă simulată în browser) |
+| 4 | Fără pierdere de informație | pachetul se stochează **verbatim**; interfața folosește o proiecție separată (`catalog-view.js`); tipurile de itemi nerandate, simulările, misiunile și rubricile se păstrează și sunt numărate | `library.test.js`, e2e (comparație JSON) |
+| 5 | Compatibilitate v1 | catalogul v1 se importă ca înainte, dar este marcat „neverificat academic”, cu validare întărită; identificatori v1/v2 nu se pot ciocni | `library.test.js`, `import-security.test.js`, e2e |
+| 6 | Progres la actualizare | progresul nu se rescrie; ids retrase se citesc ca înlocuitorul (`progress-alias.js`); reguli de actualizare (versiune, `rev`, dispariții, reîntoarceri, înlocuitor schimbat) | `library.test.js`, e2e |
+| 7 | Securitate importator | URL doar https fără credențiale; caractere de control/BiDi/invizibile respinse în orice șir; chei `__proto__`; CSP în `index.html`; injecția de script blocată (verificat în Chromium) | `import-security.test.js`, e2e |
+| 8 | `main` vs `gh-pages` | vezi secțiunea de mai jos | `published.test.js`, e2e |
+| 9 | Backup complet | `backupVersion: 2` (progres + bibliotecă v2 + catalog v1 + înregistrări publicate); F2 rămâne compatibil; restaurare cu rollback al bibliotecii dacă progresul eșuează | `full-backup.test.js`, e2e |
+| 10 | Offline | validarea și importul nu folosesc rețea; modulele noi și validatorul sunt în cache-ul SW (v4); import și restaurare verificate cu rețeaua oprită | e2e |
 
-Detalii de format: `DATA_CONTRACT.md` §9. Aplicația nu a fost modificată.
+### `main` față de `gh-pages` (constatări)
+
+- `gh-pages` (cache `v11`, 41 de fișiere diferite) este o **linie separată de dezvoltare**: ecrane pentru plan de studiu, practică, fișe personale, simulări, note și semne de carte. Ghidul din acea ramură spune că Pages se publică de acolo (`Settings → Pages → gh-pages`). **Nu am putut verifica setarea reală din GitHub** (API-ul Pages nu este accesibil din sesiune); presupun că versiunea publicată este `gh-pages`.
+- Acea ramură nu are `manifest.webmanifest` și nici iconițele PNG (instalarea ca aplicație diferă) și nu are CSP.
+- **Defect găsit:** acea versiune ține progresul în `learningapp.library.v1` / `packs` / cheile `state` și `learning` și șterge copia din localStorage după prima rulare. Codul F2 nu citea acea bază, deci după schimbarea sursei Pages către acest cod progresul ar fi fost **invizibil** (nu șters). În plus, obiectivul de 10 minute al acelei versiuni nu trece de `validateState` din F2.
+- **Remediere:** `published.js` citește (doar citire) acele înregistrări și le oferă ca sursă veche; obiectivul 10 devine 15; câmpurile fără ecran încă (note, semne de carte, misiuni, simulări, teme, fișe personale) rămân în înregistrările originale, nemodificate, și intră în backupul complet. Utilizatorul este anunțat.
+- **Nu am schimbat sursa Pages și nu am publicat nimic.** `main` și `gh-pages` rămân neintegrate; funcțiile din `gh-pages` (plan de studiu, simulări etc.) nu sunt preluate: decizia este a proprietarului.
 
 ## Teste (executate pe starea livrată)
 
-`npm run check` trecut · `npm test` **175/175** (79 noi de integritate) · `npm run test:py` **23/23** (7 noi) · `npm run test:e2e` regresia D1 + **14/14** (neschimbate, rulate ca verificare de regresie).
-**Verificare prin mutație:** 43 de reguli stricate pe rând; suita le-a prins pe toate (3 supraviețuitoare inițiale au dus la teste noi). Rularea a fost manuală, nu este automatizată. Skillul împachetat rulează izolat (verificat).
+Vezi `docs/TEST_STRATEGY.md`. `npm run check`, `npm test`, `npm run test:py`, `npm run test:e2e` (regresia D1 + F2 + F3B). **Verificare prin mutație (manuală):** reguli stricate pe rând; vezi raportul din PR. Browser: Chromium cu viewport emulat de telefon, nu dispozitive reale.
 
-## Limitări rămase (F3A)
+## Limitări rămase (F3B)
 
-1. **Validatorul verifică procesul, nu adevărul.** Recenziile sunt înregistrări declarate de autor: nu sunt semnate, deci pot fi falsificate. Amprenta oprește învechirea accidentală, nu fraudă. `independent`, numele și tipul evaluatorului (om/AI) nu pot fi verificate de cod.
-2. **Drepturile nu sunt consultanță juridică.** Tabelul de licențe este fix, iar contradicțiile de text se detectează euristic (NC, ND, „toate drepturile rezervate”). `permission` este o referință documentată, nu o dovadă verificată. Distribuția comercială cere oricum o recenzie umană de drepturi, pe care validatorul o cere, dar nu o poate evalua.
-3. **Compatibilitatea înlocuitorilor** folosește reguli minime pe colecție (de exemplu același `type` și o competență comună la itemi); nu garantează echivalența pedagogică.
-4. **Fuzz** modifică câte un câmp pe rând în două pachete-model (peste 3.000 de validări); nu acoperă toate combinațiile posibile.
-5. **Schimbare incompatibilă a contractului v2** față de F1 (obligatorii acum: `pack.channel`, `rights.licenseId` la surse, modelul de recenzii). Nu există pachete reale v2 (doar fixture), deci nu e nevoie de migrare.
-6. **SHA-256 este implementat de două ori** (`backup.js`, `integrity.mjs`): validatorul trebuie să rămână autonom pentru împachetarea ca skill.
-7. **Data de referință** pentru „nu în viitor” este ceasul sistemului (UTC); testele o fixează cu `--today`.
-8. **Nu există importator v2 în aplicație** și nu s-a validat niciun conținut real: materialele Gemini rămân neimportate.
-9. Riscurile F2 rămân valabile (neverificat pe Android/iOS reale; cota IndexedDB simulată; D6–D11 etc.); vezi `CURRENT_APP_AUDIT.md` §0.
+1. **Interfața afișează doar ce randa înainte:** segmente text, întrebări cu răspuns unic, fișe. Itemii de alte tipuri (rewrite, open-response, ordering…), simulările, misiunile și rubricile sunt **stocate și păstrate**, dar nu au ecrane (F4 sau un pas ulterior). Lecția cu zero întrebări randabile poate fi bifată fără întrebări.
+2. **Progresul nu înregistrează încercările pe itemi și nici `rev`-ul parcurs.** Migrarea `data.version` 1→2 pentru încercări nu s-a făcut: nu există încă consumator (motorul pedagogic). Rămâne la F4.
+3. **Validarea la citire** respinge biblioteca dacă un pachet stocat nu mai trece de un validator mai strict într-o versiune viitoare a aplicației; ar cere un migrator de bibliotecă.
+4. **Recenziile rămân declarative și nesemnate** (limitarea 1 din F3A): aplicația verifică că pachetul respectă procesul, nu că recenzenții există sau au dreptate. Un pachet fals-aprobat pe care proprietarul îl importă este acceptat.
+5. **CSP prin `<meta>`:** fără `frame-ancestors`, `report-uri` sau antete (GitHub Pages nu permite antete). Protecția la încadrare în alt site nu este asigurată.
+6. **O singură dată de referință** (ceasul telefonului) pentru „nu în viitor”; la citire se folosește data importului.
+7. **Date din versiunea publicată:** doar jurnalul, sesiunile, lecțiile, recapitulările, tema și obiectivul sunt mapate; restul este păstrat, nu afișat. Nu am testat cu date reale ale proprietarului, ci cu date sintetice generate cu codul acelei ramuri.
+8. **Cota IndexedDB** este simulată (injectare de erori), nu o cotă reală de dispozitiv. Neverificat pe Android/iOS reale; testul F2 pe telefon încă neconfirmat de proprietar.
+9. **Backup complet mare:** biblioteca se serializează în același fișier; limita rămâne 20 MB. Un backup peste limită este refuzat la restaurare (exportă doar progresul).
+10. **Concurență:** două file care importă simultan sunt protejate de `revision`; a doua este refuzată cu mesaj, nu reîncercată automat.
 
 ## Punctul exact de reluare
 
-**F3B: importatorul v2 în aplicație** (`IMPLEMENTATION_ROADMAP.md`, rândul F3), peste validatorul întărit. Pași:
+**F4 (motorul pedagogic) sau un pas intermediar „F3C”** (decide proprietarul): randarea tuturor tipurilor de itemi și persistența încercărilor (cu migrarea `data.version` 1→2), peste biblioteca v2 deja importabilă. Înainte de F4:
 
-1. Integrează (proprietarul) PR #12, apoi acest PR. Creează `claude/phase3b-importer` din `main`; dacă nu sunt integrate, din ramura F3A, documentând dependența.
-2. Importator atomic de pachete `catalog` (validare în `catalog` înainte de orice scriere, peste `CatalogStore`, cu copie de siguranță la înlocuire: defectul N1). Pachetele `authoring` nu se importă niciodată în catalogul activ.
-3. Persistența încercărilor la itemi în plicul de progres (migrare `data.version` 1→2, cu test).
-4. Rulează `npm run check`, `npm test`, `npm run test:py`, `npm run test:e2e`. Actualizează acest fișier.
+1. Proprietarul integrează #12, apoi #13, apoi PR-ul F3B (doar proprietarul face merge). Dacă se integrează în altă ordine, rebazează.
+2. Decizia despre `gh-pages`: dacă site-ul rămâne pe acea linie, F2/F3A/F3B nu sunt publicate; dacă Pages trece pe acest cod, se aplică migrarea din `published.js` (testată cu date sintetice).
+3. Test pe telefon: reflecție, backup complet, restaurare, import de pachet de test, redeschidere, mod avion.
 
 ## Ce așteaptă decizia proprietarului
 
-- Revizuirea și integrarea PR #12, apoi a PR-ului F3A (doar proprietarul).
-- **Test pe telefon pentru F2** (reflecție, backup, restaurare, redeschidere): încă neconfirmat.
-- Decizia despre recenzia de drepturi: pentru orice distribuție comercială viitoare este necesar un om cu rol `legal` sau `external-expert`.
+- Revizuirea și integrarea PR-urilor #12, #13 și F3B, în ordine.
+- Care ramură este sursa reală Pages și dacă funcțiile din `gh-pages` (plan de studiu, simulări, note) se reiau peste noua bază.
+- **Test pe telefon pentru F2/F3B**: încă neconfirmat.
+- Decizia despre recenzia de drepturi pentru orice distribuție comercială (rol `legal` sau `external-expert`).
 - Alegerea modulului pilot pentru F7 (recomandare: „Învățare eficientă și metacogniție”).

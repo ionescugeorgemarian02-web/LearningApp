@@ -1,6 +1,6 @@
 # Contractul de date v2 (pachete de conținut)
 
-**Statut:** specificație și validator implementate (`tools/content/contract.mjs`, 30 de teste în `tests/contract.test.js`). Aplicația folosește încă v1 (`docs/content-contract.md`). Migrarea aplicației la v2 este o etapă ulterioară.
+**Statut:** specificație, validator (`tools/content/contract.mjs`) și importator în aplicație (F3B, `library.js`) implementate. Aplicația importă pachete v2 în modul `catalog` cu **același validator** ca linia de comandă; formatul vechi v1 (`docs/content-contract.md`) rămâne acceptat doar ca material marcat „neverificat academic” (§10.5).
 
 ## 1. Pachetul
 
@@ -59,10 +59,12 @@ Orice entitate trebuie să aibă o distribuție cel puțin la fel de permisivă 
 
 ## 5. Import atomic și compatibilitate
 
-1. Fișierul se citește strict ca UTF-8, fără BOM, cu dimensiune maximă configurabilă (20 MB, ca în v1).
-2. Se rulează `validatePack(pack, {mode: 'catalog'})`. Orice eroare oprește importul, iar nimic nu se scrie.
-3. Se verifică ciocnirile de ID cu alte pachete active și se aplică regulile `retired → replacedBy` pe progres.
-4. Se scrie într-o singură tranzacție IndexedDB. Pachetul anterior rămâne disponibil pentru revenire până la confirmare.
+Implementat în aplicație (`library.js`, detalii în §10):
+
+1. Fișierul se citește strict ca UTF-8, fără BOM, cu dimensiune maximă 20 MB.
+2. Se rulează `validatePack(pack, {mode: 'catalog'})`. Orice eroare oprește importul, iar nimic nu se scrie. Pachetele `authoring` sunt respinse explicit.
+3. Se verifică ciocnirile de ID cu alte pachete și cu materialele v1 și regulile de actualizare față de versiunea instalată (§10.2).
+4. Se scrie într-o singură tranzacție IndexedDB, împreună cu copia anterioară a bibliotecii, care rămâne disponibilă pentru revenire.
 5. Raportul de import afișează câte entități au fost adăugate, actualizate (rev mai mare) sau retrase.
 
 ## 6. Versiuni
@@ -133,7 +135,7 @@ Validarea, în ordine, înainte de orice confirmare sau scriere:
 
 Se acceptă și exporturile vechi (starea simplă, fără sumă de control), cu avertisment.
 
-**Limite:** backupul conține progresul, jurnalul și setările, **nu și biblioteca importată** (aceasta are export separat). Nu este criptat. Suma de control detectează deteriorarea accidentală, nu falsificarea.
+**Limite:** backupul de versiune 1 conține progresul, jurnalul și setările, nu și biblioteca importată (vezi §10.4 pentru backupul complet). Nu este criptat. Suma de control detectează deteriorarea accidentală, nu falsificarea.
 
 ## 9. Integritate: canal, recenzii, drepturi, retrageri (F3A)
 
@@ -169,3 +171,39 @@ Fiecare entitate cu status `retired` rămâne în pachet ca tombstone și are in
 
 ### 9.5 Robustețe
 Validatorul nu aruncă excepții: orice structură de orice formă produce erori. Testul de fuzz modifică fiecare câmp al pachetelor-model cu 14 valori invalide (peste 3.000 de validări) și cere zero excepții și zero „eroare internă”.
+
+## 10. Biblioteca importată în aplicație (F3B)
+
+### 10.1 Stocare
+Baza `learningapp.library.v1`, store `packs` (aceeași bază ca înainte; nu s-a schimbat versiunea IndexedDB). Chei noi, aditive:
+
+| Cheie | Conținut |
+|---|---|
+| `v2:library` | `{format: "learningapp.library", libraryVersion: 1, revision, savedAt, packs: [{packId, importedAt, checksum: {alg, value}, pack}]}`; `pack` este pachetul v2 **verbatim** (toate colecțiile, recenziile, drepturile, simulările, misiunile, rubricile) |
+| `v2:library.previous` | copia dinaintea ultimei modificări, scrisă în aceeași tranzacție |
+| `active` | catalogul v1 vechi (neschimbat; vezi §10.5) |
+| `state`, `learning` | scrise de versiunea publicată din `gh-pages`; aplicația nu le modifică și nu le șterge (§10.6) |
+
+La citire se verifică suma de control a fiecărui pachet și se rulează din nou validatorul `catalog`; o eroare nu șterge nimic și oferă revenirea la copia anterioară. Ce afișează interfața este o **proiecție** derivată (`catalog-view.js`), nu o versiune simplificată a datelor.
+
+### 10.2 Reguli de actualizare (același `pack.id`)
+- `pack.version` trebuie să crească (semver); aceeași versiune cu conținut identic nu scrie nimic; aceeași versiune cu conținut diferit și versiune mai veche sunt respinse.
+- O entitate nu poate dispărea: se marchează `retired` (tombstone). `rev` nu poate scădea; conținut schimbat cere `rev` mai mare.
+- O entitate retrasă nu poate reveni și nu își poate schimba `replacedBy`.
+- Identificatorii sunt unici între pachete. Lecțiile și fișele nu pot avea același id ca un material v1 importat (ar moșteni progres străin).
+- Scrierea verifică `revision` (două file): la conflict se refuză, nu se suprascrie.
+
+### 10.3 Progresul la actualizare
+Progresul nu se rescrie niciodată din cauza unui catalog. Intrările pentru lecții și fișe retrase se citesc ca înlocuitorul lor (`libraryAliases` + `applyAliases`); o intrare cu id-ul înlocuitorului are prioritate. Revenirea la copia anterioară a bibliotecii schimbă doar această vedere, nu progresul. Modificarea `rev` a unei lecții nu șterge bifa de parcurgere. Progresul nu înregistrează încă ce `rev` a fost parcursă (planificat odată cu motorul pedagogic, F4).
+
+### 10.4 Backup complet
+`backupVersion: 2`, `contents: "progress+library"`: `{…, data: <progres>, library: {v2, v1, published}}`; suma de control acoperă `{data, library}`. Se produce doar când există bibliotecă; altfel se produce backupul de versiune 1. Backupurile F2 se restaurează neschimbat; o aplicație F2 refuză un backup complet cu „versiune mai nouă”. La restaurare se validează totul înainte de orice scriere; biblioteca (v2, v1 și înregistrările păstrate, într-o tranzacție) se scrie înaintea progresului, iar dacă restaurarea progresului eșuează, biblioteca revine la starea dinainte.
+
+### 10.5 Materiale v1
+Catalogul v1 rămâne importabil (validare întărită: doar https, fără credențiale, fără caractere de control sau BiDi, fără chei periculoase), dar este marcat în interfață „neverificat academic”. Nu primește niciodată statut aprobat, iar identificatorii lui nu pot coincide cu cei din pachetele v2.
+
+### 10.6 Date de la versiunea publicată (`gh-pages`)
+Acea versiune ținea progresul în `learningapp.library.v1` / `packs` / `state` și `learning`. La prima rulare fără progres F2, `published.js` le citește (doar citire), mapează câmpurile cu echivalent (jurnal, sesiuni, lecții, recapitulări, temă, obiectiv; obiectivul de 10 minute devine 15) și le oferă lui `ProgressStore` ca sursă veche. Notele, semnele de carte, misiunile, simulările și fișele personale rămân neatinse în înregistrările originale (și intră în backupul complet), dar nu au încă ecrane.
+
+### 10.7 Securitate
+`unsafeTextProblem` și `urlProblem` (`integrity.mjs`) sunt singura definiție a regulilor de text și URL, folosită de ambele validatoare: caractere de control, invizibile, BiDi, surrogate singure și U+FFFD sunt respinse în orice șir (valori și chei); URL doar `https`, fără credențiale. Cheile `__proto__`, `constructor`, `prototype` sunt respinse. `index.html` are un CSP în `<meta>`: `default-src 'self'`, fără `unsafe-*`, `object-src 'none'`, `base-uri 'none'`, `form-action 'none'`. `frame-ancestors` nu poate fi setat prin `<meta>` și GitHub Pages nu permite antete: limitare cunoscută.

@@ -6,7 +6,7 @@ Fiecare etapă se livrează pe o ramură separată, cu un PR draft. Merge-ul în
 |---|---|---|---|---|
 | **F1 (făcută, integrată: PR #11)** | Audit, arhitectură, standarde, skilluri | `docs/*`, `tools/*`, `.claude/skills/*`, teste | Documentație și teste trecute; PR draft | — |
 | **F2 (făcută; în revizuire)** | Fundația de date și siguranța progresului | `store.js`, `idb.js`, `backup.js`, `safety-ui.js` (IndexedDB atomic, carantină, recuperare, `persist()`, backup verificat), migrarea progresului din `localStorage`, corectarea D1–D3. **Rămase pentru etapele următoare:** D6–D8 și CSP | Testele din `TEST_STRATEGY.md` §3 (1, 2, 4) trec; date existente migrate fără pierderi (verificat în browser, de la versiunea veche) | F1 |
-| **F3** | Contract v2 în aplicație | Importator v2 atomic (mai multe pachete), randarea segmentelor și a tipurilor de itemi, persistența încercărilor | Fixture-ul v2 importat și parcurs complet în Playwright | F2 |
+| **F3** | Contract v2 în aplicație | Importator v2 atomic (mai multe pachete) — **făcut în F3B**; randarea tuturor tipurilor de itemi și persistența încercărilor — **rămân** (cu F4) | Fixture-ul v2 importat și parcurs complet în Playwright | F2 |
 | **F4** | Motorul pedagogic | `scheduler.js`, `mastery.js`, `session.js`, ecranul „Astăzi”, diagnostic, deblocare pe stăpânire | Testele unitare ale motorului; sesiune completă offline | F3 |
 | **F5** | Elocvență și simulări | Exerciții de scriere cu rubrici și exemple, metrici de suprafață, motorul de simulări, vocabular | Teste pentru simulări și rubrici; verificare manuală pe telefon | F4 |
 | **F6** | Redesign UX | Navigarea nouă, accesibilitate (D9–D11), notițe și marcaje, căutare în text | A2–A5 trecute; axe fără încălcări serioase | F3 (paralel cu F4–F5) |

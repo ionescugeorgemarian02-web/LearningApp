@@ -3,7 +3,7 @@
 // It checks structure, identifiers, references, graphs, rights, review binding (G3) and the authoring/catalog boundary.
 // It does NOT decide whether a claim is true; that is the job of the research protocol and of human review.
 // It never throws: malformed input of any shape yields errors, not exceptions.
-import { isObj, isDate, fingerprintEntity, reviewIssues, evidenceIssues, rightsIssues, retirementIssues } from './integrity.mjs';
+import { isObj, isDate, unsafeTextProblem, urlProblem, fingerprintEntity, reviewIssues, evidenceIssues, rightsIssues, retirementIssues } from './integrity.mjs';
 
 export { fingerprintEntity, canonicalJSON, sha256Hex, LICENSES } from './integrity.mjs';
 export const SCHEMA_VERSION = 2;
@@ -59,6 +59,17 @@ function run(pack, options, errors, warnings) {
   const today = isDate(opts.today) ? opts.today : today0();
 
   if (!isObj(pack)) { err('$', 'pachetul trebuie să fie un obiect JSON'); return done(); }
+  // Every string in the pack (values and keys) is scanned once: hidden/bidi/control characters and prototype-polluting keys are errors anywhere.
+  { let n = 0; const walk = (v, path, depth) => {
+      if (n++ > 2_000_000 || depth > 40) return;
+      if (typeof v === 'string') { const u = unsafeTextProblem(v); if (u) err(path, u); }
+      else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${path}[${i}]`, depth + 1));
+      else if (isObj(v)) for (const k of Object.keys(v)) {
+        if (k === '__proto__' || k === 'constructor' || k === 'prototype') err(`${path}.${k}`, 'cheie nepermisă');
+        const u = unsafeTextProblem(k); if (u) err(`${path}.<cheie>`, u);
+        walk(v[k], `${path}.${k}`, depth + 1);
+      }
+    }; walk(pack, '$', 0); }
   if (pack.format !== 'learningapp.pack') err('$.format', 'trebuie să fie "learningapp.pack"');
   if (pack.schemaVersion !== SCHEMA_VERSION) err('$.schemaVersion', `versiune de schemă nesuportată (așteptat ${SCHEMA_VERSION})`);
   const meta = pack.pack;
@@ -156,7 +167,7 @@ function run(pack, options, errors, warnings) {
     if (!isStr(s.title, 500)) err(`${p}.title`, 'titlul original lipsește');
     if (!(s.year === null || isInt(s.year, -800, 2100))) err(`${p}.year`, 'an invalid (sau null pentru necunoscut)');
     if (s.doi != null && !(typeof s.doi === 'string' && /^10\.\d{4,9}\/\S+$/.test(s.doi))) err(`${p}.doi`, 'DOI invalid (fără prefix https://doi.org/)');
-    if (s.url != null) { try { const u = new URL(s.url); if (u.protocol !== 'https:') err(`${p}.url`, 'doar https'); } catch { err(`${p}.url`, 'URL invalid'); } }
+    if (s.url != null) { const u = urlProblem(s.url); if (u) err(`${p}.url`, u); }
     if (s.doi == null && s.url == null && s.kind !== 'book' && s.kind !== 'historical-philosophical') err(p, 'sursa necesită DOI sau URL verificabil');
     if (!ACCESS.includes(s.access)) err(`${p}.access`, `una din ${ACCESS.join(', ')}`);
     if (!REUSE.includes(s.reuse)) err(`${p}.reuse`, `una din ${REUSE.join(', ')}`);

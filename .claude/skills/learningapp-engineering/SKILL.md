@@ -15,6 +15,8 @@ Read `docs/ARCHITECTURE.md` and `docs/PROJECT_RULES.md` before structural change
 - **Never break progress.** Progress is keyed by stable content ids; schema changes require a migration function with tests and a backup before migration. Corrupt data is quarantined, not overwritten.
 - **No LLM at runtime** and no network calls except fetching the app's own static files.
 - **Security**: render text with `textContent` only (no `innerHTML` with content), validate every imported file before storing it (`tools/content/contract.mjs`), allow only https links opened with `rel="noopener noreferrer"`, keep a strict meta CSP (`default-src 'self'`).
+- **CSP is enforced** (`index.html` meta: `default-src 'self'`, no `unsafe-*`): no inline `<script>`/`<style>`/event-handler attributes, no external hosts. Set styles through the CSSOM (`el.style.x`) or classes in `styles.css`. `tests/import-security.test.js` and the phase-3B e2e fail if this regresses.
+- **Content library**: imported v2 packs live verbatim in IndexedDB (`library.js`); the UI shows a derived projection (`catalog-view.js`). Never rewrite progress because the catalog changed — map retired ids at read time (`progress-alias.js`). Every module the app imports (including `tools/content/*.mjs`) must be in `sw.js` ASSETS (a test checks this); bump the cache version when a shell file changes.
 - **Branches**: never commit to `main` directly; work on a feature branch and open a draft PR.
 
 ## Before you finish any change

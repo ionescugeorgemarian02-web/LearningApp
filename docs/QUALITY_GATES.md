@@ -18,12 +18,12 @@ Regula de bază: **un material care nu trece toate porțile obligatorii nu intr�
 
 | # | Poartă | Cum se verifică | Criteriu |
 |---|---|---|---|
-| A1 | Securitate | Teste: fără `innerHTML` cu date, CSP prezent, URL-uri doar https, import validat înainte de scriere | Toate testele trec; grep fără `innerHTML =` în `src/` |
+| A1 | Securitate | Teste: fără `innerHTML` cu date, CSP prezent, URL-uri doar https, import validat înainte de scriere. **Automat** (`tests/import-security.test.js`, `tests/e2e/phase3b.e2e.cjs`) | Toate testele trec; niciun `innerHTML`/`eval` în module; injecția de script este blocată de CSP în Chromium |
 | A2 | Offline | Playwright: încărcare → offline → reîncărcare → sesiune completă | Sesiunea rulează fără rețea |
 | A3 | Compatibilitate mobilă | Playwright cu Pixel 7 și iPhone 13: fără overflow orizontal, ținte ≥ 44 px, text ≥ 14 px | 0 încălcări |
 | A4 | Accesibilitate | axe-core în Playwright (dependență de dezvoltare, nu de rulare) + verificare manuală TalkBack/VoiceOver | 0 încălcări „serious” sau „critical”; verificarea manuală documentată |
 | A5 | Performanță | Mărimea shell-ului < 150 KB necomprimat; prima randare < 2 s pe profilul „Slow 4G” emulat; import 5 MB < 3 s | Măsurat și raportat |
-| A6 | Migrarea datelor | Teste: backup v1 → v2, pachet `rev` nou, `retired → replacedBy`, progres păstrat | Toate trec |
+| A6 | Migrarea datelor | Teste: backup v1 → v2, pachet `rev` nou, `retired → replacedBy`, progres păstrat, date din versiunea publicată (`gh-pages`). **Automat** (`library`, `published`, `full-backup`, `phase3b.e2e`) | Toate trec |
 | A7 | Backup și restaurare | Teste: export → ștergere → import → stare identică (hash); backup corupt respins; date corupte puse în carantină, nu suprascrise | Toate trec |
 
 ## Stări și cine le schimbă
