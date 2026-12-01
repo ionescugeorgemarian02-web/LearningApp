@@ -80,6 +80,44 @@ class DoiCheck(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(run(DOI, write(d, "s.json", self.SRC), write(d, "r.json", oa)).returncode, 0)
 
+    # ---- F3A: missing metadata must be "incomplete verification" (exit 4), never CONSISTENT
+    def _run_rec(self, record, src=None):
+        with tempfile.TemporaryDirectory() as d:
+            return run(DOI, write(d, "s.json", src if src is not None else self.SRC), write(d, "r.json", record))
+
+    def test_record_without_year_is_incomplete(self):
+        rec = json.loads(json.dumps(self.CROSSREF)); del rec["message"]["issued"]
+        r = self._run_rec(rec); self.assertEqual(r.returncode, 4, r.stdout); self.assertIn("INCOMPLET", r.stdout); self.assertNotIn("CONSISTENT", r.stdout); self.assertIn("an", r.stdout)
+
+    def test_record_without_author_is_incomplete(self):
+        rec = json.loads(json.dumps(self.CROSSREF)); rec["message"]["author"] = []
+        r = self._run_rec(rec); self.assertEqual(r.returncode, 4, r.stdout); self.assertIn("primul autor", r.stdout)
+
+    def test_record_with_empty_title_or_not_an_object_is_incomplete(self):
+        rec = json.loads(json.dumps(self.CROSSREF)); rec["message"]["title"] = [""]
+        self.assertEqual(self._run_rec(rec).returncode, 4)
+        for junk in ([], "text", 42, None, {}, {"message": {}}):
+            r = self._run_rec(junk); self.assertEqual(r.returncode, 4, (junk, r.stdout, r.stderr)); self.assertNotIn("Traceback", r.stderr)
+
+    def test_source_missing_year_or_authors_is_incomplete(self):
+        for patch in ({"year": None}, {"authors": []}, {"title": ""}):
+            src = dict(self.SRC); src.update(patch)
+            r = self._run_rec(self.CROSSREF, src); self.assertEqual(r.returncode, 4, (patch, r.stdout))
+
+    def test_mismatch_takes_precedence_over_incomplete(self):
+        rec = json.loads(json.dumps(self.CROSSREF)); del rec["message"]["issued"]; rec["message"]["title"] = ["Cu totul alt titlu despre altceva"]
+        self.assertEqual(self._run_rec(rec).returncode, 1)
+
+    def test_doi_missing_in_record_but_present_in_source_is_incomplete(self):
+        rec = json.loads(json.dumps(self.CROSSREF)); del rec["message"]["DOI"]
+        r = self._run_rec(rec); self.assertEqual(r.returncode, 4, r.stdout); self.assertIn("DOI", r.stdout)
+
+    def test_unreadable_files_are_usage_errors_not_tracebacks(self):
+        with tempfile.TemporaryDirectory() as d:
+            bad = write(d, "bad.json", "{nu e json")
+            for args in ((DOI, bad, write(d, "r.json", self.CROSSREF)), (DOI, write(d, "s.json", self.SRC), bad), (DOI, os.path.join(d, "lipsa.json"), bad)):
+                r = run(*args); self.assertEqual(r.returncode, 2, r.stdout + r.stderr); self.assertNotIn("Traceback", r.stderr)
+
     def test_fetch_without_doi_is_not_run(self):
         with tempfile.TemporaryDirectory() as d:
             src = dict(self.SRC); src.pop("doi")
