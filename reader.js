@@ -2,7 +2,7 @@ export function normalizeSearch(text) {
   return text.toLocaleLowerCase('ro').normalize('NFD').replace(/\p{M}/gu, '').trim();
 }
 
-export function readerTools({lesson, state, el, btn, card, commit}) {
+export function readerTools({lesson, state, el, btn, card, commit, createCard}) {
   const toolbar = el('div', 'actions');
   let marked = state.bookmarks.includes(lesson.id);
   const bookmark = btn(marked ? 'Marcată' : 'Marchează', async () => {
@@ -37,5 +37,5 @@ export function readerTools({lesson, state, el, btn, card, commit}) {
     message.textContent = saved ? 'Notiță salvată.' : 'Notița nu a putut fi salvată.';
   });
   label.append(text);
-  return [toolbar, card(label, message)];
+  return [toolbar, card(label, message, btn('Creează fișă din notiță', () => createCard(text.value), 'secondary'))];
 }

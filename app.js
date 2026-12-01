@@ -1,12 +1,14 @@
+import {renderPersonalDeck} from './personal-deck.js';
+import {activeWeek, availableCards, mistakesFor, nextLesson} from './study-plan.js';
 import {normalizeSearch, readerTools} from './reader.js';
 import {renderPractice, resetPractice} from './practice-ui.js';
 import {skillLabels} from './practice.js';
-import {blankLearning, createSession, diagnosticItems, dueQuestions, evaluateAnswer, lessonItems, rateCard, sessionDuration} from './engine.js';
-import {topics,goals,blankState,validateState,validateCatalog,metrics,dayKey,dueCards} from './core.js';
+import {blankLearning, createSession, diagnosticItems, dueQuestions, evaluateAnswer, lessonItems, rateCard, resumeLessonSession, sessionDuration, validateLearning} from './engine.js';
+import {topics,goals,blankState,validateState,validateCatalog,metrics,dayKey,scheduleReview} from './core.js';
 import {initializeData, updateState, updateLearning, downloadJSON, addCatalog} from './storage.js';
 import {renderSettings} from './settings.js';
 const $=s=>document.querySelector(s),root=$('#main');
-let learning = blankLearning(), learningSession = null, savingLearning = false;
+let learning = blankLearning(), learningSession = null, savingLearning = false, cardDraft = '';
 let state=blankState(), catalog=validateCatalog({version:1,modules:[],sources:[],lessons:[],cards:[]}), bundled=catalog, ready=false, libraryError='', timerStart=null,timerAccum=0, toastId, lessonSession=null, reviewId=null,revealed=false;
 const icons={home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',library:'M4 4h6v16H4z M14 4h6v16h-6z M6 8h2 M16 8h2',train:'M12 2v3 M12 19v3 M2 12h3 M19 12h3 M6 6l2 2 M16 16l2 2 M6 18l2-2 M16 8l2-2 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',progress:'M4 20V10 M10 20V4 M16 20v-7 M22 20H2',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2',journal:'M5 3h14v18H5z M9 7h6 M9 11h6 M9 15h4',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l3 2',check:'M4 12l5 5L20 6'};
 function el(tag,cls='',text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
@@ -45,33 +47,38 @@ function applyTheme() {
   toggle.title = themeNames[state.theme];
   $('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
 }
-function route(){const v=location.hash.slice(1)||'home';return v.startsWith('lesson/')?v:['home','library','train','progress','settings','journal','profile','quiz','diagnostic','practice'].includes(v)?v:'home';}
+function route(){const v=location.hash.slice(1)||'home';return v.startsWith('lesson/')?v:['home','library','train','progress','settings','journal','profile','quiz','diagnostic','practice','mistakes','deck'].includes(v)?v:'home';}
 const nav = [['home','Astăzi'],['library','Bibliotecă'],['profile','Profil']];
-function buildNav(){for(const id of ['desktop-nav','mobile-nav']){const node=document.getElementById(id);node.replaceChildren();for(const [r,label] of nav){const a=el('a','nav-item');a.href='#'+r;a.append(icon(r),el('span','',label));if(route()===r||(route().startsWith('lesson/')&&r==='library')||(['journal','progress','settings'].includes(route())&&r==='profile')||(['train','quiz','diagnostic','practice'].includes(route())&&r==='home'))a.setAttribute('aria-current','page');node.append(a);}}}
+function buildNav(){for(const id of ['desktop-nav','mobile-nav']){const node=document.getElementById(id);node.replaceChildren();for(const [r,label] of nav){const a=el('a','nav-item');a.href='#'+r;a.append(icon(r),el('span','',label));if(route()===r||(route().startsWith('lesson/')&&r==='library')||(['journal','progress','settings'].includes(route())&&r==='profile')||(['train','quiz','diagnostic','practice','mistakes','deck'].includes(route())&&r==='home'))a.setAttribute('aria-current','page');node.append(a);}}}
 function stat(label,value,i){return card(icon(i),el('strong','stat',String(value)),el('small','',label));}
 function progressBar(n){const bar=box('bar',el('span'));bar.firstChild.style.width=Math.max(0,Math.min(100,n))+'%';return bar;}
-function libraryEmpty() {
-  if (!ready) return empty('Se încarcă biblioteca', 'Verificăm conținutul disponibil pe dispozitiv.');
-  const sample = btn('Încarcă lecția de test', async () => {
-    sample.disabled = true;
+function starterButton(update = false) {
+  const button = btn(update ? 'Completează traseul de start' : 'Încarcă lecția de test', async () => {
+    button.disabled = true;
     try {
       const response = await fetch('./content/demo.json');
-      if (!response.ok) throw Error('Lecția de test nu este disponibilă.');
+      if (!response.ok) throw Error('Traseul de start nu este disponibil.');
       useCatalog(await addCatalog(validateCatalog(await response.json()), bundled));
       if (route() === 'library' || route() === 'home') {
         render();
         root.focus();
       }
-      notify('Lecția de test a fost adăugată în bibliotecă.');
+      notify('Traseul de start este disponibil în bibliotecă.');
     } catch (error) {
       notify(error.message);
-      sample.disabled = false;
+      button.disabled = false;
     }
   });
-  const actions = catalog.modules.length || catalog.sources.length ? link('Gestionează biblioteca', 'settings') :
-    box('actions', sample, link('Gestionează biblioteca', 'settings'));
-  return empty('Biblioteca este pregătită', 'Încarcă exemplul pentru a testa cititorul și quizul sau importă un catalog din Setări.', actions);
+  return button;
 }
+
+function libraryEmpty() {
+  if (!ready) return empty('Se încarcă biblioteca', 'Verificăm conținutul disponibil pe dispozitiv.');
+  const manage = link('Gestionează biblioteca', 'settings');
+  const actions = catalog.modules.length || catalog.sources.length ? manage : box('actions', starterButton(), manage);
+  return empty('Biblioteca este pregătită', 'Încearcă traseul de start cu trei lecții scurte sau importă un catalog din Setări.', actions);
+}
+
 function recommendedModules() {
   const match = module => state.topics.some(topic => normalizeSearch(module.title + ' ' + module.description).includes(normalizeSearch(topic)));
   return [...catalog.modules].sort((a, b) => Number(match(b)) - Number(match(a)));
@@ -139,14 +146,89 @@ function skillsCard() {
     panel.append(el('p', '', 'Rezultate din simulări: ' + Object.entries(scores).map(([id, score]) => skillLabels[id] + ' ' + (score >= 0 ? '+' : '') + score).join(', ') + '.'));
   }
   if (!answered.length && !state.simulations.length) panel.append(el('p', '', 'Exercițiile de evaluare vor apărea aici după ce le parcurgi.'));
-  panel.append(link('Simulări și misiuni', 'practice'));
   return panel;
 }
-function home(){const recommended = recommendedModules();
-const firstLesson = recommended.map(module => catalog.lessons.find(lesson => lesson.moduleId === module.id)).find(Boolean);
-const m=metrics(state),p=Math.round(m.todaySeconds/(state.goal*60)*100),done=catalog.lessons.filter(l=>state.completed.some(x=>x.id===l.id)).length;const ring=box('ring',box('ring-inner',el('strong','',Math.min(p,100)+'%'),el('small','','Obiectiv zilnic')));ring.style.setProperty('--percent',Math.min(p,100)+'%');ring.setAttribute('role','img');ring.setAttribute('aria-label','Obiectiv zilnic '+p+' la sută');
-root.append(heading('Astăzi','Bun venit la LearningApp!', state.topics.length ? 'Interese: ' + state.topics.join(', ') : 'Obiectiv: ' + state.goal + ' min/zi.'),box('hero',box('',el('span','eyebrow','FOCUS / ASTĂZI'),el('h2','','Antrenamentul tău începe aici'),el('p','',Math.floor(m.todaySeconds/60)+' din '+state.goal+' minute de concentrare înregistrate.'),link('Începe sesiune', firstLesson ? 'lesson/' + firstLesson.id : 'train','')),ring),box('stats',stat('Zile consecutive',m.streak,'train'),stat('Lecții parcurse',done,'check'),stat('Minute studiate',Math.floor(m.totalSeconds/60),'clock')),skillsCard(),...(!state.diagnosticDone ? [card(el('h2','','Autoevaluare opțională'), el('p','','Cinci întrebări despre obiceiurile de învățare.'), link('Începe diagnosticul','diagnostic'), btn('Omite diagnosticul', async () => { if (await commit(current => ({...current, diagnosticDone: true}))) render(); }, 'secondary'))] : []),box('section-title',el('h2','','Traseul tău')),catalog.lessons.length?moduleCards(recommended.slice(0,4)):libraryEmpty(),box('grid two',card(icon('journal'),el('h3','','Jurnal de reflecție'),el('p','','Documentează deciziile și observațiile tale.'),link('Deschide jurnalul','journal')),card(icon('progress'),el('h3','','Analiza progresului'),el('p','','Urmărește efortul real, fără punctaje inventate.'),link('Vezi progresul','progress'))));}
-function moduleCards(modules, query = '') {
+function allStudyQuestions() {
+  return [...catalog.lessons.flatMap(lessonItems), ...diagnosticItems];
+}
+
+function readyQuestions() {
+  const studied = new Set(state.completed.map(row => row.id));
+  const items = catalog.lessons.filter(lesson => studied.has(lesson.id)).flatMap(lessonItems);
+  return dueQuestions([...items, ...(state.diagnosticDone ? diagnosticItems.filter(item => Object.hasOwn(learning.questions, item.key)) : [])], learning);
+}
+
+function dailyPlan(next, resumed) {
+  const list = el('ul', 'study-plan');
+  function add(name, description, target, action) {
+    const row = el('li', 'plan-row');
+    row.append(box('', el('h3', '', name), el('p', '', description)), link(action, target));
+    list.append(row);
+  }
+  if (next) add(resumed ? 'Continuă lecția' : 'Următoarea lecție', next.title + ' · ' + next.minutes + ' min', 'lesson/' + next.id, resumed ? 'Continuă' : 'Deschide lecția');
+  else if (!catalog.lessons.length) add('Lecții scurte', 'Încarcă traseul de test din Bibliotecă.', 'library', 'Vezi biblioteca');
+  const reviews = readyQuestions().length;
+  const cards = availableCards(catalog, state, learning).length;
+  const mistakes = mistakesFor(allStudyQuestions(), learning).length;
+  if (mistakes) add('Corectează greșelile', mistakes + (mistakes === 1 ? ' întrebare de reluat' : ' întrebări de reluat'), 'mistakes', 'Reexersează');
+  if (reviews || cards) add('Recapitulare', reviews + ' întrebări și ' + cards + ' fișe disponibile', 'train', 'Recapitulează');
+  add('Exersare practică', 'Alege o simulare sau o misiune de astăzi.', 'practice', 'Vezi exercițiile');
+  return card(el('h2', '', 'Planul de astăzi'), list);
+}
+
+function weekCard() {
+  const days = activeWeek(state);
+  const count = days.filter(day => day.active).length;
+  const list = el('ul', 'activity-days');
+  const names = new Intl.DateTimeFormat('ro-RO', {weekday:'short'});
+  const dates = new Intl.DateTimeFormat('ro-RO', {weekday:'long', day:'numeric', month:'long'});
+  for (const day of days) {
+    const item = el('li', day.active ? 'active-day' : '');
+    if (day.today) item.setAttribute('aria-current', 'date');
+    const text = el('span', '', names.format(day.date));
+    text.setAttribute('aria-hidden', 'true');
+    const label = el('span', 'visually-hidden', dates.format(day.date) + (day.active ? ', activitate înregistrată' : ', fără activitate'));
+    item.append(text, label);
+    list.append(item);
+  }
+  return card(el('h2', '', 'Ritm săptămânal'), el('p', '', count + (count === 1 ? ' zi activă' : ' zile active') + ' în această săptămână.'), list);
+}
+
+function home() {
+  const recommended = recommendedModules();
+  const byModule = new Map(recommended.map((module, index) => [module.id, index]));
+  const ordered = [...catalog.lessons].sort((a, b) => byModule.get(a.moduleId) - byModule.get(b.moduleId));
+  const {lesson: next, resumed} = nextLesson(ordered, state);
+  const m = metrics(state);
+  const minutes = Math.floor(m.todaySeconds / 60);
+  const percent = Math.min(100, Math.round(m.todaySeconds / (state.goal * 60) * 100));
+  const done = ordered.filter(lesson => state.completed.some(item => item.id === lesson.id)).length;
+  const ring = box('ring', box('ring-inner', el('strong', '', percent + '%'), el('small', '', 'Obiectiv zilnic')));
+  ring.style.setProperty('--percent', percent + '%');
+  ring.setAttribute('role', 'img');
+  ring.setAttribute('aria-label', 'Obiectiv zilnic ' + percent + ' la sută');
+  root.append(
+    heading('Astăzi', 'Bun venit la LearningApp!', state.topics.length ? 'Interese: ' + state.topics.join(', ') : 'Obiectiv: ' + state.goal + ' min/zi.'),
+    box('hero', box('', el('h2', '', 'Obiectivul tău de azi'),
+      el('p', '', minutes + ' din ' + state.goal + ' minute înregistrate.'),
+      link(resumed ? 'Continuă lecția' : 'Începe sesiune', next ? 'lesson/' + next.id : 'train', '')), ring),
+    box('stats', stat('Zile consecutive', m.streak, 'train'), stat('Lecții parcurse', done, 'check'),
+      stat('Minute studiate', Math.floor(m.totalSeconds / 60), 'clock')),
+    dailyPlan(next, resumed), weekCard(), skillsCard(),
+  );
+  if (!state.diagnosticDone) root.append(card(el('h2', '', 'Autoevaluare opțională'),
+    el('p', '', 'Cinci întrebări despre obiceiurile de învățare.'),
+    box('actions', link('Începe diagnosticul', 'diagnostic'), btn('Omite diagnosticul', async () => {
+      if (await commit(current => ({...current, diagnosticDone:true}))) render();
+    }, 'secondary'))));
+  root.append(el('h2', '', 'Traseul tău'),
+    ordered.length ? moduleCards(recommended.slice(0, 4)) : libraryEmpty(),
+    box('grid two',
+      card(el('h3', '', 'Jurnal de reflecție'), link('Deschide jurnalul', 'journal')),
+      card(el('h3', '', 'Analiza progresului'), link('Vezi progresul', 'progress'))));
+}
+
+function moduleCards(modules, query = '', selection = null) {
   const grid = el('ul', 'grid two catalog-list');
   for (const module of modules) {
     const lessons = catalog.lessons.filter(lesson => lesson.moduleId === module.id);
@@ -156,9 +238,10 @@ function moduleCards(modules, query = '') {
       el('small', '', done + ' / ' + lessons.length + ' lecții'), progressBar(lessons.length ? done / lessons.length * 100 : 0));
     const showAll = !query || normalizeSearch(module.title + ' ' + module.description).includes(query);
     for (const lesson of lessons) {
-      if (!showAll && !normalizeSearch(lesson.title).includes(query)) continue;
+      if ((selection && !selection.has(lesson.id)) || (!showAll && !normalizeSearch(lesson.title).includes(query))) continue;
       const marked = state.bookmarks.includes(lesson.id);
-      panel.append(link(lesson.title + (marked ? ' · Marcată' : ''), 'lesson/' + lesson.id));
+      const label = lesson.title + (marked ? ' · Marcată' : '');
+      panel.append(link(label, 'lesson/' + lesson.id));
     }
     grid.append(panel);
   }
@@ -172,23 +255,42 @@ function library() {
     root.append(libraryEmpty());
     return;
   }
+  if (catalog.lessons.some(lesson => lesson.id === 'demo-open-questions') &&
+      !catalog.lessons.some(lesson => lesson.id === 'demo-feedback')) {
+    root.append(card(el('h2', '', 'Traseul tău de start are lecții noi'), starterButton(true)));
+  }
   const search = el('input');
   search.type = 'search';
   search.placeholder = 'Caută un curs, o lecție sau o sursă';
   const label = el('label', 'field', 'Caută în bibliotecă');
   label.append(search);
+  const view = el('select');
+  for (const [value, name] of [['all','Toate materialele'], ['saved','Salvate'], ['todo','De parcurs'], ['done','Parcurse']]) {
+    const option = el('option', '', name);
+    option.value = value;
+    view.append(option);
+  }
+  const viewLabel = el('label', 'field', 'Filtrează biblioteca');
+  viewLabel.append(view);
   const results = el('div', 'catalog-results');
   const count = el('p', 'muted');
   count.setAttribute('role', 'status');
   function filter() {
     const query = normalizeSearch(search.value);
-    const rows = recommendedModules().filter(module =>
-      normalizeSearch(module.title + ' ' + module.description).includes(query) ||
-      catalog.lessons.some(lesson => lesson.moduleId === module.id && normalizeSearch(lesson.title).includes(query)));
-    const sources = catalog.sources.filter(source => normalizeSearch(source.title + ' ' + source.author).includes(query));
-    count.textContent = query ? rows.length + ' module, ' + sources.length + ' surse.' : '';
+    const completed = new Set(state.completed.map(row => row.id));
+    const saved = new Set(state.bookmarks);
+    const selection = view.value === 'all' ? null : new Set(catalog.lessons.filter(lesson => ({
+      saved: saved.has(lesson.id), todo: !completed.has(lesson.id), done: completed.has(lesson.id),
+    })[view.value]).map(lesson => lesson.id));
+    const rows = recommendedModules().filter(module => {
+      const match = normalizeSearch(module.title + ' ' + module.description).includes(query);
+      const lessons = catalog.lessons.filter(lesson => lesson.moduleId === module.id && (!selection || selection.has(lesson.id)));
+      return (match && (!selection || lessons.length > 0)) || lessons.some(lesson => normalizeSearch(lesson.title).includes(query));
+    });
+    const sources = selection ? [] : catalog.sources.filter(source => normalizeSearch(source.title + ' ' + source.author).includes(query));
+    count.textContent = query || selection ? rows.length + ' module, ' + sources.length + ' surse.' : '';
     results.replaceChildren();
-    if (rows.length) results.append(moduleCards(rows, query));
+    if (rows.length) results.append(moduleCards(rows, query, selection));
     if (sources.length) results.append(el('h2', '', 'Surse bibliografice'));
     for (const source of sources) {
       const panel = card(el('h3', '', source.title), el('p', '', source.author), el('small', '', 'Licență: ' + source.license));
@@ -201,11 +303,12 @@ function library() {
       }
       results.append(panel);
     }
-    if (!rows.length && !sources.length) results.append(empty('Nu s-au găsit rezultate.', 'Schimbă termenul căutat.'));
+    if (!rows.length && !sources.length) results.append(empty(view.value === 'saved' && !query ? 'Nicio lecție salvată' : 'Nu s-au găsit rezultate.', view.value === 'saved' && !query ? 'Marchează o lecție ca să o regăsești aici.' : 'Schimbă termenul căutat sau filtrul.'));
   }
   search.addEventListener('input', filter);
+  view.addEventListener('change', filter);
   filter();
-  root.append(label, count, results);
+  root.append(box('grid two', label, viewLabel), count, results);
 }
 function progress(){const m=metrics(state);const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push({date:d,seconds:state.sessions.filter(s=>dayKey(s.at)===dayKey(d)).reduce((a,s)=>a+s.seconds,0)});}const max=Math.max(state.goal*60,...days.map(d=>d.seconds));const week=box('week');for(const d of days){const bar=box('week-track',el('span'));bar.firstChild.style.height=d.seconds/max*100+'%';week.append(box('week-day',el('span','',Math.floor(d.seconds/60)+'m'),bar,el('span','',d.date.toLocaleDateString('ro-RO',{weekday:'short'}))));}root.append(heading('Statistici','Progresul tău','Indicatori calculați exclusiv din activitatea înregistrată.'),box('stats',stat('Minute totale',Math.floor(m.totalSeconds/60),'clock'),stat('Sesiuni',state.sessions.length,'train'),stat('Reflecții',state.journal.length,'journal')),card(el('h2','','Ultimele 7 zile'),week,el('p','','Minute de concentrare salvate; nu reprezintă o măsură a competenței.')),card(el('h2','','Activitate recentă'),...(state.sessions.length?[...state.sessions].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,10).map(s=>el('p','',new Date(s.at).toLocaleString('ro-RO')+' · '+Math.floor(s.seconds/60)+' min '+s.seconds%60+' sec')):[el('p','','Nu există sesiuni salvate.')])))}
 function seconds() {
@@ -239,25 +342,33 @@ function train() {
     }), save, btn('Resetează', () => { timerStart = null; timerAccum = 0; render(); }, 'secondary'))),
     box('actions', link('Deschide jurnalul','journal'), link('Simulări și misiuni','practice')));
   updateClock();
-  const items = dueQuestions(catalog.lessons.filter(lesson => state.completed.some(row => row.id === lesson.id)).flatMap(lessonItems), learning);
-  if (items.length) root.append(link('Exersează întrebările (' + items.length + ')', 'quiz'));
-  root.append(el('h2', '', 'Recapitulare spațiată'));
-  const due = dueCards(catalog, {...state, reviews: [
-    ...state.reviews.filter(row => !Object.hasOwn(learning.cards, row.id)), ...Object.values(learning.cards),
-  ]});
+  const items = readyQuestions();
+  const mistakes = mistakesFor(allStudyQuestions(), learning);
+  const practice = box('actions', link('Fișele mele', 'deck'));
+  if (items.length) practice.append(link('Exersează întrebările (' + items.length + ')', 'quiz'));
+  if (mistakes.length) practice.append(link('Reexersează greșelile (' + mistakes.length + ')', 'mistakes'));
+  root.append(practice, el('h2', '', 'Recapitulare spațiată'));
+  const due = availableCards(catalog, state, learning);
   if (!due.length) {
     root.append(empty('Nicio fișă disponibilă', 'Fișele devin active după parcurgerea lecțiilor asociate.'));
     return;
   }
-  const review = due.find(item => item.id === reviewId) ?? due[0];
-  if (reviewId !== review.id) { reviewId = review.id; revealed = false; }
+  const keyOf = item => item.kind + ':' + item.id;
+  const review = due.find(item => keyOf(item) === reviewId) ?? due[0];
+  if (reviewId !== keyOf(review)) { reviewId = keyOf(review); revealed = false; }
   const panel = card(el('small', '', due.length + ' fișe disponibile'), el('h3', '', review.front));
   if (revealed) {
     panel.append(el('p', 'lesson-text', review.back), box('actions', ...
       [['again','Repetă'], ['good','Bine'], ['easy','Ușor']].map(([rating, label]) => btn(label, async () => {
-        if (await saveLearning(current => ({
-          ...current, cards: {...current.cards, [review.id]: rateCard(current, state.reviews, review.id, rating)},
-        }))) {
+        if (await saveLearning(current => {
+          if (review.kind === 'catalog') {
+            return {...current, cards: {...current.cards, [review.id]: rateCard(current, state.reviews, review.id, rating)}};
+          }
+          if (!Object.hasOwn(current.personalCards, review.id)) return current;
+          const previous = current.personalCards[review.id];
+          const scheduled = scheduleReview(review.id, previous.review, rating);
+          return {...current, personalCards: {...current.personalCards, [review.id]:{...previous, review:scheduled}}};
+        })) {
           revealed = false;
           reviewId = null;
           render();
@@ -304,7 +415,8 @@ function useCatalog(value) {
 
 function applyData(data) {
   state = validateState(data.state);
-  learning = data.learning;
+  learning = validateLearning(data.learning);
+  cardDraft = '';
   useCatalog(data.catalog);
   resetPractice();
   syncTheme();
@@ -348,9 +460,16 @@ function quizCard(session) {
     el('h2', '', item.prompt));
   for (const [index, option] of item.options.entries()) {
     const choice = btn(option.text, async () => {
-      if (!await saveLearning(current => ({...current, questions: {
-        ...current.questions, [item.key]: evaluateAnswer(item, index, current.questions[item.key]),
-      }}))) return;
+      const nextAnswer = {key:item.key, correct:option.correct};
+      const answers = session.answers ? [...session.answers, nextAnswer] : null;
+      if (!await saveLearning(current => {
+        const questions = {...current.questions, [item.key]: evaluateAnswer(item, index, current.questions[item.key])};
+        if (!answers || session.retake) return {...current, questions};
+        const old = Object.hasOwn(current.checkpoints, session.id) ? current.checkpoints[session.id] : [];
+        const extendsSameQuiz = old.length > answers.length && answers.every((row, i) => row.key === old[i].key);
+        return {...current, questions, checkpoints:{...current.checkpoints, [session.id]: extendsSameQuiz ? old : answers}};
+      })) return;
+      if (answers) session.answers = answers;
       session.selected = index;
       session.score += Number(option.correct);
       render();
@@ -404,17 +523,32 @@ function quizEnd(session, options) {
 
 function quizScreen(kind) {
   const diagnostic = kind === 'diagnostic';
-  root.append(heading('Training', diagnostic ? 'Diagnostic inițial' : 'Recapitulare întrebări',
-    'Răspunde în ritmul tău. Poți continua după orice răspuns.'));
+  const mistakes = kind === 'mistakes';
+  const title = diagnostic ? 'Diagnostic inițial' : mistakes ? 'Exersează greșelile' : 'Recapitulare întrebări';
+  root.append(heading('Training', title, 'Răspunde în ritmul tău. Poți continua după orice răspuns.'));
   if (!ready) return;
   if (learningSession?.kind !== kind) {
-    const items = diagnostic ? diagnosticItems : dueQuestions(
-      catalog.lessons.filter(l => state.completed.some(row => row.id === l.id)).flatMap(lessonItems), learning);
-    learningSession = {...createSession(items), kind};
+    const items = diagnostic ? diagnosticItems : mistakes ? mistakesFor(allStudyQuestions(), learning) : readyQuestions();
+    learningSession = {...createSession(items.slice(0, 8)), kind};
   }
   const session = learningSession;
-  if (!session.items.length) root.append(empty('Nicio întrebare disponibilă', 'Întrebările apar după parcurgerea unei lecții.'));
-  else root.append(session.index < session.items.length ? quizCard(session) : quizEnd(session, {diagnostic}));
+  if (!session.items.length) {
+    root.append(empty('Nicio întrebare disponibilă', mistakes ?
+      'Ultimele răspunsuri greșite vor apărea aici.' : 'Întrebările apar după parcurgerea unei lecții.'));
+  } else root.append(session.index < session.items.length ? quizCard(session) : quizEnd(session, {diagnostic}));
+}
+
+function personalDeck() {
+  const draft = cardDraft;
+  cardDraft = '';
+  renderPersonalDeck({root, el, btn, card, heading, link, notify, learning, saveLearning, render, draft});
+}
+
+function rememberLesson() {
+  const id = route().startsWith('lesson/') ? route().slice(7) : null;
+  if (id && id !== state.recentLesson && catalog.lessons.some(lesson => lesson.id === id)) {
+    commit(current => ({...current, recentLesson:id}));
+  }
 }
 
 function lesson(id) {
@@ -423,9 +557,17 @@ function lesson(id) {
     root.append(empty('Lecție indisponibilă', 'Lecția nu există în catalogul activ.', link('Bibliotecă', 'library')));
     return;
   }
-  if (lessonSession?.id !== id) lessonSession = {...createSession(lessonItems(lesson)), id};
+  const completed = state.completed.some(row => row.id === id);
+  if (lessonSession?.id !== id) {
+    const checkpoint = Object.hasOwn(learning.checkpoints, id) ? learning.checkpoints[id] : [];
+    lessonSession = {...resumeLessonSession(lesson, checkpoint), id, saved:completed};
+    if (completed) lessonSession.index = lessonSession.items.length;
+  }
   const session = lessonSession;
-  const [tools, notes] = readerTools({lesson,state,el,btn,card,commit});
+  const [tools, notes] = readerTools({lesson,state,el,btn,card,commit, createCard(text) {
+    cardDraft = text.slice(0, 5000);
+    location.hash = 'deck';
+  }});
   root.append(heading('Lecție', lesson.title, 'Durată estimată: ' + lesson.minutes + ' min'), link('Înapoi la bibliotecă', 'library'), tools);
   const language = lesson.language ?? 'ro';
   if (language.split('-')[0] !== 'ro') {
@@ -439,7 +581,15 @@ function lesson(id) {
     root.append(text);
   }
   if (session.index < session.items.length) root.append(quizCard(session));
-  else if (session.items.length) root.append(quizEnd(session, {lessonId: id}));
+  else if (session.items.length) {
+    if (completed && session.saved && !session.retake) {
+      root.append(card(el('h2', '', 'Lecție parcursă'), btn('Reia quizul', () => {
+        lessonSession = {...resumeLessonSession(lesson, []), id, retake:true};
+        render();
+        root.focus();
+      }, 'secondary')));
+    } else root.append(quizEnd(session, {lessonId: id}));
+  }
   else {
     const done = state.completed.some(row => row.id === id);
     const mark = btn(done ? 'Parcursă' : 'Marchează ca parcursă', () => finishQuiz(session, {lessonId: id}));
@@ -460,7 +610,7 @@ function profile() {
       card(el('h2', '', 'Setări'), link('Deschide setările', 'settings')),
       card(el('h2', '', 'Jurnal'), link('Deschide jurnalul', 'journal'))));
 }
-function render(){buildNav();root.replaceChildren();if(libraryError)root.append(el('p','notice',libraryError));const r=route();if(r.startsWith('lesson/'))lesson(r.slice(7));else ({home,library,train,progress,settings,journal,profile,quiz:() => quizScreen('quiz'),diagnostic:() => quizScreen('diagnostic'),practice:() => renderPractice({root,el,btn,card,heading,link,notify,render,state,commit,day:dayKey(Date.now())})}[r]||home)();}
+function render(){buildNav();root.replaceChildren();if(libraryError)root.append(el('p','notice',libraryError));const r=route();if(r.startsWith('lesson/'))lesson(r.slice(7));else ({home,library,train,progress,settings,journal,profile,deck:personalDeck,mistakes:() => quizScreen('mistakes'),quiz:() => quizScreen('quiz'),diagnostic:() => quizScreen('diagnostic'),practice:() => renderPractice({root,el,btn,card,heading,link,notify,render,state,commit,day:dayKey(Date.now())})}[r]||home)();}
 let workerReady = false;
 let storageReady = false;
 let offlineCheck = 0;
@@ -519,9 +669,9 @@ window.addEventListener('offline', connectivity);
 window.addEventListener('hashchange', () => {
   root.classList.remove('reader-background');
   if (route() !== 'practice') resetPractice();
-  if (!['quiz','diagnostic'].includes(route())) learningSession = null;
+  if (!['quiz','diagnostic','mistakes'].includes(route())) learningSession = null;
   if (!route().startsWith('lesson/')) lessonSession = null;
-  if (ready) render();
+  if (ready) { render(); rememberLesson(); }
   root.focus();
   window.scrollTo(0,0);
 });
@@ -554,6 +704,7 @@ async function initialize() {
   }
   ready = true;
   render();
+  if (storageReady) rememberLesson();
   if (initialized && !state.onboardDone) onboarding();
 }
 initialize();

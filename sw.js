@@ -1,8 +1,8 @@
 const PREFIX = 'learningapp-shell-';
-const CACHE = PREFIX + 'v10';
+const CACHE = PREFIX + 'v11';
 const ASSETS = [
   './', './index.html', './offline.html', './styles.css', './app.js', './core.js',
-  './engine.js', './catalog-import.js', './reader.js', './practice.js', './practice-ui.js', './storage.js', './settings.js', './backup.js',
+  './engine.js', './study-plan.js', './personal-deck.js', './catalog-import.js', './reader.js', './practice.js', './practice-ui.js', './storage.js', './settings.js', './backup.js',
   './simulations/salariu.json', './simulations/echipa.json', './simulations/missions.json', './simulations/rubric.json',
   './assets/icon.svg', './content/catalog.json', './content/demo.json',
 ];

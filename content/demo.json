@@ -3,8 +3,8 @@
   "modules": [
     {
       "id": "demo-communication",
-      "title": "Comunicare practică · exemplu de test",
-      "description": "Un exercițiu scurt de ascultare și clarificare."
+      "title": "Comunicare practică · traseu de start",
+      "description": "Trei lecții scurte despre ascultare, feedback și acorduri de lucru."
     }
   ],
   "sources": [
@@ -32,23 +32,122 @@
         }
       ],
       "references": [
-        {"sourceId": "demo-learningapp", "locator": "Material demonstrativ pentru cititor, quiz și recapitulare"}
+        {
+          "sourceId": "demo-learningapp",
+          "locator": "Material demonstrativ pentru cititor, quiz și recapitulare"
+        }
       ],
       "questions": [
         {
           "id": "question",
           "prompt": "Cu ce întrebare afli unde apare întârzierea?",
           "options": [
-            {"text": "Care etapă îți ia cel mai mult timp?", "correct": true, "feedback": "Întrebarea invită persoana să descrie concret problema."},
-            {"text": "Putem stabili chiar acum un termen mai scurt?", "correct": false, "feedback": "Termenul poate fi discutat după ce înțelegi ce produce întârzierea."}
+            {
+              "text": "Care etapă îți ia cel mai mult timp?",
+              "correct": true,
+              "feedback": "Întrebarea invită persoana să descrie concret problema."
+            },
+            {
+              "text": "Putem stabili chiar acum un termen mai scurt?",
+              "correct": false,
+              "feedback": "Termenul poate fi discutat după ce înțelegi ce produce întârzierea."
+            }
           ]
         },
         {
           "id": "confirm",
           "prompt": "Cum verifici dacă ai înțeles răspunsul?",
           "options": [
-            {"text": "Reformulez ce am auzit și cer confirmare.", "correct": true, "feedback": "Reformularea oferă interlocutorului ocazia să confirme sau să corecteze."},
-            {"text": "Notez prima soluție care îmi vine în minte.", "correct": false, "feedback": "O soluție prematură se poate baza pe o presupunere."}
+            {
+              "text": "Reformulez ce am auzit și cer confirmare.",
+              "correct": true,
+              "feedback": "Reformularea oferă interlocutorului ocazia să confirme sau să corecteze."
+            },
+            {
+              "text": "Notez prima soluție care îmi vine în minte.",
+              "correct": false,
+              "feedback": "O soluție prematură se poate baza pe o presupunere."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demo-feedback",
+      "moduleId": "demo-communication",
+      "title": "Formulează feedback concret",
+      "minutes": 4,
+      "sections": [
+        {
+          "heading": "Pornește de la ce ai observat",
+          "text": "Alege un exemplu verificabil. „La prezentarea de ieri, estimarea a apărut abia la final” oferă mai mult context decât „Nu comunici bine”."
+        },
+        {
+          "heading": "Leagă observația de un pas următor",
+          "text": "Spune ce efect a avut și propune o schimbare. De exemplu: „Am amânat decizia. Data viitoare, te rog să incluzi intervalul estimat în primele două minute”. Întreabă apoi ce ar face propunerea realizabilă."
+        }
+      ],
+      "references": [
+        {
+          "sourceId": "demo-learningapp",
+          "locator": "Lecție originală din traseul de start LearningApp"
+        }
+      ],
+      "questions": [
+        {
+          "id": "practice",
+          "prompt": "Care variantă dă colegului un pas concret?",
+          "options": [
+            {
+              "text": "La predarea de ieri lipseau criteriile. La următoarea predare, le poți include în rezumat?",
+              "correct": true,
+              "feedback": "Observația indică un caz concret și cere o acțiune verificabilă."
+            },
+            {
+              "text": "Ar trebui să fii mai atent la detalii.",
+              "correct": false,
+              "feedback": "Evaluarea generală nu spune ce a lipsit sau ce trebuie schimbat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demo-agreement",
+      "moduleId": "demo-communication",
+      "title": "Încheie discuția cu un acord clar",
+      "minutes": 4,
+      "sections": [
+        {
+          "heading": "Rezumați responsabilitățile",
+          "text": "La sfârșitul discuției, fiecare persoană ar trebui să știe ce face, până când și cum semnalează un blocaj. Notează aceste lucruri în cuvinte scurte."
+        },
+        {
+          "heading": "Verifică termenul și ce înseamnă „gata”",
+          "text": "„Îți trimit până joi un proiect cu două variante” este mai clar decât „Revin curând”. Întreabă partenerul dacă termenul și rezultatul corespund așteptărilor înainte de a încheia."
+        }
+      ],
+      "references": [
+        {
+          "sourceId": "demo-learningapp",
+          "locator": "Lecție originală din traseul de start LearningApp"
+        }
+      ],
+      "questions": [
+        {
+          "id": "practice",
+          "prompt": "Ce informație lipsește din „Alina trimite proiectul”?",
+          "options": [
+            {
+              "text": "Termenul și ce trebuie să conțină proiectul.",
+              "correct": true,
+              "feedback": "Responsabilul este clar, dar termenul și rezultatul trebuie definite."
+            },
+            {
+              "text": "Doar adresa de e-mail a Alinei.",
+              "correct": false,
+              "feedback": "Adresa nu rezolvă ambiguitatea legată de termen sau rezultat."
+            }
           ]
         }
       ]
@@ -60,6 +159,18 @@
       "lessonId": "demo-open-questions",
       "front": "Cum verifici ce ai înțeles din răspunsul unui coleg?",
       "back": "Reformulează ideea în cuvintele tale și invită colegul să confirme sau să corecteze."
+    },
+    {
+      "id": "demo-feedback-review",
+      "lessonId": "demo-feedback",
+      "front": "Ce elemente fac feedbackul ușor de aplicat?",
+      "back": "Un exemplu observabil, efectul lui și un pas următor concret."
+    },
+    {
+      "id": "demo-agreement-review",
+      "lessonId": "demo-agreement",
+      "front": "Ce verifici înainte să închei un acord de lucru?",
+      "back": "Responsabilul, termenul, rezultatul așteptat și felul în care semnalați blocajele."
     }
   ]
 }
