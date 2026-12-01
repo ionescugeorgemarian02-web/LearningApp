@@ -1,0 +1,128 @@
+{
+  "id": "echipa",
+  "title": "Dezacord în echipă",
+  "startId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "text": "Într-o ședință, un coleg contestă public o decizie pe care ai luat-o.",
+      "choices": [
+        {
+          "label": "Îl invit să explice ce a observat",
+          "nextId": "ascultare",
+          "effect": {
+            "empatie": 1
+          },
+          "feedback": "Colegul poate explica obiecția."
+        },
+        {
+          "label": "Îl întrerup și trec mai departe",
+          "nextId": "tensiune",
+          "effect": {
+            "conflict": -1
+          },
+          "feedback": "Colegii devin mai reticenți să vorbească."
+        }
+      ]
+    },
+    {
+      "id": "ascultare",
+      "text": "Colegul aduce o informație nouă despre termen.",
+      "choices": [
+        {
+          "label": "Verific impactul împreună cu echipa",
+          "nextId": "clarificare",
+          "effect": {
+            "leadership": 1
+          },
+          "feedback": "Echipa poate analiza ce s-a schimbat."
+        },
+        {
+          "label": "Mențin decizia fără să verific impactul",
+          "nextId": "reparare",
+          "effect": {
+            "conflict": -1
+          },
+          "feedback": "Obiecția rămâne nerezolvată."
+        }
+      ]
+    },
+    {
+      "id": "tensiune",
+      "text": "Colegii evită să mai ridice obiecții.",
+      "choices": [
+        {
+          "label": "Recunosc întreruperea și redeschid discuția",
+          "nextId": "clarificare",
+          "effect": {
+            "empatie": 1
+          },
+          "feedback": "Refaci condițiile pentru o discuție."
+        },
+        {
+          "label": "Insist să urmeze decizia fără discuții",
+          "nextId": "reparare",
+          "effect": {
+            "conflict": -1
+          },
+          "feedback": "Reduci șansele ca problemele să fie semnalate."
+        }
+      ]
+    },
+    {
+      "id": "clarificare",
+      "text": "Echipa propune două variante compatibile cu termenul.",
+      "choices": [
+        {
+          "label": "Stabilesc criteriile de alegere și responsabilitățile",
+          "nextId": "clar",
+          "effect": {
+            "leadership": 1,
+            "conflict": 1
+          },
+          "feedback": "Decizia poate fi urmărită și verificată."
+        },
+        {
+          "label": "Amân fără a delega sau stabili un termen",
+          "nextId": "nesigur",
+          "effect": {
+            "leadership": -1
+          },
+          "feedback": "Neclaritățile rămân."
+        }
+      ]
+    },
+    {
+      "id": "reparare",
+      "text": "Colegul spune că riscul pentru termen nu a fost discutat.",
+      "choices": [
+        {
+          "label": "Programez o analiză cu un responsabil",
+          "nextId": "clar",
+          "effect": {
+            "conflict": 1
+          },
+          "feedback": "Riscul capătă un responsabil și un termen."
+        },
+        {
+          "label": "Închid subiectul fără răspuns",
+          "nextId": "nesigur",
+          "effect": {
+            "conflict": -1
+          },
+          "feedback": "Echipa rămâne fără o soluție pentru risc."
+        }
+      ]
+    },
+    {
+      "id": "clar",
+      "text": "Echipa știe ce are de verificat și cine răspunde de următorul pas.",
+      "choices": []
+    },
+    {
+      "id": "nesigur",
+      "text": "Echipa pleacă fără claritate despre risc sau responsabilități.",
+      "choices": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "criteria": [
+    {"id": "coerenta", "label": "Coerență logică", "description": "Pot explica decizia și legătura cu situația."},
+    {"id": "empatie", "label": "Empatie și respect", "description": "Am luat în considerare perspectiva și interesele celorlalți."},
+    {"id": "rezultat", "label": "Rezultate obținute", "description": "Am stabilit un pas următor realist și verificabil."}
+  ],
+  "levels": ["1 · Deloc", "2 · Puțin", "3 · Parțial", "4 · În mare parte", "5 · Complet"]
+}

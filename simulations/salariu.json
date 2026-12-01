@@ -1,0 +1,128 @@
+{
+  "id": "salariu",
+  "title": "Negociere salarială",
+  "startId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "text": "Ai o întâlnire cu managerul pentru a discuta salariul.",
+      "choices": [
+        {
+          "label": "Prezint rezultatele și datele de piață",
+          "nextId": "argumente",
+          "effect": {
+            "negociere": 1
+          },
+          "feedback": "Datele oferă un punct de pornire verificabil."
+        },
+        {
+          "label": "Cer o creștere pe loc, fără argumente",
+          "nextId": "presiune",
+          "effect": {
+            "negociere": -1
+          },
+          "feedback": "Managerul nu poate evalua cererea fără context."
+        }
+      ]
+    },
+    {
+      "id": "argumente",
+      "text": "Managerul spune că bugetul este înghețat până la trimestrul viitor.",
+      "choices": [
+        {
+          "label": "Întreb care sunt criteriile pentru următoarea revizuire",
+          "nextId": "plan",
+          "effect": {
+            "negociere": 1,
+            "comunicare": 1
+          },
+          "feedback": "Clarifici ce ai de demonstrat."
+        },
+        {
+          "label": "Cer un răspuns definitiv astăzi",
+          "nextId": "blocaj",
+          "effect": {
+            "comunicare": -1
+          },
+          "feedback": "Scade spațiul pentru negociere."
+        }
+      ]
+    },
+    {
+      "id": "presiune",
+      "text": "Managerul te întreabă ce schimbări în responsabilități justifică cererea.",
+      "choices": [
+        {
+          "label": "Descriu proiectele și obiectivele preluate",
+          "nextId": "plan",
+          "effect": {
+            "comunicare": 1
+          },
+          "feedback": "Readuci discuția la fapte."
+        },
+        {
+          "label": "Repet cifra și refuz să discut criteriile",
+          "nextId": "blocaj",
+          "effect": {
+            "negociere": -1
+          },
+          "feedback": "Cererea rămâne greu de susținut."
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "text": "Aveți criterii comune, dar termenul a rămas vag.",
+      "choices": [
+        {
+          "label": "Propun o dată și trimit un rezumat",
+          "nextId": "acord",
+          "effect": {
+            "negociere": 1
+          },
+          "feedback": "Ambii știți care sunt pașii următori."
+        },
+        {
+          "label": "Las termenul deschis",
+          "nextId": "amanat",
+          "effect": {
+            "comunicare": -1
+          },
+          "feedback": "Fără o dată, discuția poate fi uitată."
+        }
+      ]
+    },
+    {
+      "id": "blocaj",
+      "text": "Managerul vrea să încheie întâlnirea.",
+      "choices": [
+        {
+          "label": "Cer o nouă întâlnire cu o agendă concretă",
+          "nextId": "acord",
+          "effect": {
+            "negociere": 1
+          },
+          "feedback": "Lași deschisă o cale de negociere."
+        },
+        {
+          "label": "Închei discuția fără o revenire",
+          "nextId": "amanat",
+          "effect": {
+            "negociere": -1
+          },
+          "feedback": "Subiectul nu are un pas următor."
+        }
+      ]
+    },
+    {
+      "id": "acord",
+      "text": "Ați convenit când și în ce condiții reluați discuția.",
+      "choices": []
+    },
+    {
+      "id": "amanat",
+      "text": "Cererea rămâne deschisă, fără o dată de revizuire.",
+      "choices": []
+    }
+  ]
+}

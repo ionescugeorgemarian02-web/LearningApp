@@ -44,3 +44,5 @@ main { padding-inline: max(var(--space-16), env(safe-area-inset-left)) max(var(-
 fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 12px; }
 .choice { display: flex; gap: var(--space-8); align-items: center; min-height: var(--target); }
 .choice input { width: 1.15rem; min-height: 0; height: 1.15rem; margin: 0; accent-color: var(--accent); }
+
+.practice-form { display: grid; gap: var(--space-16); }
