@@ -1,6 +1,6 @@
 # Arhitectura LearningApp
 
-Statut: propunere Faza 1, încă neimplementată. Codul actual corespunde secțiunii „Starea curentă” din `CURRENT_APP_AUDIT.md`.
+Statut: propunere F1. **Implementat în F2:** §4 (stocare, carantină, backup, migrare, persistență) în forma din `PROJECT_STATUS.md` (module plate, plic versionat în loc de jurnal de evenimente, bază separată pentru progres). Restul rămâne propunere.
 
 ## 1. Constrângeri care determină arhitectura
 
@@ -53,6 +53,9 @@ Statut: propunere Faza 1, încă neimplementată. Codul actual corespunde secți
 Fără framework: `app.js` (17 KB) nu justifică React sau Vue. Un framework ar aduce un pas de build, dependențe și actualizări pe care proprietarul nu le poate întreține de pe telefon. Decizia se reevaluează doar dacă interfața depășește ~15 ecrane cu stare complexă.
 
 ## 4. Date și stocare
+
+**Implementat în F2.** Fiecare salvare este o singură tranzacție IndexedDB: noul `current`, copia `previous` și, cel mult o dată la 24 h, o copie automată. Concurența se tratează prin revizie: o salvare cu revizie veche este respinsă, iar modificarea (o funcție pură) este reaplicată pe datele noi, de maximum 3 ori. Sumele de control se calculează înainte de tranzacție, pentru că IndexedDB închide tranzacția dacă se așteaptă altceva decât operații de stocare. Datele care nu se pot citi se copiază identic în `quarantine`, iar aplicația intră în recuperare până la o decizie explicită.
+
 
 - **Catalog:** pachete validate, păstrate integral (`packs`), plus un index pe entități pentru căutare. Mai multe pachete pot fi active simultan, de exemplu unul public și unul privat. Conflictele de ID între pachete sunt respinse la import.
 - **Progres ca jurnal de evenimente** (`events`): `attempt`, `review`, `lesson-complete`, `self-assessment`, `mission-report`, `sim-run`, `journal`. Stările derivate (intervale, stăpânire) se pot recalcula oricând. Astfel, migrarea și corectarea algoritmilor nu pierd istoricul.

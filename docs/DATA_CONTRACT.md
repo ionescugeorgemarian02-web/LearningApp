@@ -83,3 +83,54 @@ Orice entitate trebuie să aibă o distribuție cel puțin la fel de permisivă 
 | `simulation_record` | `simulations` (reconstruite) |
 
 Importatorul de migrare este planificat. Toate entitățile migrate intră cu `status: "draft"` și `provenance.createdBy: "ai"`.
+
+## 8. Progres și backup (implementat în F2)
+
+Acesta este formatul datelor utilizatorului. Este separat de pachetele de conținut (§1–§7). Starea din interior este modelul v1 din `core.js` (`validateState`).
+
+### 8.1 Plicul de progres (IndexedDB `learningapp.progress.v1`)
+
+| Store | Cheie | Conținut |
+|---|---|---|
+| `state` | `current` | `{format: "learningapp.progress", envelopeVersion: 1, revision, savedAt, reason, checksum: {alg: "sha256", value}, data}`; `checksum` este SHA-256 al formei canonice (chei sortate) a lui `data` |
+| `state` | `previous` | copia valabilă dinaintea ultimei salvări, scrisă în aceeași tranzacție |
+| `snapshots` | `s-<timp>-<motiv>-<n>` | maximum 8; motive: `auto` (cel mult una la 24 h), `pre-restore`, `pre-reset`, `pre-migration`. Cele automate se elimină primele |
+| `quarantine` | `q-<hash>` | `{at, reason, origin, why, bytes, rawText}`: textul exact găsit, nemodificat. Cheia este derivată din conținut, deci redeschiderile nu creează duplicate |
+| `meta` | `info` | `lastBackupAt`, `persistRequestedAt`, `persistGranted` |
+
+În `localStorage`: cheia veche `learningapp.state.v1` (copia dinaintea F2, **nu se modifică și nu se șterge**) și markerul `learningapp.storage.marker` (`{revision, savedAt}`, scris după fiecare salvare).
+
+### 8.2 Reguli
+
+1. **O salvare = o tranzacție:** `current` nou, `previous` și eventualul instantaneu apar împreună sau deloc.
+2. **Revizie optimistă:** salvarea cere ca `current` să aibă revizia așteptată. În caz de conflict (altă filă), modificarea se reaplică pe datele noi, de cel mult 3 ori, apoi eroare.
+3. **Date ilizibile** (JSON deteriorat, format necunoscut, sumă de control greșită, date invalide): copiate în `quarantine`, aplicația intră în **recuperare**, iar orice salvare este refuzată (`RECOVERY_REQUIRED`).
+4. **Date mai noi decât aplicația** (`envelopeVersion` sau `data.version` mai mari): recuperare cu motivul `newer-version`; niciodată coborâte de versiune.
+5. **Recuperare:** restaurare dintr-o copie valabilă (`previous`, instantaneu, copia veche) sau dintr-un backup, ori resetare cu confirmare tastată. `previous` nu se atinge în recuperare. La resetare se păstrează ca instantaneu ultima copie valabilă. Dacă copia de siguranță a originalului nu a putut fi salvată, restaurarea și resetarea sunt refuzate (`QUARANTINE_FAILED`).
+6. **Migrări:** `data.version` mai mică se migrează prin lanțul `migrations[v]`; fiecare pas trebuie să producă `version = v + 1`. Se păstrează instantaneul `pre-migration`, iar scrierea este verificată prin recitire. Dacă migrarea eșuează, originalul rămâne neatins și aplicația intră în recuperare.
+7. **Prima rulare după actualizare:** dacă există `learningapp.state.v1` valid și niciun marker, progresul se mută în `current` (revizia 1), verificat prin recitire. Dacă markerul există, dar `current` lipsește, copia veche se oferă doar ca sursă de recuperare, cu confirmare, ca să nu readucă tăcut date mai vechi.
+
+Motivele de recuperare: `corrupt`, `newer-version`, `migration-failed`, `primary-missing`, `storage-unavailable`.
+
+### 8.3 Fișierul de backup
+
+```json
+{ "format": "learningapp.backup", "backupVersion": 1, "app": "LearningApp", "createdAt": "…", "contents": "progress",
+  "summary": {"journal": 0, "sessions": 0, "completed": 0, "reviews": 0, "theme": "midnight", "goal": 30},
+  "checksum": {"alg": "sha256", "value": "…"}, "data": { "…": "starea v1" } }
+```
+
+Validarea, în ordine, înainte de orice confirmare sau scriere:
+
+1. dimensiune ≤ 20 MB (cod `TOO_LARGE`);
+2. UTF-8 strict (`NOT_UTF8`);
+3. JSON valid (`NOT_JSON`);
+4. format recunoscut (`NOT_BACKUP`);
+5. versiune acceptată (`INCOMPATIBLE`, `NEWER_VERSION`);
+6. secțiune de date și sumă de control prezente (`INCOMPLETE`);
+7. sumă de control corectă (`CHECKSUM`);
+8. date valide conform `validateState` (`INVALID_DATA`).
+
+Se acceptă și exporturile vechi (starea simplă, fără sumă de control), cu avertisment.
+
+**Limite:** backupul conține progresul, jurnalul și setările, **nu și biblioteca importată** (aceasta are export separat). Nu este criptat. Suma de control detectează deteriorarea accidentală, nu falsificarea.

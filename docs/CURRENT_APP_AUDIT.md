@@ -2,6 +2,22 @@
 
 Data: 2026-12-01 · Ramura auditată: `claude/wonderful-brown-4xhgtn` (identică cu `main` la commit `d0ac7ea`) · Auditor: Claude (model AI). Acesta nu este un audit de securitate independent.
 
+## 0. Stare după Faza 2 (2026-12-01)
+
+| ID | Stare | Dovadă |
+|---|---|---|
+| D1 | **Corectat** | Reprodus înainte de corecție (`tests/e2e/regression-d1.e2e.cjs`, commit `4cd618f`, eșuat). Acum: datele corupte merg în carantină, salvarea este blocată, originalul rămâne neatins și exportabil; 9 variante de corupere în `tests/store.test.js`, 2 scenarii în browser |
+| D2 | **Corectat, cu limite** | `store.js` `requestPersistence()` după prima salvare și manual din Setări; refuzul și lipsa suportului sunt tratate. Nu garantează păstrarea datelor, iar textul din aplicație spune acest lucru |
+| D3 | **Corectat** | Sondă pe versiunea veche: cu `localStorage` plin (~5,1 MB), salvarea eșua cu mesaj brut în engleză. Progresul este acum în IndexedDB; test permanent în `phase2.e2e.cjs`. Rămâne riscul amplificării scrierilor la stări foarte mari |
+| D12 (parțial) | Parțial | Mesajele de eroare ale importurilor sunt integral în română; validatorul catalogului tot nu indică câmpul |
+| D6, D7, D8, D9, D10, D11, D13, D14, D15 | **Nemodificate** | Nu fac parte din F2. D7 observat din nou: Service Worker-ul nou se activează abia după închiderea filelor |
+
+Defecte noi observate în F2 și înregistrate pentru etapele următoare:
+
+- **N1.** Înlocuirea catalogului importat nu păstrează o copie a celui vechi (doar confirmare). De rezolvat în F3 odată cu importatorul v2.
+- **N2.** `validateState` elimină câmpurile necunoscute la citire. Compatibilitatea înainte este asigurată doar prin refuzul versiunilor mai noi, nu prin păstrarea câmpurilor.
+- **N3.** O filă veche rămasă deschisă după actualizare poate scrie în cheia veche din `localStorage`; versiunea nouă o ignoră. Efect: acea modificare nu ajunge în noua stocare.
+
 ## 1. Ce s-a executat efectiv
 
 | Verificare | Rezultat |

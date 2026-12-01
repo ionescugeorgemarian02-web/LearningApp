@@ -4,8 +4,8 @@ Fiecare etapă se livrează pe o ramură separată, cu un PR draft. Merge-ul în
 
 | Etapa | Obiectiv | Livrabile | Criteriu de ieșire | Depinde de |
 |---|---|---|---|---|
-| **F1 (curentă)** | Audit, arhitectură, standarde, skilluri | `docs/*`, `tools/*`, `.claude/skills/*`, teste | Documentație și teste trecute; PR draft | — |
-| **F2** | Fundația de date și siguranța progresului | `src/db.js` (IndexedDB versionat, carantină, `persist()`), `src/backup.js` (hash, restaurare verificată), migrarea progresului din `localStorage`, corectarea D1–D3 și D6–D8, CSP | Testele din `TEST_STRATEGY.md` §3 (1, 2, 4, 10) trec; date existente migrate fără pierderi | F1 |
+| **F1 (făcută, integrată: PR #11)** | Audit, arhitectură, standarde, skilluri | `docs/*`, `tools/*`, `.claude/skills/*`, teste | Documentație și teste trecute; PR draft | — |
+| **F2 (făcută; în revizuire)** | Fundația de date și siguranța progresului | `store.js`, `idb.js`, `backup.js`, `safety-ui.js` (IndexedDB atomic, carantină, recuperare, `persist()`, backup verificat), migrarea progresului din `localStorage`, corectarea D1–D3. **Rămase pentru etapele următoare:** D6–D8 și CSP | Testele din `TEST_STRATEGY.md` §3 (1, 2, 4) trec; date existente migrate fără pierderi (verificat în browser, de la versiunea veche) | F1 |
 | **F3** | Contract v2 în aplicație | Importator v2 atomic (mai multe pachete), randarea segmentelor și a tipurilor de itemi, persistența încercărilor | Fixture-ul v2 importat și parcurs complet în Playwright | F2 |
 | **F4** | Motorul pedagogic | `scheduler.js`, `mastery.js`, `session.js`, ecranul „Astăzi”, diagnostic, deblocare pe stăpânire | Testele unitare ale motorului; sesiune completă offline | F3 |
 | **F5** | Elocvență și simulări | Exerciții de scriere cu rubrici și exemple, metrici de suprafață, motorul de simulări, vocabular | Teste pentru simulări și rubrici; verificare manuală pe telefon | F4 |
