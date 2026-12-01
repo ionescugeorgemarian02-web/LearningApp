@@ -1,4 +1,47 @@
-const PREFIX='learningapp-shell-';const CACHE=PREFIX+'v6';const ASSETS=['./','./index.html','./styles.css','./app.js','./core.js','./engine.js','./reader.js','./practice.js','./practice-ui.js','./simulations/salariu.json','./simulations/echipa.json','./simulations/missions.json','./simulations/rubric.json','./storage.js','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./content/catalog.json'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));});
-self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key);await self.clients.claim();})());});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;const allowed=ASSETS.some(p=>new URL(p,self.registration.scope).href===u.href);if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.match(new URL('./index.html',self.registration.scope).href)));}else if(allowed){e.respondWith((async()=>{try{const r=await fetch(e.request);if(r.ok){const c=await caches.open(CACHE);await c.put(e.request,r.clone());}return r;}catch{return (await caches.match(e.request))||Response.error();}})());}});
+const PREFIX = 'learningapp-shell-';
+const CACHE = PREFIX + 'v7';
+const ASSETS = [
+  './', './index.html', './offline.html', './styles.css', './app.js', './core.js',
+  './engine.js', './reader.js', './practice.js', './practice-ui.js', './storage.js', './settings.js', './backup.js',
+  './simulations/salariu.json', './simulations/echipa.json', './simulations/missions.json', './simulations/rubric.json',
+  './manifest.webmanifest', './assets/icon.svg', './assets/icon-192.png', './assets/icon-512.png', './content/catalog.json',
+];
+const scoped = path => new URL(path, self.registration.scope).href;
+const urls = new Set(ASSETS.map(scoped));
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(
+    ASSETS.map(path => new Request(scoped(path), {cache: 'reload'})),
+  )));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key.startsWith(PREFIX) && key !== CACHE) await caches.delete(key);
+    }
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      const page = await cache.match(scoped('./index.html'));
+      if (page) return page;
+      try {
+        return await fetch(request);
+      } catch {
+        return await cache.match(scoped('./offline.html')) ?? new Response(
+          '<!doctype html><html lang="ro"><meta charset="utf-8"><title>LearningApp offline</title><h1>LearningApp este offline</h1><p>Reconectează-te și redeschide aplicația.</p></html>',
+          {status: 503, headers: {'Content-Type': 'text/html; charset=utf-8'}},
+        );
+      }
+    })());
+  } else if (urls.has(request.url)) {
+    event.respondWith(caches.open(CACHE).then(async cache => await cache.match(request) ?? fetch(request)));
+  }
+});
