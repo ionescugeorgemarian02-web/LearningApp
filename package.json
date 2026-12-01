@@ -6,6 +6,6 @@
   "scripts": {
     "test": "node --test",
     "import:knowledge": "node scripts/import-knowledge-base.js",
-    "check": "node --check app.js && node --check core.js && node --check engine.js && node --check practice.js && node --check practice-ui.js && node --check reader.js && node --check settings.js && node --check backup.js && node --check catalog-import.js && node --check scripts/import-knowledge-base.js && node --check storage.js && node --check sw.js"
+    "check": "node --check app.js && node --check core.js && node --check engine.js && node --check practice.js && node --check practice-ui.js && node --check reader.js && node --check study-plan.js && node --check personal-deck.js && node --check settings.js && node --check backup.js && node --check catalog-import.js && node --check scripts/import-knowledge-base.js && node --check storage.js && node --check sw.js"
   }
 }

@@ -1,13 +1,28 @@
+import {validPersonalCard} from './study-plan.js';
 import {isId, scheduleReview, shuffle} from './core.js';
 
 export function blankLearning() {
-  return {questions: {}, cards: {}};
+  return {questions: {}, cards: {}, personalCards: {}, checkpoints: {}};
 }
 
 export function validateLearning(value) {
   const validMap = map => map && typeof map === 'object' && !Array.isArray(map);
   const validDate = date => typeof date === 'string' && Number.isFinite(Date.parse(date));
   if (!value || !validMap(value.questions) || !validMap(value.cards)) throw Error('Date de recapitulare invalide.');
+  const {personalCards = {}, checkpoints = {}} = value;
+  if (!validMap(personalCards) || !validMap(checkpoints)) throw Error('Fișe sau sesiuni invalide.');
+  const personal = Object.entries(personalCards);
+  const savedSessions = Object.entries(checkpoints);
+  if (personal.length > 2000 || savedSessions.length > 10000) throw Error('Prea multe fișe sau sesiuni.');
+  for (const [id, row] of personal) {
+    if (!validPersonalCard(row) || id !== row.id) throw Error('Fișă personală invalidă.');
+  }
+  for (const [id, rows] of savedSessions) {
+    if (!isId(id) || !Array.isArray(rows) || rows.length > 10000 || !rows.every(row =>
+      row && typeof row.key === 'string' && row.key.startsWith('lesson:' + id + ':') &&
+      isId(row.key.slice(('lesson:' + id + ':').length)) && typeof row.correct === 'boolean') ||
+      new Set(rows.map(row => row.key)).size !== rows.length) throw Error('Punct de reluare invalid.');
+  }
   const questions = Object.entries(value.questions);
   const cards = Object.entries(value.cards);
   if (questions.length + cards.length > 100000) throw Error('Prea multe rezultate de recapitulare.');
@@ -25,6 +40,11 @@ export function validateLearning(value) {
   return {
     questions: Object.fromEntries(questions.map(([id, {correct, at, due, interval}]) => [id, {correct, at, due, interval}])),
     cards: Object.fromEntries(cards.map(([id, {due, step}]) => [id, {id, due, step}])),
+    personalCards: Object.fromEntries(personal.map(([id, {front, back, review}]) =>
+      [id, {id, front, back, review: review && {id, due:review.due, step:review.step}}])),
+    checkpoints: Object.fromEntries(savedSessions.map(([id, rows]) =>
+      [id, rows.map(({key, correct}) => ({key, correct}))])),
+
   };
 }
 
@@ -44,6 +64,19 @@ export function dueQuestions(items, learning, now = Date.now()) {
 
 export function createSession(items, now = Date.now()) {
   return {items: items.map(item => ({...item, options: shuffle(item.options)})), index: 0, selected: null, score: 0, startedAt: now};
+}
+
+export function resumeLessonSession(lesson, checkpoint, now = Date.now()) {
+  const session = createSession(lessonItems(lesson), now);
+  const saved = new Map((checkpoint ?? []).map(row => [row.key, row.correct]));
+  session.answers = [];
+  for (const item of session.items) {
+    if (!saved.has(item.key)) break;
+    session.answers.push({key:item.key, correct:saved.get(item.key)});
+  }
+  session.index = session.answers.length;
+  session.score = session.answers.filter(row => row.correct).length;
+  return session;
 }
 
 export function evaluateAnswer(item, index, previous, now = Date.now()) {

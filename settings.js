@@ -1,5 +1,5 @@
 import {importKnowledgeFolder} from './catalog-import.js';
-import {goals, validateCatalog} from './core.js';
+import {goals, topics, validateCatalog} from './core.js';
 import {addCatalog, clearCatalog, deleteData, downloadJSON, exportProgress, importProgress, MAX_BACKUP_SIZE, parseFile, saveCatalog} from './storage.js';
 import {validateBackup} from './backup.js';
 
@@ -63,12 +63,36 @@ export function renderSettings({root, el, btn, card, box, heading, state, themeN
     finally { folder.value = ''; folder.disabled = false; }
   });
 
+  const preferences = el('form', 'card');
+  preferences.append(el('h2', '', 'Interese de învățare'));
+  const interests = el('fieldset');
+  interests.append(el('legend', '', 'Alege ce vrei să apară mai întâi în plan'));
+  for (const topic of topics) {
+    const input = el('input');
+    input.type = 'checkbox';
+    input.name = 'topic';
+    input.value = topic;
+    input.checked = state.topics.includes(topic);
+    const option = el('label', 'choice');
+    option.append(input, document.createTextNode(topic));
+    interests.append(option);
+  }
+  const saveInterests = el('button', 'btn secondary', 'Salvează interesele');
+  preferences.append(interests, saveInterests);
+  preferences.addEventListener('submit', async event => {
+    event.preventDefault();
+    const selected = new FormData(preferences).getAll('topic');
+    saveInterests.disabled = true;
+    if (await commit(current => ({...current, topics:selected}))) notify('Interese actualizate.');
+    saveInterests.disabled = false;
+  });
+
   const availability = el('p', '', offlineStatus());
   availability.id = 'offline-status';
   availability.setAttribute('role', 'status');
   root.append(heading('Preferințe', 'Configurează academia', 'Aspect, conținut și copii de siguranță.'),
     card(el('h2', '', 'Utilizare offline'), availability),
-    card(el('h2', '', 'Aspect'), themes, label),
+    card(el('h2', '', 'Aspect'), themes, label), preferences,
     card(el('h2', '', 'Bibliotecă locală'),
       el('p', '', 'Importă un pachet de conținut verificat. Acesta este stocat pe dispozitiv.'),
       fileField('Import catalog JSON', async value => {
