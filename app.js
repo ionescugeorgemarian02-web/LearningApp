@@ -166,6 +166,8 @@ function library() {
   filter();
   root.append(label, count, results);
 }
+function seconds(){return Math.min(86400,Math.floor((timerAccum+(timerStart===null?0:Date.now()-timerStart))/1000));}
+function updateClock(){const t=$('#timer');if(t){const n=seconds();t.textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}}
 function train(){const t=el('div','timer','00:00');t.id='timer';root.append(heading('Training','Sesiune de concentrare','Cronometrează studiul sau practica. Sesiunea nu se înregistrează până când o salvezi.'),card(el('span','eyebrow','CRONOMETRU'),t,box('actions',btn(timerStart===null?'Pornește':'Pauză',()=>{if(timerStart===null)timerStart=Date.now();else{timerAccum+=Date.now()-timerStart;timerStart=null;}render();}),btn('Salvează sesiunea',()=>{const n=seconds();if(!n){notify('Pornește mai întâi cronometrul.');return;}if(commit({...state,sessions:[...state.sessions,{at:new Date().toISOString(),seconds:n}]})){timerStart=null;timerAccum=0;render();notify('Sesiune salvată.');}},'secondary'),btn('Resetează',()=>{timerStart=null;timerAccum=0;render();},'secondary'))),card(icon('journal'),el('h2','','Jurnal practic'),el('p','','Notează ce ai aplicat și ce ai observat.'),link('Deschide jurnalul','journal')));updateClock();root.append(link('Simulări și misiuni', 'practice'));
 const items = dueQuestions(catalog.lessons.filter(l => state.completed.some(x => x.id === l.id)).flatMap(lessonItems), learning);
 if (items.length) root.append(link('Exersează întrebările (' + items.length + ')', 'quiz'));
