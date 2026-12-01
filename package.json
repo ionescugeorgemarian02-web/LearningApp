@@ -5,6 +5,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check app.js && node --check core.js && node --check engine.js && node --check storage.js && node --check sw.js"
+    "check": "node --check app.js && node --check core.js && node --check engine.js && node --check practice.js && node --check practice-ui.js && node --check storage.js && node --check sw.js"
   }
 }

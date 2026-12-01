@@ -1,7 +1,7 @@
 export const topics = ['Leadership', 'Negociere', 'Comunicare', 'Inteligență emoțională', 'Productivitate'];
 export const goals = [10, 15, 20, 30, 45, 60];
 
-export function blankState(){return {version:1,theme:"midnight",goal:30,onboardDone:false,topics:[],diagnosticDone:false,journal:[],sessions:[],completed:[],reviews:[]};}
+export function blankState(){return {version:1,theme:"midnight",goal:30,onboardDone:false,topics:[],diagnosticDone:false,missions:[],simulations:[],journal:[],sessions:[],completed:[],reviews:[]};}
 
 export function isId(x){return typeof x==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/.test(x);}
 
@@ -28,14 +28,24 @@ export function validateCatalog(c){
 export function validateState(s){
  const date=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));
  if(!s||s.version!==1||!["midnight","obsidian","aurora"].includes(s.theme)||!goals.includes(s.goal)||!Array.isArray(s.journal)||!Array.isArray(s.sessions)||!Array.isArray(s.completed)||!Array.isArray(s.reviews))throw Error("Backup incompatibil.");
- const {onboardDone = false, topics: selectedTopics = [], diagnosticDone = false} = s;
+ const {onboardDone = false, topics: selectedTopics = [], diagnosticDone = false, missions = [], simulations = []} = s;
  if(typeof diagnosticDone !== 'boolean' || typeof onboardDone !== 'boolean' || !Array.isArray(selectedTopics) ||
     !selectedTopics.every(topic => topics.includes(topic)) || new Set(selectedTopics).size !== selectedTopics.length) {
    throw Error('Preferințe invalide.');
  }
+ const validMissions = Array.isArray(missions) && missions.length <= 10000 &&
+   missions.every(row => row && isId(row.id) && /^\d{4}-\d{2}-\d{2}$/.test(row.day) &&
+     ['done', 'skipped'].includes(row.status) && typeof row.note === 'string' && row.note.length <= 3000) &&
+   new Set(missions.map(row => row.day + ':' + row.id)).size === missions.length;
+ const validSimulations = Array.isArray(simulations) && simulations.length <= 1000 &&
+   simulations.every(row => row && isId(row.id) && date(row.at) && isId(row.ending) &&
+     row.scores && Object.entries(row.scores).every(([id, n]) => ['leadership','negociere','comunicare','empatie','conflict'].includes(id) && Number.isInteger(n) && Math.abs(n) <= 100) &&
+     row.rubric && Object.entries(row.rubric).every(([id, n]) => ['coerenta','empatie','rezultat'].includes(id) && Number.isInteger(n) && n >= 1 && n <= 5)) &&
+   new Set(simulations.map(row => row.id)).size === simulations.length;
+ if (!validMissions || !validSimulations) throw Error('Date de practică invalide.');
  if(s.journal.length>10000||s.sessions.length>100000||s.completed.length>100000||s.reviews.length>100000)throw Error("Backup prea mare.");
  if(!s.journal.every(x=>x&&isId(x.id)&&date(x.at)&&isText(x.text,10000))||new Set(s.journal.map(x=>x.id)).size!==s.journal.length||!s.sessions.every(x=>x&&date(x.at)&&Number.isInteger(x.seconds)&&x.seconds>0&&x.seconds<=86400)||!s.completed.every(x=>x&&isId(x.id)&&date(x.at))||new Set(s.completed.map(x=>x.id)).size!==s.completed.length||!s.reviews.every(x=>x&&isId(x.id)&&date(x.due)&&Number.isInteger(x.step)&&x.step>=0&&x.step<=6)||new Set(s.reviews.map(x=>x.id)).size!==s.reviews.length)throw Error("Date de progres invalide.");
- return {version:1,theme:s.theme,goal:s.goal,onboardDone,diagnosticDone,topics:[...selectedTopics],journal:s.journal.map(({id,at,text})=>({id,at,text})),sessions:s.sessions.map(({at,seconds})=>({at,seconds})),completed:s.completed.map(({id,at})=>({id,at})),reviews:s.reviews.map(({id,due,step})=>({id,due,step}))};
+ return {version:1,theme:s.theme,goal:s.goal,onboardDone,diagnosticDone,missions:missions.map(({id,day,status,note})=>({id,day,status,note})),simulations:simulations.map(({id,at,ending,scores,rubric})=>({id,at,ending,scores:{...scores},rubric:{...rubric}})),topics:[...selectedTopics],journal:s.journal.map(({id,at,text})=>({id,at,text})),sessions:s.sessions.map(({at,seconds})=>({at,seconds})),completed:s.completed.map(({id,at})=>({id,at})),reviews:s.reviews.map(({id,due,step})=>({id,due,step}))};
 }
 
 export function dayKey(t){const d=new Date(t);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
