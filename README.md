@@ -10,3 +10,5 @@ content/catalog.json este intenționat gol. Vezi docs/content-contract.md. Schem
 Node: npm run check și npm test. Nu necesită npm install. Verificarea manuală pe Android/iOS, offline și accesibilitatea rămân necesare. Pentru modificări ale shell-ului, actualizează versiunea cache din sw.js. Timerul funcționează în timpul sesiunii deschise și nu promite notificări în fundal.
 ## Publicare ulterioară
 PWA înaintea unui wrapper nativ. Publicarea comercială în magazine implică cerințe, taxe și verificări suplimentare, neincluse aici. Nu sunt implementate conturi, plăți, sincronizare cloud, evaluare AI sau simulări ramificate. Jurnalul nu reprezintă un test psihologic.
+## Documentație de proiect
+Starea curentă și punctul de reluare: `docs/PROJECT_STATUS.md`. Audit, arhitectură, contractul de date v2, curriculum, protocol de cercetare, porți de calitate, UX, plan și teste: `docs/`. Validatoare: `tools/`. Skilluri Claude de proiect: `.claude/skills/`.

@@ -1,4 +1,4 @@
-# Contract de integrare v1 (provizoriu)
+# Contract de integrare v1 (implementat în aplicația actuală; succesor: docs/DATA_CONTRACT.md — v2)
 Catalogul este un obiect JSON cu version: 1 și patru liste: modules, sources, lessons, cards.
 - modules: id, title, description.
 - sources: id, title, author, license, url (opțional, HTTP/HTTPS).

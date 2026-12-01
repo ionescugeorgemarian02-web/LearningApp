@@ -1,0 +1,77 @@
+{
+  "format": "learningapp.pack",
+  "schemaVersion": 2,
+  "pack": { "id": "pack.test-fixture", "version": "0.0.1", "title": "Fixture sintetic pentru teste automate — nu este conținut educațional", "language": "ro", "distribution": "private" },
+  "sources": [
+    { "id": "src.test-textbook", "rev": 1, "status": "validated", "rights": { "origin": "original", "license": "test-only", "distribution": "private" }, "provenance": { "createdBy": "ai" },
+      "kind": "textbook", "authors": ["Autor Fictiv"], "title": "Manual fictiv de test", "year": 2020, "doi": null, "url": "https://example.org/manual-test",
+      "access": "open", "reuse": "link-only", "verifiedAt": "2026-12-01", "consulted": ["Capitolul 1"], "limitations": "Sursă fictivă, folosită doar în teste." }
+  ],
+  "claims": [
+    { "id": "clm.test-claim", "rev": 1, "status": "validated", "rights": { "origin": "original", "license": "test-only", "distribution": "private" }, "provenance": { "createdBy": "ai" },
+      "text": "Afirmație de test, fără valoare factuală.", "evidenceType": "textbook-consensus", "inference": "descriptive", "confidence": "low",
+      "support": [{ "sourceId": "src.test-textbook", "locator": "Capitolul 1", "relation": "supports" }], "limitations": "Doar pentru teste." }
+  ],
+  "concepts": [
+    { "id": "con.test-concept", "rev": 1, "status": "validated", "rights": { "origin": "original", "license": "test-only", "distribution": "private" }, "provenance": { "createdBy": "ai" },
+      "name": "Concept de test", "definition": "Definiție de test.", "claimIds": ["clm.test-claim"], "relatedIds": [], "prerequisiteIds": [], "misconceptions": ["Confuzie de test."] }
+  ],
+  "competencies": [
+    { "id": "cmp.test-competency", "rev": 1, "status": "validated", "rights": { "origin": "original", "license": "test-only", "distribution": "private" }, "provenance": { "createdBy": "ai" },
+      "name": "Competență de test", "description": "Descriere de test.", "domain": "transversal", "level": 1, "indicators": ["Indicator observabil de test."], "prerequisiteIds": [], "conceptIds": ["con.test-concept"] }
+  ],
+  "tracks": [
+    { "id": "trk.test-track", "rev": 1, "status": "validated", "rights": { "origin": "original", "license": "test-only", "distribution": "private" }, "provenance": { "createdBy": "ai" },
+      "title": "Traseu de test", "moduleIds": ["mod.test-module"] }
+  ],
+  "modules": [
+    { "id": "mod.test-module", "rev": 1, "status": "validated", "rights": { "origin": "original", "license": "test-only", "distribution": "private" }, "provenance": { "createdBy": "ai" },
+      "title": "Modul de test", "description": "Descriere de test.", "competencyIds": ["cmp.test-competency"], "prerequisiteIds": [], "lessonIds": ["les.test-lesson"], "diagnosticItemIds": ["itm.test-single"], "masteryThreshold": 0.8 }
+  ],
+  "lessons": [
+    { "id": "les.test-lesson", "rev": 1, "status": "validated", "rights": { "origin": "original", "license": "test-only", "distribution": "private" }, "provenance": { "createdBy": "ai" },
+      "title": "Lecție de test", "moduleId": "mod.test-module", "minutes": 10, "objectives": ["Obiectiv de test."], "conceptIds": ["con.test-concept"],
+      "segments": [
+        { "type": "text", "heading": "Secțiune de test", "body": "Text explicativ de test.", "claimIds": ["clm.test-claim"] },
+        { "type": "fiction", "body": "Exemplu fictiv, marcat ca atare.", "claimIds": [] }
+      ],
+      "itemIds": ["itm.test-single", "itm.test-rewrite"], "cardIds": ["crd.test-card"], "simulationIds": ["sim.test-sim"], "missionId": "mis.test-mission" }
+  ],
+  "items": [
+    { "id": "itm.test-single", "rev": 1, "status": "validated", "rights": { "origin": "original", "license": "test-only", "distribution": "private" }, "provenance": { "createdBy": "ai" },
+      "type": "single-choice", "purpose": "practice", "difficulty": 1, "prompt": "Întrebare de test?", "competencyIds": ["cmp.test-competency"], "conceptIds": ["con.test-concept"],
+      "options": [ { "id": "a", "text": "Varianta A", "correct": true, "feedback": "Explicație A." }, { "id": "b", "text": "Varianta B", "correct": false, "feedback": "Explicație B." } ] },
+    { "id": "itm.test-rewrite", "rev": 1, "status": "validated", "rights": { "origin": "original", "license": "test-only", "distribution": "private" }, "provenance": { "createdBy": "ai" },
+      "type": "rewrite", "purpose": "transfer", "difficulty": 2, "prompt": "Reformulează mesajul de test.", "competencyIds": ["cmp.test-competency"], "rubricId": "rub.test-rubric", "timeLimitSec": 120,
+      "exemplars": [ { "quality": "strong", "text": "Exemplu puternic de test.", "commentary": "De ce este puternic." }, { "quality": "weak", "text": "Exemplu slab de test.", "commentary": "De ce este slab." } ] }
+  ],
+  "cards": [
+    { "id": "crd.test-card", "rev": 1, "status": "validated", "rights": { "origin": "original", "license": "test-only", "distribution": "private" }, "provenance": { "createdBy": "ai" },
+      "front": "Față de test", "back": "Verso de test", "conceptId": "con.test-concept", "claimIds": ["clm.test-claim"] }
+  ],
+  "simulations": [
+    { "id": "sim.test-sim", "rev": 1, "status": "validated", "rights": { "origin": "original", "license": "test-only", "distribution": "private" }, "provenance": { "createdBy": "ai" },
+      "title": "Simulare de test", "context": "Context fictiv de test.", "fictional": true, "competencyIds": ["cmp.test-competency"],
+      "variables": [ { "id": "trust", "label": "Încredere", "initial": 0 } ], "startNodeId": "start",
+      "nodes": [
+        { "id": "start", "text": "Nod inițial.", "choices": [
+          { "text": "Alegerea 1", "next": "end-a", "effects": { "trust": 1 }, "feedback": "Feedback 1." },
+          { "text": "Alegerea 2", "next": "end-b", "effects": { "trust": -1 }, "feedback": "Feedback 2." } ] },
+        { "id": "end-a", "text": "Final A.", "terminal": true, "debrief": "Analiză A." },
+        { "id": "end-b", "text": "Final B.", "terminal": true, "debrief": "Analiză B." }
+      ] }
+  ],
+  "missions": [
+    { "id": "mis.test-mission", "rev": 1, "status": "validated", "rights": { "origin": "original", "license": "test-only", "distribution": "private" }, "provenance": { "createdBy": "ai" },
+      "title": "Misiune de test", "instructions": "Instrucțiuni de test.", "competencyIds": ["cmp.test-competency"], "successCriteria": ["Criteriu de test."], "safeguards": ["Limită de test."] }
+  ],
+  "rubrics": [
+    { "id": "rub.test-rubric", "rev": 1, "status": "validated", "rights": { "origin": "original", "license": "test-only", "distribution": "private" }, "provenance": { "createdBy": "ai" },
+      "title": "Rubrică de test", "criteria": [ { "label": "Claritate", "levels": [ { "score": 0, "descriptor": "Neclar." }, { "score": 2, "descriptor": "Clar." } ] } ] }
+  ],
+  "terms": [
+    { "id": "trm.test-term", "rev": 1, "status": "validated", "rights": { "origin": "original", "license": "test-only", "distribution": "private" }, "provenance": { "createdBy": "ai" },
+      "term": "termen", "definition": "Definiție de test.", "examples": ["Exemplu de test."] }
+  ],
+  "retired": []
+}
