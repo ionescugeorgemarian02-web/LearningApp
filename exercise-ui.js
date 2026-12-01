@@ -27,7 +27,7 @@ export function exerciseCard(h, ctx, item, lesson) {
   }
   const retry = () => h.btn('Încearcă din nou', () => ctx.rerender(), 'secondary');
   async function finishAttempt(graded, response) {
-    if (!(await record(graded, response))) { h.notify('Încercarea nu a putut fi salvată.'); return; }
+    if (!(await record(graded, response))) { h.notify('Încercarea nu a putut fi salvată.'); feedback.append(retry()); return; }
     feedback.append(retry());
     if (typeof ctx.onContinue === 'function') feedback.append(h.btn(ctx.continueLabel || 'Următorul exercițiu', () => ctx.onContinue(item.id), 'secondary'));
   }
