@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
+    "test:py": "python3 -I -m unittest discover -s tests -p test_*.py",
+    "validate": "node tools/content/validate.mjs",
     "check": "node --check app.js && node --check core.js && node --check storage.js && node --check sw.js"
   }
 }
