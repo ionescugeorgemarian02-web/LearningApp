@@ -4,12 +4,12 @@ Principiu: **orice verificare care poate fi deterministă se face prin cod**, nu
 
 ## 1. Comenzi (rulează în Claude Code Cloud; nu necesită `npm install`)
 
-| Comandă | Ce verifică | Stare la 2026-12-01 |
+| Comandă | Ce verifică | Stare la 2026-12-02 |
 |---|---|---|
 | `npm run check` | Sintaxa JS a shell-ului | trecut |
-| `npm test` | `core` (6) + `contract` (30) + `backup` (14) + `store` (41) + `catalog-store` (5) | 96/96 trecute |
-| `npm run test:e2e` | Chromium real: regresia D1 (3 verificări) + 14 scenarii (IndexedDB real, Service Worker, offline, actualizare de la versiunea veche) | trecute |
-| `python3 -I -m unittest discover -s tests -p 'test_*.py'` | auditul bazei vechi (6) + `ro_lint`, `doi_check` (10) | 16/16 trecute |
+| `npm test` | `core` (6) + `contract` (30) + `contract-integrity` (79) + `backup` (14) + `store` (41) + `catalog-store` (5) + `library` (32) + `published` (12) + `full-backup` (9) + `import-security` (10) + `state-v2` (11) + `exercises` (12) + `pedagogy` (12) | 273/273 trecute |
+| `npm run test:e2e` | Chromium real: regresia D1 (3 verificări) + 14 scenarii F2 + 10 scenarii F3B + 8 scenarii F3C (toate cele 8 tipuri de exerciții în browser, parcurgere vs. promovare, simulare întreruptă și reluată, actualizare de catalog, misiuni/notițe/plan/fișe, date `gh-pages`, migrare 1→2 de la F2 și offline, backup complet cu încercări) | 35 trecute |
+| `python3 -I -m unittest discover -s tests -p 'test_*.py'` | auditul bazei vechi (6) + `ro_lint` (6) + `doi_check` (11) | 23/23 trecute |
 | `node tools/content/validate.mjs <pack>` | validarea unui pachet de conținut | folosit pe fixture |
 | `tools/package-skills.sh <out> <skill-creator-dir>` | împachetarea skillurilor | 7 arhive create |
 
@@ -30,6 +30,23 @@ Principiu: **orice verificare care poate fi deterministă se face prin cod**, nu
 - **Verificare prin mutație:** 14 apărări din `store.js` au fost stricate pe rând; suita le-a prins pe toate 14. Rularea a fost manuală, nu este automatizată.
 - **Browser:** `tests/e2e/phase2.e2e.cjs`. Rulat și pe versiunea veche (`APP_ROOT`): 9 din cele 12 teste de atunci au eșuat, deci pot detecta regresii. Cele 3 care au trecut descriu comportament existent (reflecții persistente, offline) sau pornesc oricum de la versiunea nouă.
 - Playwright nu este dependență a repository-ului; rulează în mediul cloud unde este preinstalat.
+
+## 2.2 Teste F3B (importator v2, backup complet, date publicate, securitate)
+
+- **`library.test.js`:** import conform (pachetul stocat este identic cu cel importat), respingeri (authoring, referințe, tipuri, URL, BiDi, HTML, recenzie expirată, verdict G3), erori de stocare (cotă, abort, commit, indisponibil, concurență), reguli de actualizare, retrageri și alias-uri de progres, rollback, proiecție. Fiecare respingere verifică și că instantaneul stocării este neschimbat.
+- **`published.test.js`:** date generate cu codul ramurii `gh-pages` (`tests/fixtures/published-gh-pages.json`, sintetice): mapare, citire doar-citire, migrare prin `ProgressStore`, prioritate F2, date ilizibile, eșec de scriere.
+- **`full-backup.test.js`:** export/restaurare pe dispozitiv gol, compatibilitate F2, deteriorare, eșec la bibliotecă sau la progres (rollback al bibliotecii).
+- **`import-security.test.js`:** URL, text ascuns, chei periculoase, CSP, absența `innerHTML`/`eval`, lista offline a SW.
+- **Verificare prin mutație (manuală, nu automatizată):** 36 de reguli din `library.js`, `catalog-view.js`, `progress-alias.js`, `published.js`, `full-backup.js`, `backup.js`, `integrity.mjs`, `contract.mjs` și `core.js` au fost stricate pe rând; prima rulare a lăsat 7 supraviețuitori reali, pentru care s-au adăugat teste, și 2 tipare nepotrivite, corectate. La reluare 11 din 12 au fost prinse; supraviețuitorul rămas (`seen.has(cur)` în `libraryAliases`) este un mutant echivalent (ieșire timpurie; rezultatul este protejat de regula „nu urma o legătură intermediară”).
+- **Browser:** `tests/e2e/phase3b.e2e.cjs` (IndexedDB și Service Worker reale; cota simulată prin înlocuirea `IDBObjectStore.put`).
+
+## 2.3 Teste F3C (progres v2, exerciții, simulări, stare pedagogică)
+
+- **`state-v2.test.js`:** migrare aditivă, plic v1 → v2 cu instantaneu `pre-migration`, eșec de scriere în migrare, copie `localStorage`, versiune mai nouă, backup F2.
+- **`exercises.test.js`:** pachet cu **toate** tipurile de itemi, validat de contract; evaluare pozitivă și negativă pentru fiecare tip; autoevaluare; simulări cu reluare și detectarea parcurgerilor alterate.
+- **`pedagogy.test.js`:** cele șase noțiuni sunt distincte; încercările la revizii vechi nu transferă promovarea.
+- **Verificare prin mutație (manuală):** 24 de reguli din `exercises.js` și `pedagogy.js` stricate pe rând; 4 supraviețuitori reali la prima rulare au primit teste; la reluare toate prinse (un tipar nepotrivit).
+- **Browser:** `tests/e2e/phase3c.e2e.cjs`. Rulat pe codul F3B (`APP_ROOT`): 7 din 8 scenarii eșuează.
 
 ## 3. Cazuri obligatorii (de implementat odată cu codul)
 

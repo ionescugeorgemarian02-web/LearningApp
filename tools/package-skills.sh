@@ -12,7 +12,7 @@ trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$OUT"
 cp -r "$ROOT/.claude/skills/." "$STAGE/"
 mkdir -p "$STAGE/knowledgebase-validator/scripts"
-cp "$ROOT/tools/content/contract.mjs" "$ROOT/tools/content/validate.mjs" "$ROOT/tools/legacy_kb_audit.py" "$STAGE/knowledgebase-validator/scripts/"
+cp "$ROOT"/tools/content/*.mjs "$ROOT/tools/legacy_kb_audit.py" "$STAGE/knowledgebase-validator/scripts/"
 for dir in "$STAGE"/*/; do
   name="$(basename "$dir")"
   if [ -n "$SC" ] && [ -d "$SC/scripts" ]; then

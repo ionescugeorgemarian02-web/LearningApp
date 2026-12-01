@@ -85,7 +85,7 @@ for (const [name, make] of Object.entries(CORRUPT_CASES)) {
 }
 
 test('date mai noi decât aplicația (plic sau stare): recuperare «versiune mai nouă», nimic modificat', async () => {
-  for (const mutate of [env => ({ ...env, envelopeVersion: 9 }), async (env, s) => { const d = { ...env.data, version: 2 }; return s._makeEnvelope(d, 5, 'x'); }]) {
+  for (const mutate of [env => ({ ...env, envelopeVersion: 9 }), async (env, s) => { const d = { ...env.data, version: 3 }; return s._makeEnvelope(d, 5, 'x'); }]) {
     const { backend, mk } = setup(); const seed = mk(); await seed.open(); await seed.update(theme('aurora'));
     backend.setRaw('state', 'current', await mutate(backend.raw('state', 'current'), seed));
     const raw = backend.raw('state', 'current'); const s = mk(); const r = await s.open();
@@ -279,6 +279,7 @@ test('conflict persistent: după 3 încercări eroare clară, fără suprascrier
 });
 
 // ---------------------------------------------------------------- migrations
+const V1 = { stateVersion: 1, validate: d => { if (d.version !== 1 || !Array.isArray(d.journal)) throw new Error('v1 invalid'); return d; }, blank: () => ({ version: 1, theme: 'midnight', goal: 30, journal: [], sessions: [], completed: [], reviews: [] }) };
 const V2 = { stateVersion: 2, validate: d => { if (d.version !== 2 || !Array.isArray(d.extra)) throw new Error('v2 invalid'); return d; }, blank: () => ({ version: 2, extra: [] }) };
 
 test('runMigrations: lanț valid, lipsă și rezultat invalid', () => {
@@ -288,7 +289,7 @@ test('runMigrations: lanț valid, lipsă și rezultat invalid', () => {
 });
 
 test('migrare reușită: instantaneu «pre-migration» cu versiunea veche, notificare, fără re-migrare', async () => {
-  const { backend, mk } = setup(); const v1 = mk(); await v1.open(); await v1.update(entry('a', 'păstrat'));
+  const { backend, mk } = setup(); const v1 = mk(V1); await v1.open(); await v1.update(entry('a', 'păstrat'));
   const s = mk({ ...V2, migrations: { 1: d => ({ ...d, version: 2, extra: [] }) } }); const r = await s.open();
   assert.equal(r.status, 'ok'); assert.equal(r.state.version, 2); assert.equal(r.state.journal[0].text, 'păstrat'); assert.equal(r.notices.length, 1);
   const snap = (await s.listSnapshots()).find(x => x.reason === 'pre-migration'); assert.ok(snap && snap.valid);
@@ -298,14 +299,14 @@ test('migrare reușită: instantaneu «pre-migration» cu versiunea veche, notif
 
 test('migrare eșuată (excepție / rezultat invalid / scriere eșuată): original neatins, salvarea blocată', async () => {
   for (const [label, migrations, fault] of [['excepție', { 1: () => { throw new Error('boom'); } }], ['versiune greșită', { 1: d => d }], ['scriere', { 1: d => ({ ...d, version: 2, extra: [] }) }, true]]) {
-    const { backend, mk } = setup(); const v1 = mk(); await v1.open(); await v1.update(entry('a'));
+    const { backend, mk } = setup(); const v1 = mk(V1); await v1.open(); await v1.update(entry('a'));
     const original = backend.raw('state', 'current');
     if (fault) backend.failNext({ op: 'put', store: 'state', key: 'current', mode: 'rw' }, quota(), 1);
     const s = mk({ ...V2, migrations }); const r = await s.open();
     assert.equal(r.status, 'recovery', label); assert.equal(r.recovery.reason, 'migration-failed', label);
     assert.deepEqual(backend.raw('state', 'current'), original, label);
     await rejectsCode(s.update(theme('aurora')), 'RECOVERY_REQUIRED');
-    assert.equal((await mk().open()).status, 'ok', 'versiunea veche a aplicației încă poate citi datele: ' + label);
+    assert.equal((await mk(V1).open()).status, 'ok', 'versiunea veche a aplicației încă poate citi datele: ' + label);
   }
 });
 

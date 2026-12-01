@@ -3,7 +3,9 @@
 import { validateState } from './core.js';
 
 export const BACKUP_FORMAT = 'learningapp.backup';
-export const BACKUP_VERSION = 1;
+export const BACKUP_VERSION = 1;          // progress-only backup (F2); still produced by buildBackup and always accepted
+export const FULL_BACKUP_VERSION = 2;     // progress + imported library (F3B)
+export const MAX_SUPPORTED_BACKUP_VERSION = 2;
 export const MAX_BACKUP_BYTES = 20 * 1024 * 1024;
 
 export class BackupError extends Error {
@@ -78,6 +80,16 @@ export async function buildBackup(state, now = Date.now()) {
   return { format: BACKUP_FORMAT, backupVersion: BACKUP_VERSION, app: 'LearningApp', createdAt: new Date(now).toISOString(), contents: 'progress', summary: summarizeState(data), checksum: await checksumOf(data), data };
 }
 
+// Full backup: progress plus the imported library. `library` = { v2: record|null, v1: catalog|null, published: {state, learning}|null }.
+// The checksum covers `data` AND `library`, so neither section can be altered or truncated without detection.
+export async function buildFullBackup(state, library, now = Date.now()) {
+  const data = validateState(state);
+  const lib = { v2: library?.v2 ?? null, v1: library?.v1 ?? null, published: library?.published ?? null };
+  const summary = { ...summarizeState(data), library: { packs: lib.v2?.packs?.length ?? 0, v1: !!lib.v1, published: !!lib.published } };
+  return { format: BACKUP_FORMAT, backupVersion: FULL_BACKUP_VERSION, app: 'LearningApp', createdAt: new Date(now).toISOString(), contents: 'progress+library', summary,
+    checksum: await checksumOf({ data, library: lib }), data, library: lib };
+}
+
 export function decodeUtf8Strict(bytes) {
   try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
   catch { throw new BackupError('NOT_UTF8', 'Fișierul nu este text UTF-8 valid. Pare deteriorat sau nu este un backup LearningApp.'); }
@@ -98,20 +110,28 @@ export async function parseBackupText(text, { validate = validateState } = {}) {
 
   if (doc.format === BACKUP_FORMAT) {
     if (!Number.isInteger(doc.backupVersion) || doc.backupVersion < 1) throw new BackupError('INCOMPATIBLE', 'Versiunea backupului este invalidă.');
-    if (doc.backupVersion > BACKUP_VERSION) throw new BackupError('NEWER_VERSION', 'Backupul a fost creat de o versiune mai nouă a aplicației. Actualizează aplicația înainte de restaurare.');
+    if (doc.backupVersion > MAX_SUPPORTED_BACKUP_VERSION) throw new BackupError('NEWER_VERSION', 'Backupul a fost creat de o versiune mai nouă a aplicației. Actualizează aplicația înainte de restaurare.');
+    const full = doc.backupVersion === FULL_BACKUP_VERSION;
+    if (full && (doc.library === null || typeof doc.library !== 'object' || Array.isArray(doc.library))) throw new BackupError('INCOMPLETE', 'Backup incomplet: lipsește secțiunea bibliotecii.');
     if (doc.data === null || typeof doc.data !== 'object' || Array.isArray(doc.data)) throw new BackupError('INCOMPLETE', 'Backup incomplet: lipsește secțiunea de date.');
     const c = doc.checksum;
     if (!c || c.alg !== 'sha256' || typeof c.value !== 'string' || !/^[0-9a-f]{64}$/.test(c.value)) throw new BackupError('INCOMPLETE', 'Backup incomplet: lipsește suma de control.');
-    if ((await sha256Hex(canonicalJSON(doc.data))) !== c.value) throw new BackupError('CHECKSUM', 'Suma de control nu se potrivește: fișierul a fost modificat sau deteriorat.');
-    if (Number.isInteger(doc.data.version) && doc.data.version > 1) throw new BackupError('NEWER_VERSION', 'Datele din backup provin de la o versiune mai nouă a aplicației.');
+    if ((await sha256Hex(canonicalJSON(full ? { data: doc.data, library: doc.library } : doc.data))) !== c.value) throw new BackupError('CHECKSUM', 'Suma de control nu se potrivește: fișierul a fost modificat sau deteriorat.');
+    if (Number.isInteger(doc.data.version) && doc.data.version > 2) throw new BackupError('NEWER_VERSION', 'Datele din backup provin de la o versiune mai nouă a aplicației.');
     let data;
     try { data = validate(doc.data); } catch (e) { throw new BackupError('INVALID_DATA', 'Datele din backup nu sunt valide: ' + stateProblem(e)); }
+    if (full) {
+      const L = doc.library, okPart = x => x === null || (typeof x === 'object' && !Array.isArray(x));
+      if (!['v2', 'v1', 'published'].every(k => Object.hasOwn(L, k) && okPart(L[k]))) throw new BackupError('INCOMPLETE', 'Backup incomplet: secțiunea bibliotecii este deteriorată.');
+      return { kind: 'full-backup', data, library: { v2: L.v2, v1: L.v1, published: L.published }, createdAt: typeof doc.createdAt === 'string' ? doc.createdAt : null,
+        summary: summarizeState(data), warnings: [] };
+    }
     return { kind: 'backup', data, createdAt: typeof doc.createdAt === 'string' ? doc.createdAt : null, summary: summarizeState(data), warnings: [] };
   }
 
   // Older exports were the bare state object, without a checksum.
   if (Number.isInteger(doc.version) && Array.isArray(doc.journal) && Array.isArray(doc.sessions)) {
-    if (doc.version > 1) throw new BackupError('NEWER_VERSION', 'Fișierul provine de la o versiune mai nouă a aplicației.');
+    if (doc.version > 2) throw new BackupError('NEWER_VERSION', 'Fișierul provine de la o versiune mai nouă a aplicației.');
     let data;
     try { data = validate(doc); } catch (e) { throw new BackupError('INVALID_DATA', 'Datele din fișier nu sunt valide: ' + stateProblem(e)); }
     return { kind: 'legacy-unsigned', data, createdAt: null, summary: summarizeState(data), warnings: ['Format vechi, fără sumă de control: integritatea nu poate fi verificată.'] };

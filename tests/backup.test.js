@@ -75,10 +75,10 @@ test('negativ: backup incomplet (fără date, fără checksum, checksum malforma
 
 test('negativ: versiuni incompatibile (backup nou, stare nouă, versiune invalidă)', async () => {
   const b = await buildBackup(rich());
-  await rejects(parseBackupText(JSON.stringify({ ...b, backupVersion: 2 })), 'NEWER_VERSION');
+  await rejects(parseBackupText(JSON.stringify({ ...b, backupVersion: 3 })), 'NEWER_VERSION');
   await rejects(parseBackupText(JSON.stringify({ ...b, backupVersion: 0 })), 'INCOMPATIBLE');
   await rejects(parseBackupText(JSON.stringify({ ...b, backupVersion: '1' })), 'INCOMPATIBLE');
-  const future = { ...rich(), version: 2 };
+  const future = { ...rich(), version: 3 };
   await rejects(parseBackupText(JSON.stringify(future)), 'NEWER_VERSION');
   const signedFuture = { ...b, data: future }; signedFuture.checksum = { alg: 'sha256', value: sha256HexSync(canonicalJSON(future)) };
   await rejects(parseBackupText(JSON.stringify(signedFuture)), 'NEWER_VERSION');
