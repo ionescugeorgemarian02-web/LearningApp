@@ -1,10 +1,10 @@
 const PREFIX = 'learningapp-shell-';
-const CACHE = PREFIX + 'v9';
+const CACHE = PREFIX + 'v10';
 const ASSETS = [
   './', './index.html', './offline.html', './styles.css', './app.js', './core.js',
   './engine.js', './catalog-import.js', './reader.js', './practice.js', './practice-ui.js', './storage.js', './settings.js', './backup.js',
   './simulations/salariu.json', './simulations/echipa.json', './simulations/missions.json', './simulations/rubric.json',
-  './assets/icon.svg', './content/catalog.json',
+  './assets/icon.svg', './content/catalog.json', './content/demo.json',
 ];
 const scoped = path => new URL(path, self.registration.scope).href;
 const urls = new Set(ASSETS.map(scoped));
@@ -21,6 +21,20 @@ self.addEventListener('activate', event => {
       if (key.startsWith(PREFIX) && key !== CACHE) await caches.delete(key);
     }
     await self.clients.claim();
+  })());
+});
+
+self.addEventListener('message', event => {
+  const port = event.ports[0];
+  if (event.data !== 'learningapp-offline-check' || !port) return;
+  event.waitUntil((async () => {
+    try {
+      const cache = await caches.open(CACHE);
+      const assets = await Promise.all(ASSETS.map(path => cache.match(scoped(path))));
+      port.postMessage(assets.every(Boolean));
+    } catch {
+      port.postMessage(false);
+    }
   })());
 });
 

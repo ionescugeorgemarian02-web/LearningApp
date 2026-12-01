@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "demo-communication",
+      "title": "Comunicare practică · exemplu de test",
+      "description": "Un exercițiu scurt de ascultare și clarificare."
+    }
+  ],
+  "sources": [
+    {
+      "id": "demo-learningapp",
+      "title": "Exercițiu original LearningApp",
+      "author": "LearningApp",
+      "license": "Conținut demonstrativ inclus pentru testare"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "demo-open-questions",
+      "moduleId": "demo-communication",
+      "title": "Clarifică înainte să propui",
+      "minutes": 3,
+      "sections": [
+        {
+          "heading": "Începe cu o întrebare",
+          "text": "Când cineva îți spune că o sarcină durează prea mult, întreabă „Care etapă îți ia cel mai mult timp?”. Răspunsul te ajută să separi problema concretă de impresia generală."
+        },
+        {
+          "heading": "Verifică ce ai înțeles",
+          "text": "Repetă ideea în cuvintele tale și lasă loc pentru corecturi. De exemplu: „Înțeleg că așteptarea aprobării e partea care întârzie livrarea. Am înțeles corect?”"
+        }
+      ],
+      "references": [
+        {"sourceId": "demo-learningapp", "locator": "Material demonstrativ pentru cititor, quiz și recapitulare"}
+      ],
+      "questions": [
+        {
+          "id": "question",
+          "prompt": "Cu ce întrebare afli unde apare întârzierea?",
+          "options": [
+            {"text": "Care etapă îți ia cel mai mult timp?", "correct": true, "feedback": "Întrebarea invită persoana să descrie concret problema."},
+            {"text": "Putem stabili chiar acum un termen mai scurt?", "correct": false, "feedback": "Termenul poate fi discutat după ce înțelegi ce produce întârzierea."}
+          ]
+        },
+        {
+          "id": "confirm",
+          "prompt": "Cum verifici dacă ai înțeles răspunsul?",
+          "options": [
+            {"text": "Reformulez ce am auzit și cer confirmare.", "correct": true, "feedback": "Reformularea oferă interlocutorului ocazia să confirme sau să corecteze."},
+            {"text": "Notez prima soluție care îmi vine în minte.", "correct": false, "feedback": "O soluție prematură se poate baza pe o presupunere."}
+          ]
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "demo-verify-understanding",
+      "lessonId": "demo-open-questions",
+      "front": "Cum verifici ce ai înțeles din răspunsul unui coleg?",
+      "back": "Reformulează ideea în cuvintele tale și invită colegul să confirme sau să corecteze."
+    }
+  ]
+}

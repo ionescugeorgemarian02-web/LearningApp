@@ -3,7 +3,7 @@ import {renderPractice, resetPractice} from './practice-ui.js';
 import {skillLabels} from './practice.js';
 import {blankLearning, createSession, diagnosticItems, dueQuestions, evaluateAnswer, lessonItems, rateCard, sessionDuration} from './engine.js';
 import {topics,goals,blankState,validateState,validateCatalog,metrics,dayKey,dueCards} from './core.js';
-import {initializeData, updateState, updateLearning, downloadJSON} from './storage.js';
+import {initializeData, updateState, updateLearning, downloadJSON, addCatalog} from './storage.js';
 import {renderSettings} from './settings.js';
 const $=s=>document.querySelector(s),root=$('#main');
 let learning = blankLearning(), learningSession = null, savingLearning = false;
@@ -50,7 +50,28 @@ const nav = [['home','Astăzi'],['library','Bibliotecă'],['profile','Profil']];
 function buildNav(){for(const id of ['desktop-nav','mobile-nav']){const node=document.getElementById(id);node.replaceChildren();for(const [r,label] of nav){const a=el('a','nav-item');a.href='#'+r;a.append(icon(r),el('span','',label));if(route()===r||(route().startsWith('lesson/')&&r==='library')||(['journal','progress','settings'].includes(route())&&r==='profile')||(['train','quiz','diagnostic','practice'].includes(route())&&r==='home'))a.setAttribute('aria-current','page');node.append(a);}}}
 function stat(label,value,i){return card(icon(i),el('strong','stat',String(value)),el('small','',label));}
 function progressBar(n){const bar=box('bar',el('span'));bar.firstChild.style.width=Math.max(0,Math.min(100,n))+'%';return bar;}
-function libraryEmpty(){return empty(ready?'Biblioteca este pregătită':'Se încarcă biblioteca',ready?'Nu există lecții publicate. Conținutul va fi adăugat după audit. Poți importa un pachet valid din setări.':'Verificăm conținutul disponibil pe dispozitiv.',ready?link('Gestionează biblioteca','settings'):null);}
+function libraryEmpty() {
+  if (!ready) return empty('Se încarcă biblioteca', 'Verificăm conținutul disponibil pe dispozitiv.');
+  const sample = btn('Încarcă lecția de test', async () => {
+    sample.disabled = true;
+    try {
+      const response = await fetch('./content/demo.json');
+      if (!response.ok) throw Error('Lecția de test nu este disponibilă.');
+      useCatalog(await addCatalog(validateCatalog(await response.json()), bundled));
+      if (route() === 'library' || route() === 'home') {
+        render();
+        root.focus();
+      }
+      notify('Lecția de test a fost adăugată în bibliotecă.');
+    } catch (error) {
+      notify(error.message);
+      sample.disabled = false;
+    }
+  });
+  const actions = catalog.modules.length || catalog.sources.length ? link('Gestionează biblioteca', 'settings') :
+    box('actions', sample, link('Gestionează biblioteca', 'settings'));
+  return empty('Biblioteca este pregătită', 'Încarcă exemplul pentru a testa cititorul și quizul sau importă un catalog din Setări.', actions);
+}
 function recommendedModules() {
   const match = module => state.topics.some(topic => normalizeSearch(module.title + ' ' + module.description).includes(normalizeSearch(topic)));
   return [...catalog.modules].sort((a, b) => Number(match(b)) - Number(match(a)));
@@ -291,7 +312,7 @@ function applyData(data) {
 
 function settings() {
   renderSettings({
-    root, el, btn, card, box, heading, state, themeNames, commit, notify, bundled,
+    root, el, btn, card, box, heading, state, themeNames, commit, notify, bundled, offlineStatus,
     useCatalog(value) {
       if (value === 'download') { downloadJSON(catalog, 'learningapp-catalog.json'); return; }
       useCatalog(value);
@@ -440,6 +461,38 @@ function profile() {
       card(el('h2', '', 'Jurnal'), link('Deschide jurnalul', 'journal'))));
 }
 function render(){buildNav();root.replaceChildren();if(libraryError)root.append(el('p','notice',libraryError));const r=route();if(r.startsWith('lesson/'))lesson(r.slice(7));else ({home,library,train,progress,settings,journal,profile,quiz:() => quizScreen('quiz'),diagnostic:() => quizScreen('diagnostic'),practice:() => renderPractice({root,el,btn,card,heading,link,notify,render,state,commit,day:dayKey(Date.now())})}[r]||home)();}
+let workerReady = false;
+let storageReady = false;
+let offlineCheck = 0;
+
+function offlineStatus() {
+  if (!('serviceWorker' in navigator)) return 'Browserul nu poate pregăti accesul offline.';
+  if (workerReady && storageReady) return 'Offline pregătit';
+  if (!storageReady && ready) return 'Stocarea locală nu este disponibilă în acest browser.';
+  return 'Offline în pregătire. Dacă ai actualizat aplicația, închide și redeschide fila.';
+}
+
+async function checkOffline() {
+  const requestId = ++offlineCheck;
+  const controller = navigator.serviceWorker?.controller;
+  const available = controller ? await new Promise(resolve => {
+    const channel = new MessageChannel();
+    const finish = available => {
+      clearTimeout(timeout);
+      channel.port1.close();
+      resolve(available);
+    };
+    const timeout = setTimeout(() => finish(false), 1500);
+    channel.port1.onmessage = event => finish(event.data === true);
+    try { controller.postMessage('learningapp-offline-check', [channel.port2]); }
+    catch { channel.port2.close(); finish(false); }
+  }) : false;
+  if (requestId !== offlineCheck) return;
+  workerReady = available;
+  const indicator = $('#offline-status');
+  if (indicator) indicator.textContent = offlineStatus();
+}
+
 function connectivity(){$('#connection').textContent=navigator.onLine?'● Online':'○ Offline';}
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();root.focus();});
 try {
@@ -495,6 +548,7 @@ async function initialize() {
     if (data.catalog) libraryError = '';
     if (data.warning) notify(data.warning);
     initialized = true;
+    storageReady = true;
   } catch (error) {
     libraryError = 'Stocarea locală nu este disponibilă: ' + error.message;
   }
@@ -504,5 +558,7 @@ async function initialize() {
 }
 initialize();
 if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('controllerchange', checkOffline);
+  checkOffline();
   navigator.serviceWorker.register('./sw.js').catch(() => notify('Modul offline nu a putut fi activat.'));
 }
