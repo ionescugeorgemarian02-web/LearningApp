@@ -1,7 +1,7 @@
 export const topics = ['Leadership', 'Negociere', 'Comunicare', 'Inteligență emoțională', 'Productivitate'];
 export const goals = [10, 15, 20, 30, 45, 60];
 
-export function blankState(){return {version:1,theme:"midnight",goal:30,onboardDone:false,topics:[],journal:[],sessions:[],completed:[],reviews:[]};}
+export function blankState(){return {version:1,theme:"midnight",goal:30,onboardDone:false,topics:[],diagnosticDone:false,journal:[],sessions:[],completed:[],reviews:[]};}
 
 export function isId(x){return typeof x==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/.test(x);}
 
@@ -14,7 +14,12 @@ export function validateCatalog(c){
  for(const m of modules.values())if(!isText(m.title,200)||!isText(m.description,2000))throw Error("Modul invalid.");
  for(const s of sources.values()){if(!isText(s.title,300)||!isText(s.author,300)||!isText(s.license,300))throw Error("Sursă incompletă.");if(s.url!=null){let u;try{u=new URL(s.url);}catch{throw Error("URL invalid.");}if(u.protocol!=="https:"&&u.protocol!=="http:")throw Error("Protocol nepermis.");}}
  for(const l of lessons.values()){if(!modules.has(l.moduleId)||!isText(l.title,200)||!Number.isInteger(l.minutes)||l.minutes<1||l.minutes>180||!Array.isArray(l.sections)||!l.sections.length||!l.sections.every(s=>s&&isText(s.heading,200)&&isText(s.text))||!Array.isArray(l.references)||!l.references.length||!l.references.every(r=>r&&sources.has(r.sourceId)&&isText(r.locator,500))||!Array.isArray(l.questions))throw Error("Lecție invalidă: "+l.id);
- for(const q of l.questions){if(!q||!isText(q.prompt,2000)||!Array.isArray(q.options)||q.options.length<2||q.options.length>8||!q.options.every(o=>o&&isText(o.text,2000)&&typeof o.correct==="boolean"&&isText(o.feedback,3000))||q.options.filter(o=>o.correct).length!==1)throw Error("Întrebare invalidă: "+l.id);}
+ const keys = new Set();
+ for(const [index, q] of l.questions.entries()){if(!q||!isText(q.prompt,2000)||!Array.isArray(q.options)||q.options.length<2||q.options.length>8||!q.options.every(o=>o&&isText(o.text,2000)&&typeof o.correct==="boolean"&&isText(o.feedback,3000))||q.options.filter(o=>o.correct).length!==1)throw Error("Întrebare invalidă: "+l.id);
+ const key = String(q.id ?? index);
+ if ((q.id != null && !isId(q.id)) || keys.has(key)) throw Error("ID de întrebare invalid sau duplicat: "+l.id);
+ keys.add(key);
+ }
  }
  for(const c1 of c.cards)if(!lessons.has(c1.lessonId)||!isText(c1.front,2000)||!isText(c1.back,5000))throw Error("Fișă de recapitulare invalidă.");
  return c;
@@ -23,14 +28,14 @@ export function validateCatalog(c){
 export function validateState(s){
  const date=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));
  if(!s||s.version!==1||!["midnight","obsidian","aurora"].includes(s.theme)||!goals.includes(s.goal)||!Array.isArray(s.journal)||!Array.isArray(s.sessions)||!Array.isArray(s.completed)||!Array.isArray(s.reviews))throw Error("Backup incompatibil.");
- const {onboardDone = false, topics: selectedTopics = []} = s;
- if(typeof onboardDone !== 'boolean' || !Array.isArray(selectedTopics) ||
+ const {onboardDone = false, topics: selectedTopics = [], diagnosticDone = false} = s;
+ if(typeof diagnosticDone !== 'boolean' || typeof onboardDone !== 'boolean' || !Array.isArray(selectedTopics) ||
     !selectedTopics.every(topic => topics.includes(topic)) || new Set(selectedTopics).size !== selectedTopics.length) {
    throw Error('Preferințe invalide.');
  }
  if(s.journal.length>10000||s.sessions.length>100000||s.completed.length>100000||s.reviews.length>100000)throw Error("Backup prea mare.");
  if(!s.journal.every(x=>x&&isId(x.id)&&date(x.at)&&isText(x.text,10000))||new Set(s.journal.map(x=>x.id)).size!==s.journal.length||!s.sessions.every(x=>x&&date(x.at)&&Number.isInteger(x.seconds)&&x.seconds>0&&x.seconds<=86400)||!s.completed.every(x=>x&&isId(x.id)&&date(x.at))||new Set(s.completed.map(x=>x.id)).size!==s.completed.length||!s.reviews.every(x=>x&&isId(x.id)&&date(x.due)&&Number.isInteger(x.step)&&x.step>=0&&x.step<=6)||new Set(s.reviews.map(x=>x.id)).size!==s.reviews.length)throw Error("Date de progres invalide.");
- return {version:1,theme:s.theme,goal:s.goal,onboardDone,topics:[...selectedTopics],journal:s.journal.map(({id,at,text})=>({id,at,text})),sessions:s.sessions.map(({at,seconds})=>({at,seconds})),completed:s.completed.map(({id,at})=>({id,at})),reviews:s.reviews.map(({id,due,step})=>({id,due,step}))};
+ return {version:1,theme:s.theme,goal:s.goal,onboardDone,diagnosticDone,topics:[...selectedTopics],journal:s.journal.map(({id,at,text})=>({id,at,text})),sessions:s.sessions.map(({at,seconds})=>({at,seconds})),completed:s.completed.map(({id,at})=>({id,at})),reviews:s.reviews.map(({id,due,step})=>({id,due,step}))};
 }
 
 export function dayKey(t){const d=new Date(t);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
