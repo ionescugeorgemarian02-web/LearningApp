@@ -18,6 +18,10 @@ You judge the link between a statement and its evidence. You do not polish prose
 
 Read `references/red-flags.md` before auditing a batch; it lists recurring failure patterns found in this project's legacy material.
 
+## Recording the verdict (what makes it count)
+
+The verdict is stored as a review on the claim, not as prose: `provenance.reviews[]` entry with `kind: "evidence-audit"`, `verdict`, `targetId`, `targetRev`, `fingerprint` (from `node tools/content/validate.mjs <pack> --fingerprints`), `reviewer` (`kind: "ai"`, `role: "model"` for you), `at` (today), `outcome`, `independent: false`, and a `justification` (≥ 20 characters naming what you read and what you could not). Only `susținut`, `susținut-cu-limite` and `contestat` can lead to approval (gate G3); a claim edited afterwards, or whose supporting source changed, needs a new audit. Your audit is never the independent review: that must come from a human.
+
 ## Sampling a large batch
 
 Automate first (`knowledgebase-validator`), then sample claims for manual audit. Always include: every specific number or percentage, every named study, every claim of mechanism (neural, hormonal), every "always/never/guarantees", and a random 10% of the rest. Report sample size and selection rule so results are not over-generalised.

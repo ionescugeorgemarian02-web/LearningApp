@@ -53,7 +53,7 @@ Aceste verificări au confirmat existența și metadatele lucrărilor. Textul in
 
 ## 5. Recenzie independentă
 
-O afirmație cu componentă AI trece în `approved` doar după o recenzie marcată `independent: true`, făcută de un om cu competență în domeniu sau de un proces documentat separat de autor.
+O afirmație cu componentă AI trece în `approved` doar după o recenzie `independent: true` **făcută de un om**, legată de revizia și amprenta exactă a afirmației și a surselor ei, cu dată, evaluator, rol și justificare (`DATA_CONTRACT.md` §9.2). Orice modificare ulterioară a afirmației sau a sursei invalidează aprobarea.
 
 **Același model care a scris conținutul nu poate fi recenzentul independent.** Proprietarul poate aproba pentru uz personal (`distribution: "private"`). Distribuția publică sau comercială cere recenzie externă.
 

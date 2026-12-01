@@ -8,10 +8,10 @@ Regula de bază: **un material care nu trece toate porțile obligatorii nu intr�
 |---|---|---|---|---|
 | G1 | Integritatea datelor | `node tools/content/validate.mjs pack.json` (mod `catalog`) | Da | 0 erori |
 | G2 | Integritatea referințelor | Același validator: ID-uri, colecții, cicluri, grafuri de simulare | Da | 0 erori |
-| G3 | Acuratețe academică | `evidence-auditor` pe 100% din afirmațiile cu cifre, studii numite sau mecanisme, plus 10% aleator; recenzie independentă | Parțial | Niciun verdict „sursă inexistentă”, „interpretare greșită” sau „fără sursă” nerezolvat; recenzie independentă `approved` pentru distribuție publică sau comercială |
+| G3 | Acuratețe academică | `evidence-auditor` pe 100% din afirmațiile cu cifre, studii numite sau mecanisme, plus 10% aleator; recenzie independentă. **Aplicat de validator** (`DATA_CONTRACT.md` §9.2): verdict aprobator, dovezi utilizabile și recenzii legate de revizia și amprenta exactă | Parțial (validatorul verifică procesul; adevărul îl stabilește omul) | Niciun verdict „sursă inexistentă”, „interpretare greșită” sau „fără sursă” nerezolvat; recenzie independentă `approved` pentru distribuție publică sau comercială |
 | G4 | Calitate pedagogică | Checklist din `learning-science/references/item-design.md`: obiective ↔ itemi, feedback pe opțiuni, item de transfer, exemple puternic/slab | Parțial (validatorul verifică structura) | Toate punctele bifate |
 | G5 | Limba română | `ro_lint.py` + lectură (`romanian-editor`) | Parțial | 0 erori de lint; avertismentele justificate sau corectate |
-| G6 | Drepturi de autor | `rights` per entitate, `reuse` per sursă, potrivire cu `pack.distribution` | Parțial | Nicio entitate NC sau `link-only` adaptată într-un pachet public sau comercial; nicio citare peste limita `quote-short` |
+| G6 | Drepturi de autor | `rights` per entitate, `reuse` per sursă, potrivire cu `pack.distribution`. **Aplicat de validator** (§9.3): licențe incompatibile, drepturi insuficiente sau contradictorii blochează distribuția comercială | Parțial | Nicio entitate NC sau `link-only` adaptată într-un pachet public sau comercial; nicio citare peste limita `quote-short` |
 | G7 | Separarea privat/public | Verificare de repository: niciun pachet `private` în `content/public/` sau în istoricul git | Da (test planificat) | 0 fișiere private |
 
 ## Porți pentru aplicație
