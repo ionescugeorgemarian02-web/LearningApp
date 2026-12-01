@@ -1,5 +1,7 @@
 # Starea proiectului
 
+> **F3C ÎN CURS** (ramura `claude/phase3c-exercises`, peste F3B/PR #14). Jurnal incremental în secțiunea „F3C — progres” de la sfârșit.
+
 Ultima actualizare: 2026-12-02 · Faza curentă: **F3B încheiată (contractul v2 în aplicație), în revizuire** · Ramura: `claude/phase3b-integration`
 
 ## Lanțul de PR-uri (de integrat în ordine; doar proprietarul face merge)
@@ -68,3 +70,7 @@ Vezi `docs/TEST_STRATEGY.md`. `npm run check`, `npm test`, `npm run test:py`, `n
 - **Test pe telefon pentru F2/F3B**: încă neconfirmat.
 - Decizia despre recenzia de drepturi pentru orice distribuție comercială (rol `legal` sau `external-expert`).
 - Alegerea modulului pilot pentru F7 (recomandare: „Învățare eficientă și metacogniție”).
+
+## F3C — progres (actualizat după fiecare componentă)
+
+- [x] **1. Stare v2 + migrare 1→2** (`core.js`, `store.js`, `published.js`): `attempts`, `simulationRuns`, `completed[].rev`, plus preluarea completă a datelor din `gh-pages` (note, semne de carte, misiuni, simulări, teme, fișe personale, date vechi de recapitulare). Migrarea e aditivă, cu instantaneu `pre-migration`; testată cu eșec de scriere. Backupurile F2 (progres v1) se citesc și se ridică la v2. Teste: `state-v2.test.js`, `published.test.js`.

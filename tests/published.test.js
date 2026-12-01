@@ -19,12 +19,22 @@ test('R9→ obiectivul de 10 minute al versiunii publicate este mapat la cea mai
   for (const [g, want] of [[15, 15], [16, 20], [45, 45], [60, 60], [1, 15]]) assert.equal(mapPublishedState({ ...fx.state, goal: g }).state.goal, want);
 });
 
-test('maparea păstrează tot ce are echivalent (jurnal, sesiuni, lecții, recapitulări, temă) și raportează restul', () => {
-  const m = mapPublishedState(fx.state);
-  for (const k of ['journal', 'sessions', 'completed', 'reviews']) assert.deepEqual(m.state[k], fx.state[k], k);
-  assert.equal(m.state.theme, 'aurora');
-  assert.deepEqual(m.extras.sort(), ['bun venit', 'diagnostic', 'misiuni', 'note personale', 'semne de carte', 'simulări', 'teme alese', 'ultima lecție'].sort());
-  assert.match(publishedNotice({ found: true, ok: true, extras: m.extras }), /păstrate \(dar nu sunt încă afișate\)/);
+test('maparea preia TOT ce a scris versiunea publicată (nimic nu rămâne fără echivalent în starea v2)', () => {
+  const m = mapPublishedState(fx.state, fx.learning);
+  assert.equal(m.ok, true); assert.equal(m.partial, false); assert.equal(m.state.version, 2);
+  for (const k of ['journal', 'sessions', 'completed', 'reviews', 'bookmarks', 'notes', 'missions', 'simulations', 'topics', 'recentLesson', 'onboardDone', 'diagnosticDone']) assert.deepEqual(m.state[k], fx.state[k], k);
+  assert.equal(m.state.theme, 'aurora'); assert.deepEqual(m.state.legacyLearning, { questions: fx.learning.questions, cards: fx.learning.cards, checkpoints: {} });
+  assert.deepEqual(m.state.attempts, []); assert.deepEqual(m.state.simulationRuns, []);
+  assert.ok(m.carried.includes('note personale') && m.carried.includes('misiuni') && m.carried.includes('simulări'));
+  assert.match(publishedNotice({ found: true, ok: true, carried: m.carried, left: [] }), /s-au preluat și/);
+  const withCards = mapPublishedState(fx.state, { ...fx.learning, personalCards: { c1: { id: 'c1', front: 'Î?', back: 'R', review: null } } });
+  assert.equal(withCards.state.personalCards.c1.back, 'R'); assert.ok(withCards.carried.includes('fișe personale'));
+});
+
+test('extras invalide (ex. notițe corupte): se preia progresul de bază, extrasele rămân în stocarea veche, cu mesaj', () => {
+  const m = mapPublishedState({ ...fx.state, notes: { 'id rău!': 5 } }, fx.learning);
+  assert.equal(m.ok, true); assert.equal(m.partial, true); assert.equal(m.state.completed.length, 1); assert.deepEqual(m.state.notes, {});
+  assert.ok(m.left.includes('note personale')); assert.match(publishedNotice({ found: true, ok: true, carried: [], left: m.left }), /au rămas neatinse în stocarea veche/);
 });
 
 test('versiune mai nouă decât cea suportată: refuzată chiar dacă restul datelor sunt valide', () => {
@@ -52,7 +62,7 @@ test('prima rulare după trecerea la acest cod: progresul publicat devine progre
   const pub = await readPublished(lib);
   const store = new ProgressStore(progress, { legacy: legacyWithPublished(noLs(), pub) });
   const r = await store.open();
-  assert.equal(r.status, 'ok');
+  assert.equal(r.status, 'ok'); assert.equal(r.state.version, 2); assert.equal(r.state.notes['lectie-1'], 'Notă personală despre lecție.'); assert.deepEqual(r.state.bookmarks, ['lectie-1']);
   assert.equal(r.state.completed.length, 1); assert.equal(r.state.journal[0].text, 'Reflecție din versiunea publicată.'); assert.equal(r.state.sessions.length, 2);
   assert.equal(r.state.reviews[0].step, 2); assert.equal(r.state.goal, 15);
   assert.match(r.notices.join(' '), /Progresul a fost mutat/);

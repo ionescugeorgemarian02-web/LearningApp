@@ -7,12 +7,12 @@
 //
 // IMPORTANT (IndexedDB): inside a transaction callback only `await` calls to `t.*`. Any other await (e.g. crypto)
 // lets the transaction auto-commit. All hashing is therefore done BEFORE opening a transaction.
-import { blankState, validateState } from './core.js';
+import { blankState, validateState, migrateState1to2 } from './core.js';
 import { canonicalJSON, checksumOf, sha256Hex, summarizeState, BackupError } from './backup.js';
 
 export const ENVELOPE_FORMAT = 'learningapp.progress';
 export const ENVELOPE_VERSION = 1;
-export const STATE_VERSION = 1;
+export const STATE_VERSION = 2;
 export const MAX_SNAPSHOTS = 8;
 export const AUTO_SNAPSHOT_MS = 24 * 60 * 60 * 1000;
 export const LEGACY_KEY = 'learningapp.state.v1';
@@ -68,7 +68,7 @@ export function runMigrations(data, to, migrations = {}) {
 }
 
 export class ProgressStore {
-  constructor(backend, { legacy = null, now = Date.now, validate = validateState, blank = blankState, stateVersion = STATE_VERSION, migrations = {}, storageManager } = {}) {
+  constructor(backend, { legacy = null, now = Date.now, validate = validateState, blank = blankState, stateVersion = STATE_VERSION, migrations = { 1: migrateState1to2 }, storageManager } = {}) {
     this.backend = backend; this.legacy = legacy; this.now = now; this.validate = validate; this.blank = blank;
     this.stateVersion = stateVersion; this.migrations = migrations;
     this.sm = storageManager !== undefined ? storageManager : (globalThis.navigator?.storage ?? null);
