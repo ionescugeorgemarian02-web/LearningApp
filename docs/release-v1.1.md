@@ -1,11 +1,11 @@
 # Lansarea LearningApp 1.1
 
-GitHub Pages servește versiunea de test din rădăcina ramurii `gh-pages`, la subcalea `/LearningApp/`. Aplicația folosește rute hash și resurse relative. `.nojekyll` permite servirea directă a fișierelor.
+Pentru publicarea versiunii de test, selectează `gh-pages` și `/ (root)` în Settings → Pages → Build and deployment. Adresa GitHub Pages va servi aplicația la subcalea `/LearningApp/`. Aplicația folosește rute hash și resurse relative. `.nojekyll` permite servirea directă a fișierelor.
 
 ## Verificare în browser
 
 1. Deschide aplicația online și așteaptă mesajul „Offline pregătit” din Setări.
-2. Oprește conexiunea și reîncarcă pagina. Verifică navigarea, lecțiile din catalogul local, quizurile, simulările și exportul backupului.
+2. Oprește conexiunea și reîncarcă pagina. În Bibliotecă, încarcă lecția de test. Verifică cititorul, quizul, recapitularea, simulările și exportul backupului.
 3. Păstrează un backup înainte de înlocuirea datelor. Pentru revenirea la o versiune anterioară, publică pe `gh-pages` un commit care restaurează fișierele verificate și actualizează versiunea cache-ului în `sw.js`.
 
 Confirmarea simulărilor de către un expert și acceptanța UX de către doi utilizatori rămân pași pentru lansarea editorială. Integrarea catalogului oficial se face separat, după auditul conținutului și verificarea drepturilor de publicare.
