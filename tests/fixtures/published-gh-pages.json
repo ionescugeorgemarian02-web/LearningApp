@@ -1,0 +1,164 @@
+{
+  "_note": "Forma datelor scrise de versiunea de pe ramura gh-pages (cache v11) în baza learningapp.library.v1, store packs. Generat cu codul acelei ramuri; date sintetice.",
+  "keys": {
+    "state": {
+      "version": 1,
+      "theme": "aurora",
+      "goal": 10,
+      "onboardDone": true,
+      "diagnosticDone": true,
+      "recentLesson": "lectie-1",
+      "bookmarks": [
+        "lectie-1"
+      ],
+      "notes": {
+        "lectie-1": "Notă personală despre lecție."
+      },
+      "missions": [
+        {
+          "id": "misiune-1",
+          "day": "2026-11-20",
+          "status": "done",
+          "note": "Am aplicat în ședința de echipă."
+        }
+      ],
+      "simulations": [
+        {
+          "id": "sim-salariu",
+          "at": "2026-11-20T10:00:00.000Z",
+          "ending": "final-bun",
+          "scores": {
+            "leadership": 3,
+            "negociere": 2,
+            "comunicare": 1,
+            "empatie": 0,
+            "conflict": -1
+          },
+          "rubric": {
+            "coerenta": 4,
+            "empatie": 3,
+            "rezultat": 5
+          }
+        }
+      ],
+      "topics": [
+        "Leadership",
+        "Negociere"
+      ],
+      "journal": [
+        {
+          "id": "j1",
+          "at": "2026-11-20T10:00:00.000Z",
+          "text": "Reflecție din versiunea publicată."
+        }
+      ],
+      "sessions": [
+        {
+          "at": "2026-11-20T10:00:00.000Z",
+          "seconds": 1500
+        },
+        {
+          "at": "2026-11-21T09:00:00.000Z",
+          "seconds": 900
+        }
+      ],
+      "completed": [
+        {
+          "id": "lectie-1",
+          "at": "2026-11-20T10:00:00.000Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "card-1",
+          "due": "2026-11-25T10:00:00.000Z",
+          "step": 2
+        }
+      ]
+    },
+    "learning": {
+      "questions": {
+        "lesson:lectie-1:q1": {
+          "correct": true,
+          "at": "2026-11-20T10:00:00.000Z",
+          "due": "2026-11-27T10:00:00.000Z",
+          "interval": 7
+        }
+      },
+      "cards": {
+        "card-1": {
+          "id": "card-1",
+          "due": "2026-11-25T10:00:00.000Z",
+          "step": 2
+        }
+      },
+      "personalCards": {},
+      "checkpoints": {}
+    },
+    "active": {
+      "version": 1,
+      "language": "ro",
+      "modules": [
+        {
+          "id": "m1",
+          "title": "Modul vechi",
+          "description": "Descriere"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Titlu",
+          "author": "Autor",
+          "license": "CC-BY-4.0"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "lectie-1",
+          "moduleId": "m1",
+          "title": "Lecție veche",
+          "minutes": 10,
+          "sections": [
+            {
+              "heading": "H",
+              "text": "Text."
+            }
+          ],
+          "references": [
+            {
+              "sourceId": "s1",
+              "locator": "p. 1"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q1",
+              "prompt": "Q?",
+              "options": [
+                {
+                  "text": "a",
+                  "correct": true,
+                  "feedback": "f"
+                },
+                {
+                  "text": "b",
+                  "correct": false,
+                  "feedback": "f"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-1",
+          "lessonId": "lectie-1",
+          "front": "F",
+          "back": "B"
+        }
+      ]
+    }
+  }
+}
