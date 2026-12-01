@@ -8,7 +8,7 @@
 {
   "format": "learningapp.pack",
   "schemaVersion": 2,
-  "pack": { "id": "pack.core-ro", "version": "1.0.0", "title": "…", "language": "ro", "distribution": "private" },
+  "pack": { "id": "pack.core-ro", "version": "1.0.0", "title": "…", "language": "ro", "distribution": "private", "channel": "authoring" },
   "sources": [], "claims": [], "concepts": [], "competencies": [], "tracks": [], "modules": [],
   "lessons": [], "items": [], "cards": [], "simulations": [], "missions": [], "rubrics": [], "terms": [],
   "retired": [ { "id": "les.vechi", "replacedBy": "les.nou" } ]
@@ -30,8 +30,8 @@ Orice entitate trebuie să aibă o distribuție cel puțin la fel de permisivă 
 | `id` | `prefix.slug`, ASCII minuscul, max. 80 de caractere, unic în tot pachetul. Prefixe: `src clm con cmp trk mod les itm crd sim mis rub trm` |
 | `rev` | întreg ≥ 1, incrementat la orice schimbare de conținut |
 | `status` | `draft → validated → reviewed → approved → retired`. Catalogul activ acceptă doar `approved` |
-| `rights` | `origin` (original, adapted, quoted, public-domain), `license`, `distribution` |
-| `provenance` | `createdBy` (human, ai, ai+human), `reviews[]` (`role`, `at`, `independent`, `outcome`). Conținutul cu componentă AI devine `approved` doar după o recenzie independentă aprobată |
+| `rights` | `origin` (original, adapted, quoted, public-domain), `license` (text), `licenseId`, `distribution`, `derivedFrom[]`, `attribution`, `permission`. Reguli în §9 |
+| `provenance` | `createdBy` (human, ai, ai+human), `authors[]` (opțional), `reviews[]` legate de revizia și amprenta exactă. Reguli în §9 |
 
 ## 3. Entități
 
@@ -134,3 +134,38 @@ Validarea, în ordine, înainte de orice confirmare sau scriere:
 Se acceptă și exporturile vechi (starea simplă, fără sumă de control), cu avertisment.
 
 **Limite:** backupul conține progresul, jurnalul și setările, **nu și biblioteca importată** (aceasta are export separat). Nu este criptat. Suma de control detectează deteriorarea accidentală, nu falsificarea.
+
+## 9. Integritate: canal, recenzii, drepturi, retrageri (F3A)
+
+Validatorul (`tools/content/contract.mjs` + `integrity.mjs`) verifică procesul, nu adevărul. Fiecare regulă are teste pozitive și negative în `tests/contract-integrity.test.js`.
+
+### 9.1 Separarea authoring / catalog
+- `pack.channel` (`authoring` | `catalog`) este obligatoriu și trebuie să coincidă cu modul de validare. Un mod necunoscut este respins; fără opțiuni, modul este `catalog`.
+- În `catalog`: toate entitățile sunt `approved` (sau tombstone `retired`) și trimit doar la entități `approved`. Un pachet nu devine catalog schimbând modul sau statusurile: recenziile și amprentele trebuie să existe.
+
+### 9.2 Recenzii legate de conținut (`provenance.reviews[]`)
+```json
+{ "kind": "evidence-audit", "targetId": "clm.x", "targetRev": 3, "fingerprint": "<sha256>",
+  "reviewer": {"name": "…", "kind": "human|ai", "role": "owner|domain-expert|external-expert|legal|editor|model"},
+  "at": "YYYY-MM-DD", "outcome": "approved|rejected|changes-requested", "independent": true,
+  "justification": "minimum 20 de caractere", "verdict": "doar la evidence-audit" }
+```
+- `kind`: `evidence-audit`, `academic`, `pedagogic`, `editorial`, `rights`. `fingerprint` se obține cu `validate.mjs --fingerprints`; acoperă conținutul entității (fără `status` și `provenance`) și, la afirmații, conținutul surselor care o susțin.
+- O recenzie este **curentă** doar dacă `targetId`, `targetRev` și amprenta coincid. Orice modificare a conținutului sau a dovezilor o învechește. Pentru fiecare tip, ultima decizie (după `at`) contează.
+- Un AI are mereu `role: "model"` și nu poate fi `independent`. Evaluatorul din `provenance.authors` nu este independent.
+
+**G3 (afirmații):** `reviewed`/`approved` cer recenzie `evidence-audit` curentă cu verdict `susținut`, `susținut-cu-limite` (cere `limitations`) sau `contestat` (cere `evidenceType: contested`). Verdictele `supra-generalizat`, `interpretare-greșită`, `fără-sursă`, `sursă-inexistentă`, `neverificabil` blochează aprobarea. Surse doar `abstract-only`: doar `susținut-cu-limite`, încredere sub `high`.
+**Dovezi utilizabile** (afirmații `reviewed`/`approved` sau cu verdict aprobator): sursa nu este `unavailable`, are `consulted[]` nevid, `locator`-ul afirmației figurează în `consulted[]`, `verifiedAt` este dată reală, nu viitoare.
+**Cine aprobă (`approved`):** conținut cu componentă AI → recenzie independentă umană; `public` → rol `domain-expert` sau `external-expert`; `commercial` → `external-expert` plus recenzie `rights` umană (`legal` sau `external-expert`).
+
+### 9.3 Drepturi și distribuție comercială
+- `licenseId` din tabelul `LICENSES` (CC0, public-domain, MIT, CC-BY, CC-BY-SA, CC-BY-NC, CC-BY-NC-SA, CC-BY-ND, CC-BY-NC-ND, owner-original, all-rights-reserved, unknown). Obligatoriu pentru surse și pentru distribuție publică/comercială.
+- **Contradicții respinse:** textul `license` vs `licenseId` (NC, ND, „toate drepturile rezervate”); `origin: original|public-domain` cu `derivedFrom`; `public-domain` cu altă licență decât `public-domain`/`CC0-1.0`; `reuse` de sursă care promite mai mult decât licența ei.
+- **Derivate** (`origin: adapted|quoted`) cer `derivedFrom` către surse existente. Pentru `public` sursa trebuie să aibă `reuse` `adapt-*`; pentru `commercial`, `adapt-commercial` (citat: și `quote-short`). Se blochează: sursă necomercială, fără derivate (ND) sau cu licență nerezolvată, ShareAlike cu altă licență, atribuire lipsă (`rights.attribution`).
+- **`permission`** `{grantedBy, scope: public|commercial, at, reference}` poate debloca o licență restrictivă; `scope: public` nu acoperă uzul comercial.
+
+### 9.4 Retragere și înlocuire (`retired[]`)
+Fiecare entitate cu status `retired` rămâne în pachet ca tombstone și are intrare `{id, replacedBy}` (`replacedBy: null` = fără înlocuitor). `replacedBy` trebuie să existe, să fie activ (nu retras), din aceeași colecție, diferit de entitatea retrasă, fără lanț circular și compatibil cu progresul moștenit: item cu același `type` și o competență comună; fișă cu același `conceptId`; lecție cu același modul sau un concept comun; modul/misiune/simulare cu o competență comună; competență cu același domeniu. În catalog, înlocuitorul trebuie să fie `approved`, iar tombstone-ul lipsă este eroare (în authoring, avertisment).
+
+### 9.5 Robustețe
+Validatorul nu aruncă excepții: orice structură de orice formă produce erori. Testul de fuzz modifică fiecare câmp al pachetelor-model cu 14 valori invalide (peste 3.000 de validări) și cere zero excepții și zero „eroare internă”.

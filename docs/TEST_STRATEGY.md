@@ -7,9 +7,9 @@ Principiu: **orice verificare care poate fi deterministă se face prin cod**, nu
 | Comandă | Ce verifică | Stare la 2026-12-01 |
 |---|---|---|
 | `npm run check` | Sintaxa JS a shell-ului | trecut |
-| `npm test` | `core` (6) + `contract` (30) + `backup` (14) + `store` (41) + `catalog-store` (5) | 96/96 trecute |
+| `npm test` | `core` (6) + `contract` (30) + `contract-integrity` (79) + `backup` (14) + `store` (41) + `catalog-store` (5) | 175/175 trecute |
 | `npm run test:e2e` | Chromium real: regresia D1 (3 verificări) + 14 scenarii (IndexedDB real, Service Worker, offline, actualizare de la versiunea veche) | trecute |
-| `python3 -I -m unittest discover -s tests -p 'test_*.py'` | auditul bazei vechi (6) + `ro_lint`, `doi_check` (10) | 16/16 trecute |
+| `python3 -I -m unittest discover -s tests -p 'test_*.py'` | auditul bazei vechi (6) + `ro_lint` (6) + `doi_check` (11) | 23/23 trecute |
 | `node tools/content/validate.mjs <pack>` | validarea unui pachet de conținut | folosit pe fixture |
 | `tools/package-skills.sh <out> <skill-creator-dir>` | împachetarea skillurilor | 7 arhive create |
 

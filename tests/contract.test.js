@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { validatePack, findCycle } from '../tools/content/contract.mjs';
+import { approveAll, OPTS } from './helpers/approve.js';
 
 const base = JSON.parse(readFileSync(new URL('./fixtures/minimal-pack.json', import.meta.url), 'utf8'));
 const clone = () => structuredClone(base);
@@ -18,11 +19,8 @@ test('pozitiv: fixture-ul minimal este valid în modul authoring', () => {
   assert.equal(r.stats.lessons, 1);
 });
 
-test('pozitiv: catalog acceptă conținut approved cu recenzie independentă', () => {
-  const p = clone();
-  for (const col of ['sources', 'claims', 'concepts', 'competencies', 'tracks', 'modules', 'lessons', 'items', 'cards', 'simulations', 'missions', 'rubrics', 'terms'])
-    for (const e of p[col]) { e.status = 'approved'; e.provenance.reviews = [{ role: 'academic', at: '2026-12-01', independent: true, outcome: 'approved' }]; }
-  const r = validatePack(p, { mode: 'catalog' });
+test('pozitiv: catalog acceptă conținut approved cu recenzii legate de revizie și amprentă', () => {
+  const r = validatePack(approveAll(), OPTS);
   assert.equal(r.ok, true, msgs(r));
 });
 

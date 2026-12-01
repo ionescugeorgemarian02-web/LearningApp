@@ -83,7 +83,7 @@ class DoiCheck(unittest.TestCase):
     # ---- F3A: missing metadata must be "incomplete verification" (exit 4), never CONSISTENT
     def _run_rec(self, record, src=None):
         with tempfile.TemporaryDirectory() as d:
-            return run(DOI, write(d, "s.json", src if src is not None else self.SRC), write(d, "r.json", record))
+            return run(DOI, write(d, "s.json", src if src is not None else self.SRC), write(d, "r.json", json.dumps(record)))
 
     def test_record_without_year_is_incomplete(self):
         rec = json.loads(json.dumps(self.CROSSREF)); del rec["message"]["issued"]

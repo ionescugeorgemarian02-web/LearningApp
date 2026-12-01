@@ -22,12 +22,12 @@ Verificat pe 2026-12-01 prin operațiuni reale în sesiunea Claude Code Cloud.
 
 | Skill | Conținut | Scripturi deterministe | Teste |
 |---|---|---|---|
-| academic-research | Flux de cercetare, ierarhia surselor, drepturi | `scripts/doi_check.py` | 4 (pozitive și negative) |
+| academic-research | Flux de cercetare, ierarhia surselor, drepturi | `scripts/doi_check.py` (cod 4 = verificare incompletă) | 11 (pozitive și negative) |
 | evidence-auditor | Procedură pe afirmație, verdicte, eșantionare | — (folosește validatorul) | — |
 | learning-science | Reguli de design cu DOI, model de progres, tipuri de itemi | — | — |
 | articulation-training | Exerciții de elocvență exclusiv textuale, rubrici | — | — |
 | romanian-editor | Reguli de limbă, terminologie | `scripts/ro_lint.py` | 6 |
-| knowledgebase-validator | Rularea și interpretarea validatoarelor | `tools/content/validate.mjs`, `tools/legacy_kb_audit.py` (copiate în arhivă) | 30 (contract) + 6 (audit) |
+| knowledgebase-validator | Rularea și interpretarea validatoarelor | `tools/content/validate.mjs`, `contract.mjs`, `integrity.mjs`, `tools/legacy_kb_audit.py` (copiate în arhivă) | 30 + 79 (contract și integritate) + 6 (audit) |
 | learningapp-engineering | Constrângeri, securitate, verificări înainte de finalizare | — | — |
 
 ### Statutul real
