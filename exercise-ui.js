@@ -16,16 +16,21 @@ export function exerciseCard(h, ctx, item, lesson) {
   const started = ctx.now();
   const meta = [TYPE_LABEL[item.type] ?? item.type, PURPOSE[item.purpose] ?? item.purpose, 'dificultate ' + item.difficulty + '/5', ...(item.timeLimitSec ? ['timp recomandat ' + Math.ceil(item.timeLimitSec / 60) + ' min'] : [])].join(' · ');
   const feedback = h.box('feedback'); feedback.setAttribute('aria-live', 'polite');
-  let r = {}, locked = false;
+  let r = {}, locked = false, checkButton = null;
   const inputs = [];
   const body = h.box('exercise-body');
-  const lock = () => { locked = true; for (const i of inputs) i.disabled = true; };
+  const lock = () => { locked = true; for (const i of inputs) i.disabled = true; if (checkButton) checkButton.disabled = true; };
 
   async function record(graded, response) {
     const a = buildAttempt({ item, lesson, response, graded, now: ctx.now(), durationSec: Math.min(86400, Math.round((ctx.now() - started) / 1000)) });
     return ctx.recordAttempt(a);
   }
   const retry = () => h.btn('Încearcă din nou', () => ctx.rerender(), 'secondary');
+  async function finishAttempt(graded, response) {
+    if (!(await record(graded, response))) { h.notify('Încercarea nu a putut fi salvată.'); return; }
+    feedback.append(retry());
+    if (typeof ctx.onContinue === 'function') feedback.append(h.btn(ctx.continueLabel || 'Următorul exercițiu', () => ctx.onContinue(item.id), 'secondary'));
+  }
 
   if (['single-choice', 'multi-choice', 'error-spotting'].includes(item.type)) {
     const single = item.type === 'single-choice', order = shuffledIndices(item.options.length), chosen = new Set();
@@ -42,8 +47,7 @@ export function exerciseCard(h, ctx, item, lesson) {
       const g = gradeItem(item, r); lock();
       feedback.replaceChildren(h.el('p', 'notice', g.result === 'correct' ? 'Corect.' : 'De revizuit. Rezultat: ' + Math.round(g.score * 100) + '%.'));
       for (const o of item.options) if (r.selected.includes(o.id) || o.correct) feedback.append(h.el('p', '', (o.correct ? '✓ ' : '✗ ') + o.text + ' — ' + o.feedback));
-      if (!(await record(g, { selected: r.selected }))) h.notify('Încercarea nu a putut fi salvată.');
-      feedback.append(retry());
+      await finishAttempt(g, { selected: r.selected });
     };
   } else if (item.type === 'ordering') {
     let arr = shuffledIndices(item.sequence.length, Math.random, true); r = { order: arr };
@@ -59,10 +63,9 @@ export function exerciseCard(h, ctx, item, lesson) {
     };
     draw(); body.append(list);
     var check = async () => {
-      const g = gradeItem(item, r); locked = true; draw();
+      const g = gradeItem(item, r); lock(); draw();
       feedback.replaceChildren(h.el('p', 'notice', g.result === 'correct' ? 'Corect.' : 'De revizuit: ' + g.detail.positionsRight + ' din ' + item.sequence.length + ' pași la locul potrivit.'), h.el('p', '', 'Ordinea corectă: ' + item.sequence.map((s, i) => (i + 1) + '. ' + s).join(' · ')), h.el('p', '', item.explanation));
-      if (!(await record(g, { order: [...r.order] }))) h.notify('Încercarea nu a putut fi salvată.');
-      feedback.append(retry());
+      await finishAttempt(g, { order: [...r.order] });
     };
   } else if (item.type === 'matching') {
     const rightOrder = shuffledIndices(item.pairs.length, Math.random, true), picked = new Array(item.pairs.length).fill(null); r = { pairs: [] };
@@ -78,8 +81,7 @@ export function exerciseCard(h, ctx, item, lesson) {
       let g; try { g = gradeItem(item, r); } catch (e) { h.notify(e.message); return; }
       lock();
       feedback.replaceChildren(h.el('p', 'notice', g.result === 'correct' ? 'Corect.' : 'De revizuit: ' + g.detail.pairsRight + ' din ' + item.pairs.length + ' perechi corecte.'), ...item.pairs.map(p => h.el('p', '', p.left + ' → ' + p.right)), h.el('p', '', item.explanation));
-      if (!(await record(g, { pairs: r.pairs.map(x => [...x]) }))) h.notify('Încercarea nu a putut fi salvată.');
-      feedback.append(retry());
+      await finishAttempt(g, { pairs: r.pairs.map(x => [...x]) });
     };
   } else if (item.type === 'cloze') {
     r = { answers: new Array(item.blanks.length).fill('') };
@@ -93,8 +95,7 @@ export function exerciseCard(h, ctx, item, lesson) {
       const pr = responseProblem(item, r); if (pr) { h.notify(pr); return; }
       const g = gradeItem(item, r); lock();
       feedback.replaceChildren(h.el('p', 'notice', g.result === 'correct' ? 'Corect.' : 'De revizuit: ' + g.detail.blanks.filter(Boolean).length + ' din ' + g.detail.blanks.length + ' goluri corecte.'), h.el('p', '', 'Variante acceptate: ' + item.blanks.map((b, i) => (i + 1) + '. ' + b.join(' / ')).join(' · ')), h.el('p', '', item.explanation));
-      if (!(await record(g, { answers: [...r.answers] }))) h.notify('Încercarea nu a putut fi salvată.');
-      feedback.append(retry());
+      await finishAttempt(g, { answers: [...r.answers] });
     };
   } else if (isOpen(item)) {
     const rubric = ctx.index.rubrics.get(item.rubricId);
@@ -117,15 +118,14 @@ export function exerciseCard(h, ctx, item, lesson) {
       let sa; try { sa = selfAssess(item, { ...rubric }, ta.value, scores); } catch (e) { h.notify(e.message); return; }
       save.disabled = true;
       feedback.replaceChildren(h.el('p', 'notice', 'Autoevaluare salvată: ' + Math.round(sa.score * 100) + '% din punctajul rubricii. Este judecata ta, nu o evaluare automată.'));
-      if (!(await record(sa, sa.response))) h.notify('Autoevaluarea nu a putut fi salvată.');
-      feedback.append(retry());
+      await finishAttempt(sa, sa.response);
     });
     stage2.append(save); body.append(reveal, stage2);
     var check = null;
   } else { body.append(h.el('p', 'notice', 'Tip de exercițiu nesuportat: ' + item.type)); var check = null; }
 
   root.append(h.el('small', 'exercise-meta', meta), item.type === 'cloze' ? h.el('h3', '', 'Completează golurile') : h.el('h3', '', item.prompt), body);
-  if (check) root.append(h.btn('Verifică', check));
+  if (check) { checkButton = h.btn('Verifică', check); root.append(checkButton); }
   root.append(feedback);
   return root;
 }
