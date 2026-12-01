@@ -17,7 +17,7 @@ Formatul acceptat în această implementare este un contract provizoriu până c
 - `manifest.json` enumeră căi relative prin `files`, fie într-o listă, fie grupate în `sources`, `concepts` și `lessons`. Căile pot fi șiruri sau obiecte cu `path`. Fiecare JSON poate conține un document sau o listă de documente.
 - Sursele conțin `id`, `title`, `author`, `license` și, opțional, `url`. Lecțiile folosesc ID-uri stabile, `category`, un `conceptId` opțional, `title`, `sections` sau `text`, `references` și, opțional, `minutes`, `questions` și `cards`. Un concept cu text devine lecție dacă pachetul nu îl asociază deja cu o lecție.
 - O referință indică `sourceId` și `locator`. Dovezile din concept sau lecție pot furniza referințe și explicații pentru întrebările cu `evidenceId`.
-- Câmpurile din `localized.ro` sau `translations.ro` au prioritate. Un material fără traducere își păstrează textul original. Declară limba prin `language`, astfel încât cititorul să o poată indica și să aleagă o voce compatibilă.
+- Câmpurile din `localized.ro` sau `translations.ro` au prioritate. Un material fără traducere își păstrează textul original. Declară limba prin `language`, astfel încât cititorul să o poată indica.
 - Verifică ID-urile la actualizări. Pentru întrebări, o cheie `id` stabilă păstrează programarea atunci când ordinea lor se schimbă.
 
 Pentru conversie locală, rulează `npm run import:knowledge -- /cale/KnowledgeBase-v2 /cale/catalog.json`. Scriptul scrie într-un fișier nou. Pentru browser, folosește folderul direct pentru import incremental sau importă catalogul JSON rezultat ca înlocuitor.

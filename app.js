@@ -1,4 +1,4 @@
-import {normalizeSearch, readerTools, stopSpeech} from './reader.js';
+import {normalizeSearch, readerTools} from './reader.js';
 import {renderPractice, resetPractice} from './practice-ui.js';
 import {skillLabels} from './practice.js';
 import {blankLearning, createSession, diagnosticItems, dueQuestions, evaluateAnswer, lessonItems, rateCard, sessionDuration} from './engine.js';
@@ -404,9 +404,8 @@ function lesson(id) {
   }
   if (lessonSession?.id !== id) lessonSession = {...createSession(lessonItems(lesson)), id};
   const session = lessonSession;
-  const [tools, notes, audioStatus] = readerTools({lesson,state,el,btn,card,commit,notify});
+  const [tools, notes] = readerTools({lesson,state,el,btn,card,commit});
   root.append(heading('Lecție', lesson.title, 'Durată estimată: ' + lesson.minutes + ' min'), link('Înapoi la bibliotecă', 'library'), tools);
-  if (audioStatus) root.append(audioStatus);
   const language = lesson.language ?? 'ro';
   if (language.split('-')[0] !== 'ro') {
     let name = language;
@@ -440,7 +439,7 @@ function profile() {
       card(el('h2', '', 'Setări'), link('Deschide setările', 'settings')),
       card(el('h2', '', 'Jurnal'), link('Deschide jurnalul', 'journal'))));
 }
-function render(){stopSpeech();buildNav();root.replaceChildren();if(libraryError)root.append(el('p','notice',libraryError));const r=route();if(r.startsWith('lesson/'))lesson(r.slice(7));else ({home,library,train,progress,settings,journal,profile,quiz:() => quizScreen('quiz'),diagnostic:() => quizScreen('diagnostic'),practice:() => renderPractice({root,el,btn,card,heading,link,notify,render,state,commit,day:dayKey(Date.now())})}[r]||home)();}
+function render(){buildNav();root.replaceChildren();if(libraryError)root.append(el('p','notice',libraryError));const r=route();if(r.startsWith('lesson/'))lesson(r.slice(7));else ({home,library,train,progress,settings,journal,profile,quiz:() => quizScreen('quiz'),diagnostic:() => quizScreen('diagnostic'),practice:() => renderPractice({root,el,btn,card,heading,link,notify,render,state,commit,day:dayKey(Date.now())})}[r]||home)();}
 function connectivity(){$('#connection').textContent=navigator.onLine?'● Online':'○ Offline';}
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();root.focus();});
 try {
