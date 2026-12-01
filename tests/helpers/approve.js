@@ -20,6 +20,7 @@ export function approveAll(pack = baseFixture(), { reviewerRole = 'owner', right
   pack.pack.channel = 'catalog';
   const fps = new Map(computeFingerprints(pack).map(x => [x.id, x.fingerprint]));
   for (const col of COLS) for (const e of pack[col]) {
+    if (e.status === 'retired') continue;   // tombstones keep their status
     e.status = 'approved';
     const fp = fps.get(e.id), reviews = [review(e, fp, 'academic', { reviewer: human(reviewerRole) })];
     if (rights) reviews.push(review(e, fp, 'rights', { reviewer: human('legal', 'Jurist Extern') }));

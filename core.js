@@ -1,15 +1,25 @@
+import { unsafeTextProblem, urlProblem } from "./tools/content/integrity.mjs";
+
 export function blankState(){return {version:1,theme:"midnight",goal:30,journal:[],sessions:[],completed:[],reviews:[]};}
 
 export function isId(x){return typeof x==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/.test(x);}
 
 export function isText(x,max=100000){return typeof x==="string"&&x.trim().length>0&&x.length<=max;}
 
+function scanCatalogText(v,path="catalog",depth=0,seen={n:0}){
+ if(seen.n++>2000000||depth>40)return;
+ if(typeof v==="string"){const p=unsafeTextProblem(v);if(p)throw Error("Conținut respins în "+path+": "+p+".");}
+ else if(Array.isArray(v))v.forEach((x,i)=>scanCatalogText(x,path+"["+i+"]",depth+1,seen));
+ else if(v&&typeof v==="object")for(const k of Object.keys(v)){if(k==="__proto__"||k==="constructor"||k==="prototype")throw Error("Conținut respins în "+path+": cheie nepermisă.");scanCatalogText(v[k],path+"."+k,depth+1,seen);}
+}
+
 export function validateCatalog(c){
  if(!c||c.version!==1||!Array.isArray(c.modules)||!Array.isArray(c.lessons)||!Array.isArray(c.sources)||!Array.isArray(c.cards))throw Error("Pachet incompatibil: schema catalog v1.");
+ scanCatalogText(c);
  const index=(rows,label)=>{const map=new Map();for(const r of rows){if(!r||!isId(r.id)||map.has(r.id))throw Error("ID invalid sau duplicat: "+label);map.set(r.id,r);}return map;};
  const modules=index(c.modules,"module"),lessons=index(c.lessons,"lessons"),sources=index(c.sources,"sources");index(c.cards,"cards");
  for(const m of modules.values())if(!isText(m.title,200)||!isText(m.description,2000))throw Error("Modul invalid.");
- for(const s of sources.values()){if(!isText(s.title,300)||!isText(s.author,300)||!isText(s.license,300))throw Error("Sursă incompletă.");if(s.url!=null){let u;try{u=new URL(s.url);}catch{throw Error("URL invalid.");}if(u.protocol!=="https:"&&u.protocol!=="http:")throw Error("Protocol nepermis.");}}
+ for(const s of sources.values()){if(!isText(s.title,300)||!isText(s.author,300)||!isText(s.license,300))throw Error("Sursă incompletă.");if(s.url!=null){const u=urlProblem(s.url);if(u)throw Error("Sursă respinsă: "+u+".");}}
  for(const l of lessons.values()){if(!modules.has(l.moduleId)||!isText(l.title,200)||!Number.isInteger(l.minutes)||l.minutes<1||l.minutes>180||!Array.isArray(l.sections)||!l.sections.length||!l.sections.every(s=>s&&isText(s.heading,200)&&isText(s.text))||!Array.isArray(l.references)||!l.references.length||!l.references.every(r=>r&&sources.has(r.sourceId)&&isText(r.locator,500))||!Array.isArray(l.questions))throw Error("Lecție invalidă: "+l.id);
  for(const q of l.questions){if(!q||!isText(q.prompt,2000)||!Array.isArray(q.options)||q.options.length<2||q.options.length>8||!q.options.every(o=>o&&isText(o.text,2000)&&typeof o.correct==="boolean"&&isText(o.feedback,3000))||q.options.filter(o=>o.correct).length!==1)throw Error("Întrebare invalidă: "+l.id);}
  }

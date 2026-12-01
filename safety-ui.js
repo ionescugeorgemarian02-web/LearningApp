@@ -30,15 +30,17 @@ export async function restoreFromFile(h, ctx, file) {
   const p = ctx.progress;
   const lines = [`Backup valid${parsed.createdAt ? ' din ' + fmtDate(parsed.createdAt) : ''}.`, `Conține: ${describe(parsed.summary)}.`, ...parsed.warnings];
   lines.push(p.status === 'ok' ? `Datele actuale (${describe({ journal: p.state.journal.length, sessions: p.state.sessions.length, completed: p.state.completed.length, reviews: p.state.reviews.length })}) vor fi înlocuite. O copie automată a lor se păstrează și poți anula restaurarea.` : 'Datele nerecuperate rămân păstrate separat.');
+  const full = parsed.kind === 'full-backup';
+  if (full) lines.splice(2, 0, 'Biblioteca din backup: ' + (await ctx.checkFull(parsed)).join('; ') + '. Biblioteca actuală se înlocuiește (copia ei anterioară se păstrează).');
   lines.push('Continui?');
   if (!confirm(lines.join('\n'))) return false;
-  await p.restoreData(parsed.data);
+  if (full) await ctx.restoreFull(parsed); else await p.restoreData(parsed.data);
   ctx.afterRecovery(); h.notify('Backup restaurat.');
   return true;
 }
 
 export async function exportBackup(h, ctx) {
-  const backup = await buildBackup(ctx.progress.state);
+  const backup = ctx.buildBackupDoc ? await ctx.buildBackupDoc() : await buildBackup(ctx.progress.state);
   ctx.download(JSON.stringify(backup, null, 2), `learningapp-backup-${stamp()}.json`, 'application/json');
   try { await ctx.progress.setMeta({ lastBackupAt: backup.createdAt }); } catch { /* the file was already produced */ }
   h.notify('Backup exportat. Păstrează fișierul în afara telefonului (de exemplu în Google Drive).');

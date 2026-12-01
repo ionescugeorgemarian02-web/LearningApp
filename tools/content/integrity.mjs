@@ -3,6 +3,27 @@
 // Every function returns plain issue lists: [{path, msg, level: 'error' | 'warn'}]. None of them throws on malformed input.
 
 export const isObj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+
+// ---- Safe text and URLs (single definition, shared by the pack validator and the app's catalog validator) ----
+// Rejected in imported content: C0/C1 controls (except tab, LF, CR), DEL, zero-width and bidirectional controls that hide or
+// reorder text, line/paragraph separators, BOM inside text, lone surrogates and the replacement character (damaged decoding).
+const UNSAFE_TEXT_RE = new RegExp('[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F\\u061C\\u200B\\u200E\\u200F\\u2028-\\u202E\\u2060\\u2066-\\u2069\\uFEFF\\uFFFD]'
+  + '|[\\uD800-\\uDBFF](?![\\uDC00-\\uDFFF])|(?<![\\uD800-\\uDBFF])[\\uDC00-\\uDFFF]');
+export function unsafeTextProblem(v) {
+  if (typeof v !== 'string') return null;
+  const m = UNSAFE_TEXT_RE.exec(v);
+  return m ? `caracter nepermis (control, invizibil sau BiDi) U+${m[0].charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')}` : null;
+}
+// https only, no credentials, bounded length, no whitespace/control characters.
+export function urlProblem(raw) {
+  if (typeof raw !== 'string' || raw.length === 0 || raw.length > 2000) return 'URL invalid (lipsă sau prea lung)';
+  if (/[\s\u0000-\u001F\u007F-\u009F]/.test(raw) || unsafeTextProblem(raw)) return 'URL invalid (spații sau caractere de control)';
+  let u; try { u = new URL(raw); } catch { return 'URL invalid'; }
+  if (u.protocol !== 'https:') return 'protocol nepermis (doar https)';
+  if (u.username || u.password) return 'URL cu credențiale (utilizator/parolă) nepermis';
+  if (!u.hostname) return 'URL fără gazdă';
+  return null;
+}
 const str = (x, min = 1, max = 5000) => typeof x === 'string' && x.trim().length >= min && x.length <= max;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 export const isDate = s => typeof s === 'string' && DATE_RE.test(s) && !Number.isNaN(Date.parse(s + 'T00:00:00Z')) && new Date(s + 'T00:00:00Z').toISOString().slice(0, 10) === s;

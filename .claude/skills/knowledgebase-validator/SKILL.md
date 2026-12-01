@@ -30,6 +30,10 @@ Valid = every rule below passed. It never means "true": the validator checks tha
 
 Field-level details: `docs/DATA_CONTRACT.md` §9.
 
+## The app uses the same validator (F3B)
+
+The app's importer (`library.js`) calls this exact `validatePack(pack, {mode: 'catalog'})` on the owner's phone, offline, and additionally enforces update rules against the installed version (version must grow, `rev` cannot fall, entities cannot vanish or come back from `retired`, ids cannot clash with other packs or v1 material; `docs/DATA_CONTRACT.md` §10.2). So running `validate.mjs <pack> --mode catalog` before delivering a pack predicts the in-app result for a first import; an update can still be refused by the update rules. Never fork or re-implement these rules in the app: change `tools/content/` and its tests.
+
 ## How to report
 
 1. Quote exact counts and the first errors per rule; group by cause and name the smallest fix.
