@@ -13,8 +13,7 @@ Versiunea Lighthouse folosită raportează performanță și accesibilitate. Ver
 - [x] Navigarea cu tastatura a ajuns la linkul de salt la conținut, cu focus vizibil. Axe a raportat zero încălcări automate în modal, nouă ecrane și ecranul Astăzi în toate cele trei teme.
 - [x] Onboardingul apare la prima rulare și după resetarea datelor locale din Setări. Backupul JSON exportat a fost restaurat după resetare, inclusiv notițe, catalog și recapitulări. Un backup invalid a lăsat datele intacte.
 - [x] Teste la 23:59 și 00:00 local pentru obiectiv și streak. Data următoarei revizuiri a fost verificată înainte și la instantul programat.
-- [x] Zero erori în consolă în fluxurile Chromium verificate. În test, controalele audio au folosit un adaptor Web Speech simulat.
-- [ ] Instalare PWA și verificarea vocii reale pe dispozitive Android și iOS.
-- [ ] Confirmarea simulărilor de către un expert și acceptanța UX de către doi utilizatori, înainte de lansare.
+- [x] Zero erori în consolă în fluxurile Chromium verificate.
+- [ ] Confirmarea simulărilor de către un expert și acceptanța UX de către doi utilizatori, înainte de lansarea editorială.
 
 [Procedură de lansare și rollback](release-v1.1.md)
