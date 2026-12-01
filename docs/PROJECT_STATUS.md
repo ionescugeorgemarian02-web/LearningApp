@@ -1,19 +1,15 @@
 # Starea proiectului
 
-> **F3C implementat și verificat** (ramura `claude/phase3c-exercises`, PR draft dependent de F3B/PR #14). Rezultate și limitări în secțiunea „F3C — rezumat final” de la sfârșit.
+> **F2–F3C sunt prezente în `main`**. F3C este implementată; această documentație păstrează și secțiuni istorice din timpul dezvoltării.
 
-Ultima actualizare: 2026-12-02 · Faza curentă: **F3B încheiată (contractul v2 în aplicație), în revizuire** · Ramura: `claude/phase3b-integration`
+Ultima actualizare: 2026-12-02 · Faza curentă: **F3C integrată în `main`; F4 neîncepută** · Ramura de referință: `main`
 
-## Lanțul de PR-uri (de integrat în ordine; doar proprietarul face merge)
+## Integrare curentă
 
-| PR | Conținut | Stare |
-|---|---|---|
-| #11 (F1) | audit, arhitectură, standarde | integrat în `main` |
-| #12 (F2) | siguranța datelor | draft, neintegrat |
-| #13 (F3A) | validator academic, contract v2 | draft, bazat pe ramura F2 |
-| F3B (acest PR) | importator v2, backup complet, migrare din versiunea publicată, CSP | draft, **bazat pe ramura F3A** (`claude/phase3a-contract-hardening`): depinde de #13 și, prin el, de #12 |
-
-Dacă un PR dependent se integrează înaintea celui pe care se sprijină, ramura următoare se rebazează pe `main`. F3B atinge fișiere noi și `app.js`, `core.js`, `backup.js`, `safety-ui.js`, `sw.js`, `index.html`, `package.json`; F3A nu le modifică (doar `tools/`, `tests/`, skilluri, documentație), deci conflictele așteptate sunt în documentație.
+- Ramura `main` conține codul F2, F3A, F3B și F3C. Verificarea din repository confirmă modulele F3C în `app.js`, testele F3B/F3C în `package.json` și implementarea progresului v2.
+- Ramura `gh-pages` și setarea GitHub Pages nu au fost modificate de această integrare. Setarea reală de publicare nu a putut fi verificată prin API.
+- Testele de browser raportate în secțiunile de mai jos folosesc Chromium cu viewport de telefon emulat; nu înlocuiesc verificarea pe Android/iOS reale.
+- Datele personale locale nu sunt modificate de schimbările de cod. Migrarea F3C este descrisă în secțiunea de mai jos.
 
 ## Ce s-a livrat în F3B
 
@@ -75,7 +71,7 @@ Vezi `docs/TEST_STRATEGY.md`. `npm run check`, `npm test`, `npm run test:py`, `n
 
 - [x] **1. Stare v2 + migrare 1→2** (`core.js`, `store.js`, `published.js`): `attempts`, `simulationRuns`, `completed[].rev`, plus preluarea completă a datelor din `gh-pages` (note, semne de carte, misiuni, simulări, teme, fișe personale, date vechi de recapitulare). Migrarea e aditivă, cu instantaneu `pre-migration`; testată cu eșec de scriere. Backupurile F2 (progres v1) se citesc și se ridică la v2. Teste: `state-v2.test.js`, `published.test.js`.
 - [x] **2. Motor de exerciții și progres pedagogic** (`exercises.js`, `pedagogy.js`, proiecția `index` din `catalog-view.js`): evaluare automată pentru `single-choice`, `multi-choice`, `error-spotting`, `ordering`, `matching`, `cloze`; `rewrite` și `open-response` **doar prin autoevaluare cu rubrică** (nu se evaluează niciodată automat); simulări ramificate cu reluare; cele șase noțiuni derivate distinct (parcursă / încercat / corect / promovată / retenție / competență exersată), cu încercările la revizii vechi excluse din promovare. Teste: `exercises.test.js` (12), `pedagogy.test.js` (12); mutații: 24 prinse, 0 supraviețuitori reali (un tipar nepotrivit). **Notă despre schemă:** contractul v2 nu definește tipuri separate pentru «analiza conversațiilor», «compararea strategiilor» sau «studii de caz»; ele se exprimă prin tipurile existente (de ex. `open-response` sau `multi-choice` cu un scenariu în enunț) și prin simulări; nu am inventat tipuri.
-- [x] **3. Interfețe, plan, practică, notițe, fișe** (`exercise-ui.js`, `studyplan.js`, `app.js`): toate cele 8 tipuri de exerciții în browser (verificare, feedback pe variante, încercare repetată); autoevaluare ghidată pe rubrică cu exemple (fără evaluare semantică); simulări salvate la fiecare pas și reluate; misiuni cu limite de siguranță; plan de studiu (următoarea lecție, marcaje, săptămână); notițe și marcaje pe lecție; fișe personale în recapitularea spațiată; ecran „Practică”; „Progres pedagogic” cu cele șase noțiuni; cache SW `v5`. Teste: `phase3c.e2e.cjs` (8) + suita completă.
+- [x] **3. Interfețe, plan, practică, notițe, fișe** (`exercise-ui.js`, `studyplan.js`, `app.js`): toate cele 8 tipuri de exerciții în browser (verificare, feedback pe variante, încercare repetată); autoevaluare ghidată pe rubrică cu exemple (fără evaluare semantică); simulări salvate la fiecare pas și reluate; misiuni cu limite de siguranță; plan de studiu (următoarea lecție, marcaje, săptămână); notițe și marcaje pe lecție; fișe personale în recapitularea spațiată; ecran „Practică”; „Progres pedagogic” cu cele șase noțiuni; cache SW `v6`. Teste: `phase3c.e2e.cjs` (8) + suita completă.
 
 ## F3C — rezumat final
 
@@ -92,8 +88,8 @@ Vezi `docs/TEST_STRATEGY.md`. `npm run check`, `npm test`, `npm run test:py`, `n
 6. **Progres vechi fără `rev`:** `completed[].rev` lipsește la lecțiile parcurse înainte de F3C; pentru ele nu se afirmă că lecția a fost revizuită.
 7. **Backupurile noi (progres v2) nu se pot citi în F2** (mesaj «versiune mai nouă»); backupurile F2 se restaurează în aplicația nouă.
 8. Neverificat pe Android/iOS reale; testul pe telefon rămâne neconfirmat; mărimea stării crește cu încercările (limita 50 000 de încercări, 20 MB la backup).
-9. Navigarea: Plan, Practică și Fișele mele sunt accesibile din Acasă, Training și lecții, nu din bara principală (fără redesign, F6).
+9. Navigarea exercițiilor: fiecare item are acțiunea „Următorul exercițiu” după salvarea încercării; ultimul item duce la starea lecției. După marcarea lecției ca parcursă, apare acțiunea către următoarea lecție sau către plan.
 
 ## Punctul exact de reluare
 
-Decizia proprietarului: integrarea lanțului de PR-uri (#12 → #13 → #14 → F3C) și testul pe telefon (reflecție, import pachet de test, exerciții, simulare întreruptă și reluată, backup complet, restaurare, mod avion). Apoi **F4 (motorul pedagogic)**: planificare, deblocare pe stăpânire, ecranul «Astăzi», pe baza stării v2 deja înregistrate. F4 **nu a fost început**.
+Codul F2–F3C este deja prezent în `main`. Următorul pas operațional este testul pe telefon (reflecție, import pachet de test, exerciții, simulare întreruptă și reluată, backup complet, restaurare, mod avion). După confirmarea acestuia: **F4 (motorul pedagogic)** — planificare, deblocare pe stăpânire și ecranul «Astăzi», pe baza stării v2 deja înregistrate. F4 **nu a fost început**.
