@@ -253,9 +253,9 @@ async function backupModule() { return import(pathToFileURL(path.join(REPO, 'bac
     await p2.waitForTimeout(1500); await p2.close(); await new Promise(r => setTimeout(r, 2500));
 
     const p3 = await open(ctx, origin); let keys = [];
-    for (let i = 0; i < 20; i++) { keys = await p3.evaluate(() => caches.keys()); if (keys.includes('learningapp-shell-v4') && !keys.includes('learningapp-shell-v2')) break; await p3.waitForTimeout(500); }
-    assert(keys.includes('learningapp-shell-v4') && !keys.includes('learningapp-shell-v2'), 'noul Service Worker nu s-a activat: ' + keys);
-    const cached = await p3.evaluate(async () => (await (await caches.open('learningapp-shell-v4')).keys()).map(r => new URL(r.url).pathname));
+    for (let i = 0; i < 20; i++) { keys = await p3.evaluate(() => caches.keys()); if (keys.includes('learningapp-shell-v5') && !keys.includes('learningapp-shell-v2')) break; await p3.waitForTimeout(500); }
+    assert(keys.includes('learningapp-shell-v5') && !keys.includes('learningapp-shell-v2'), 'noul Service Worker nu s-a activat: ' + keys);
+    const cached = await p3.evaluate(async () => (await (await caches.open('learningapp-shell-v5')).keys()).map(r => new URL(r.url).pathname));
     for (const f of ['/store.js', '/backup.js', '/idb.js', '/safety-ui.js', '/app.js']) assert(cached.includes(f), 'lipsește din cache: ' + f);
     await p3.reload(); await p3.waitForTimeout(600);
     await ctx.setOffline(true); await p3.reload(); await p3.waitForFunction(() => document.querySelector('main h1'), null, { timeout: 15000 });

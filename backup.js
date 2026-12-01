@@ -117,7 +117,7 @@ export async function parseBackupText(text, { validate = validateState } = {}) {
     const c = doc.checksum;
     if (!c || c.alg !== 'sha256' || typeof c.value !== 'string' || !/^[0-9a-f]{64}$/.test(c.value)) throw new BackupError('INCOMPLETE', 'Backup incomplet: lipsește suma de control.');
     if ((await sha256Hex(canonicalJSON(full ? { data: doc.data, library: doc.library } : doc.data))) !== c.value) throw new BackupError('CHECKSUM', 'Suma de control nu se potrivește: fișierul a fost modificat sau deteriorat.');
-    if (Number.isInteger(doc.data.version) && doc.data.version > 1) throw new BackupError('NEWER_VERSION', 'Datele din backup provin de la o versiune mai nouă a aplicației.');
+    if (Number.isInteger(doc.data.version) && doc.data.version > 2) throw new BackupError('NEWER_VERSION', 'Datele din backup provin de la o versiune mai nouă a aplicației.');
     let data;
     try { data = validate(doc.data); } catch (e) { throw new BackupError('INVALID_DATA', 'Datele din backup nu sunt valide: ' + stateProblem(e)); }
     if (full) {
@@ -131,7 +131,7 @@ export async function parseBackupText(text, { validate = validateState } = {}) {
 
   // Older exports were the bare state object, without a checksum.
   if (Number.isInteger(doc.version) && Array.isArray(doc.journal) && Array.isArray(doc.sessions)) {
-    if (doc.version > 1) throw new BackupError('NEWER_VERSION', 'Fișierul provine de la o versiune mai nouă a aplicației.');
+    if (doc.version > 2) throw new BackupError('NEWER_VERSION', 'Fișierul provine de la o versiune mai nouă a aplicației.');
     let data;
     try { data = validate(doc); } catch (e) { throw new BackupError('INVALID_DATA', 'Datele din fișier nu sunt valide: ' + stateProblem(e)); }
     return { kind: 'legacy-unsigned', data, createdAt: null, summary: summarizeState(data), warnings: ['Format vechi, fără sumă de control: integritatea nu poate fi verificată.'] };

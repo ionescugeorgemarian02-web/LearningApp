@@ -1,5 +1,7 @@
 # Starea proiectului
 
+> **F3C implementat și verificat** (ramura `claude/phase3c-exercises`, PR draft dependent de F3B/PR #14). Rezultate și limitări în secțiunea „F3C — rezumat final” de la sfârșit.
+
 Ultima actualizare: 2026-12-02 · Faza curentă: **F3B încheiată (contractul v2 în aplicație), în revizuire** · Ramura: `claude/phase3b-integration`
 
 ## Lanțul de PR-uri (de integrat în ordine; doar proprietarul face merge)
@@ -68,3 +70,30 @@ Vezi `docs/TEST_STRATEGY.md`. `npm run check`, `npm test`, `npm run test:py`, `n
 - **Test pe telefon pentru F2/F3B**: încă neconfirmat.
 - Decizia despre recenzia de drepturi pentru orice distribuție comercială (rol `legal` sau `external-expert`).
 - Alegerea modulului pilot pentru F7 (recomandare: „Învățare eficientă și metacogniție”).
+
+## F3C — progres (actualizat după fiecare componentă)
+
+- [x] **1. Stare v2 + migrare 1→2** (`core.js`, `store.js`, `published.js`): `attempts`, `simulationRuns`, `completed[].rev`, plus preluarea completă a datelor din `gh-pages` (note, semne de carte, misiuni, simulări, teme, fișe personale, date vechi de recapitulare). Migrarea e aditivă, cu instantaneu `pre-migration`; testată cu eșec de scriere. Backupurile F2 (progres v1) se citesc și se ridică la v2. Teste: `state-v2.test.js`, `published.test.js`.
+- [x] **2. Motor de exerciții și progres pedagogic** (`exercises.js`, `pedagogy.js`, proiecția `index` din `catalog-view.js`): evaluare automată pentru `single-choice`, `multi-choice`, `error-spotting`, `ordering`, `matching`, `cloze`; `rewrite` și `open-response` **doar prin autoevaluare cu rubrică** (nu se evaluează niciodată automat); simulări ramificate cu reluare; cele șase noțiuni derivate distinct (parcursă / încercat / corect / promovată / retenție / competență exersată), cu încercările la revizii vechi excluse din promovare. Teste: `exercises.test.js` (12), `pedagogy.test.js` (12); mutații: 24 prinse, 0 supraviețuitori reali (un tipar nepotrivit). **Notă despre schemă:** contractul v2 nu definește tipuri separate pentru «analiza conversațiilor», «compararea strategiilor» sau «studii de caz»; ele se exprimă prin tipurile existente (de ex. `open-response` sau `multi-choice` cu un scenariu în enunț) și prin simulări; nu am inventat tipuri.
+- [x] **3. Interfețe, plan, practică, notițe, fișe** (`exercise-ui.js`, `studyplan.js`, `app.js`): toate cele 8 tipuri de exerciții în browser (verificare, feedback pe variante, încercare repetată); autoevaluare ghidată pe rubrică cu exemple (fără evaluare semantică); simulări salvate la fiecare pas și reluate; misiuni cu limite de siguranță; plan de studiu (următoarea lecție, marcaje, săptămână); notițe și marcaje pe lecție; fișe personale în recapitularea spațiată; ecran „Practică”; „Progres pedagogic” cu cele șase noțiuni; cache SW `v5`. Teste: `phase3c.e2e.cjs` (8) + suita completă.
+
+## F3C — rezumat final
+
+**Executat pe starea livrată:** `npm run check` OK · `npm test` **273/273** (36 noi față de F3B) · `npm run test:py` 23/23 · `npm run test:e2e`: D1 + 14 (F2) + 10 (F3B) + **8 (F3C)** în Chromium emulat (nu telefoane reale), toate trecute. Pe codul F3B, 7 din 8 scenarii F3C eșuează.
+
+**Lanț PR:** #12 (F2) → #13 (F3A) → #14 (F3B) → F3C. Se integrează în această ordine, doar de proprietar.
+
+**Limitări F3C**
+1. **Fără evaluare semantică:** răspunsurile deschise și reformulările sunt evaluate doar prin autoevaluare pe rubrică; scorul reflectă judecata utilizatorului. Nu există evaluator real (uman sau extern) în aplicație.
+2. **Tipuri din schema reală:** contractul v2 nu definește «analiza conversațiilor», «compararea strategiilor» sau «studiul de caz» ca tipuri; nu au fost inventate. Se pot exprima prin `open-response`, `multi-choice` sau simulări, în conținut (F7).
+3. **Pragurile pedagogice** (≥ 2 itemi automați, `masteryThreshold` al modulului, 24 h pentru retenție) sunt alegeri conservatoare ale aplicației, nu dovezi de stăpânire; ajustarea lor și planificarea recapitulărilor la nivel de item aparțin motorului pedagogic (F4).
+4. **Legacy:** lecțiile v1 păstrează testul vechi, nesalvat ca încercări (nu au `rev` și itemi cu identificatori).
+5. **Date din `gh-pages`:** simulările vechi (scoruri pe cheile acelei versiuni) și `legacyLearning` sunt păstrate și incluse în backup, dar nu au ecran; misiunile, notițele, marcajele, planul și fișele personale sunt funcționale. Verificat doar cu date sintetice generate cu codul acelei ramuri; nu am schimbat sursa Pages.
+6. **Progres vechi fără `rev`:** `completed[].rev` lipsește la lecțiile parcurse înainte de F3C; pentru ele nu se afirmă că lecția a fost revizuită.
+7. **Backupurile noi (progres v2) nu se pot citi în F2** (mesaj «versiune mai nouă»); backupurile F2 se restaurează în aplicația nouă.
+8. Neverificat pe Android/iOS reale; testul pe telefon rămâne neconfirmat; mărimea stării crește cu încercările (limita 50 000 de încercări, 20 MB la backup).
+9. Navigarea: Plan, Practică și Fișele mele sunt accesibile din Acasă, Training și lecții, nu din bara principală (fără redesign, F6).
+
+## Punctul exact de reluare
+
+Decizia proprietarului: integrarea lanțului de PR-uri (#12 → #13 → #14 → F3C) și testul pe telefon (reflecție, import pachet de test, exerciții, simulare întreruptă și reluată, backup complet, restaurare, mod avion). Apoi **F4 (motorul pedagogic)**: planificare, deblocare pe stăpânire, ecranul «Astăzi», pe baza stării v2 deja înregistrate. F4 **nu a fost început**.

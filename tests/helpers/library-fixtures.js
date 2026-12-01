@@ -34,3 +34,18 @@ export function otherPack(suffix = 'b') {
   return approveAll(p);
 }
 export { review, fpOf, human, computeFingerprints };
+
+// A pack with one item of EVERY item type defined by contract v2 (and the fixture's simulation, mission, rubric), validated as catalog.
+export function packAllTypes() {
+  const p = baseFixture(); p.pack.version = '1.0.0';
+  const base = { rev: 1, status: 'validated', rights: structuredClone(p.items[0].rights), provenance: { createdBy: 'ai' }, difficulty: 2, competencyIds: ['cmp.test-competency'], conceptIds: ['con.test-concept'] };
+  const opt = (id, text, correct) => ({ id, text, correct, feedback: 'Explicație ' + id + '.' });
+  const add = (id, purpose, extra) => { p.items.push({ ...structuredClone(base), id, purpose, ...extra }); p.lessons[0].itemIds.push(id); };
+  add('itm.test-multi', 'practice', { type: 'multi-choice', prompt: 'Alege toate variantele corecte.', options: [opt('a', 'A', true), opt('b', 'B', false), opt('c', 'C', true)] });
+  add('itm.test-error', 'practice', { type: 'error-spotting', prompt: 'Care afirmații conțin o eroare de raționament?', options: [opt('a', 'Afirmația 1', true), opt('b', 'Afirmația 2', false), opt('c', 'Afirmația 3', true)] });
+  add('itm.test-order', 'practice', { type: 'ordering', prompt: 'Ordonează pașii.', sequence: ['Pasul unu', 'Pasul doi', 'Pasul trei'], explanation: 'Ordinea contează.' });
+  add('itm.test-match', 'retention', { type: 'matching', prompt: 'Potrivește termenii.', pairs: [{ left: 'Termen A', right: 'Definiție A' }, { left: 'Termen B', right: 'Definiție B' }, { left: 'Termen C', right: 'Definiție C' }], explanation: 'Perechi.' });
+  add('itm.test-cloze', 'retention', { type: 'cloze', prompt: 'Capitala Țării Românești era {{1}}, iar a Moldovei {{2}}.', blanks: [['Târgoviște', 'Targoviste'], ['Iași']], explanation: 'Istorie fictivă de test.' });
+  add('itm.test-open', 'transfer', { type: 'open-response', prompt: 'Descrie cum ai aplica ideea.', rubricId: 'rub.test-rubric', exemplars: structuredClone(p.items[1].exemplars) });
+  return approveAll(p);
+}

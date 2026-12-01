@@ -7,3 +7,18 @@ body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}button,inpu
 @media(prefers-reduced-motion:no-preference){.btn,.nav-item{transition:background .15s,transform .15s}.btn:not(:disabled):active{transform:translateY(1px)}}
 
 .import-report{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.exercise-meta{display:block;margin-bottom:.4rem}
+.choices{display:grid;gap:.5rem;margin:.6rem 0}
+.choice{display:flex;align-items:center;gap:.7rem;min-height:44px;padding:.5rem .7rem;border:1px solid var(--line,#3a4256);border-radius:10px;cursor:pointer}
+.choice input{width:22px;height:22px;flex:none}
+.ordering{list-style:none;padding:0;display:grid;gap:.5rem}
+.order-row{display:flex;align-items:center;gap:.5rem}
+.order-text{flex:1}
+.order-row .btn{min-width:44px;min-height:44px}
+.matching{display:grid;gap:.6rem;margin:.6rem 0}
+.match-row{display:grid;gap:.3rem}
+.cloze input{min-width:8ch;min-height:44px;margin:0 .3rem}
+.exercise textarea,.mission textarea{width:100%}
+.exemplar{padding:.6rem;border-left:3px solid var(--line,#3a4256);margin:.5rem 0}
+.sim-vars{font-weight:600}

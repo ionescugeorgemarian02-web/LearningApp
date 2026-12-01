@@ -14,35 +14,41 @@ const EXTRA_LABELS = { notes: 'note personale', bookmarks: 'semne de carte', mis
 
 const isObj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 
-// Pure. Returns { ok:true, state, extras:[labels] } or { ok:false, why }.
-export function mapPublishedState(raw) {
+// Pure. Returns { ok:true, state, carried:[labels], left:[labels], partial } or { ok:false, why }.
+// Everything the published version stored is carried into the v2 progress state (notes, bookmarks, missions, simulations, topics,
+// flags, personal cards, old review data). If the extras fail validation, only the core progress is mapped and the extras stay in the original record.
+export function mapPublishedState(raw, learning = null) {
   if (!isObj(raw)) return { ok: false, why: 'înregistrarea nu este un obiect' };
   if (Number.isInteger(raw.version) && raw.version > 1) return { ok: false, why: 'versiune mai nouă decât cea suportată' };
-  const base = blankState();
   let goal = raw.goal;
   if (Number.isInteger(goal) && !GOALS.includes(goal)) goal = GOALS.find(g => g >= goal) ?? GOALS[GOALS.length - 1];   // the published app also offered 10 minutes
-  const candidate = { ...base, version: 1, theme: raw.theme, goal, journal: raw.journal, sessions: raw.sessions, completed: raw.completed, reviews: raw.reviews };
-  let state;
-  try { state = validateState(candidate); } catch (e) { return { ok: false, why: e?.message || String(e) }; }
-  const extras = [];
+  const core = { ...blankState(), theme: raw.theme, goal, journal: raw.journal, sessions: raw.sessions, completed: raw.completed, reviews: raw.reviews };
+  const l = isObj(learning) ? learning : null;
+  const full = { ...core, onboardDone: raw.onboardDone ?? false, diagnosticDone: raw.diagnosticDone ?? false, topics: raw.topics ?? [], recentLesson: raw.recentLesson ?? null,
+    bookmarks: raw.bookmarks ?? [], notes: raw.notes ?? {}, missions: raw.missions ?? [], simulations: raw.simulations ?? [],
+    personalCards: l?.personalCards ?? {}, legacyLearning: l && isObj(l.questions) && isObj(l.cards) ? { questions: l.questions, cards: l.cards, checkpoints: isObj(l.checkpoints) ? l.checkpoints : {} } : null };
+  const present = [];
   for (const [k, label] of Object.entries(EXTRA_LABELS)) {
     const v = raw[k];
     if (v === undefined || v === null || v === false || (Array.isArray(v) && !v.length) || (isObj(v) && !Object.keys(v).length)) continue;
-    extras.push(label);
+    present.push(label);
   }
-  return { ok: true, state, extras, goalAdjusted: goal !== raw.goal };
+  if (l && isObj(l.personalCards) && Object.keys(l.personalCards).length) present.push('fișe personale');
+  try { return { ok: true, state: validateState(full), carried: present, left: [], partial: false, goalAdjusted: goal !== raw.goal }; } catch { /* try the core only */ }
+  try { return { ok: true, state: validateState(core), carried: [], left: present, partial: true, goalAdjusted: goal !== raw.goal }; }
+  catch (e) { return { ok: false, why: e?.message || String(e) }; }
 }
 
 // Read-only. `backend` is the library database backend. Never throws.
 export async function readPublished(backend) {
-  const out = { found: false, ok: false, raw: null, state: null, extras: [], why: null, learning: null };
+  const out = { found: false, ok: false, raw: null, state: null, carried: [], left: [], why: null, learning: null };
   try {
     if (!backend?.available) return out;
     const { state, learning } = await backend.transact('r', async t => ({ state: await t.get('packs', PUBLISHED_STATE_KEY), learning: await t.get('packs', PUBLISHED_LEARNING_KEY) }));
     if (state === undefined) return out;
     out.found = true; out.raw = state; out.learning = learning ?? null;
-    const m = mapPublishedState(state);
-    if (m.ok) { out.ok = true; out.state = m.state; out.extras = m.extras; out.goalAdjusted = m.goalAdjusted; } else out.why = m.why;
+    const m = mapPublishedState(state, out.learning);
+    if (m.ok) { out.ok = true; out.state = m.state; out.carried = m.carried; out.left = m.left; out.goalAdjusted = m.goalAdjusted; } else out.why = m.why;
   } catch (e) { out.why = e?.message || String(e); }
   return out;
 }
@@ -56,5 +62,6 @@ export function legacyWithPublished(base, published) {
 export function publishedNotice(published) {
   if (!published?.found) return null;
   if (!published.ok) return 'Datele din versiunea publicată anterior nu au putut fi citite (' + published.why + '). Au rămas neatinse pe dispozitiv.';
-  return published.extras.length ? 'Din versiunea anterioară rămân păstrate (dar nu sunt încă afișate): ' + published.extras.join(', ') + '.' : null;
+  if (published.left?.length) return 'Din versiunea anterioară s-au preluat progresul de bază; ' + published.left.join(', ') + ' nu au putut fi validate și au rămas neatinse în stocarea veche.';
+  return published.carried?.length ? 'Din versiunea anterioară s-au preluat și: ' + published.carried.join(', ') + '.' : null;
 }
