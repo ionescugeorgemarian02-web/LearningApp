@@ -218,7 +218,8 @@ test('stocare indisponibilă: stare «unavailable», scrierile refuzate, datele 
   assert.equal(r.status, 'unavailable'); assert.equal(r.recovery.rawText, goodLegacy());
   await rejectsCode(s.update(theme('aurora')), 'UNAVAILABLE', /nu este disponibilă/);
   const b2 = new MemoryBackend(); b2.failNext({ op: 'get' }, domError('SecurityError'), 1);
-  assert.equal((await new ProgressStore(b2, { storageManager: null }).open()).status, 'unavailable');
+  const r2 = await new ProgressStore(b2, { storageManager: null }).open();
+  assert.equal(r2.status, 'unavailable'); assert.match(r2.recovery.why, /cod browser: SecurityError/); assert.ok(!/[A-Za-z]+ [a-z]+ (is|was|failed|cannot)/.test(r2.recovery.why), 'fără text brut în engleză');
 });
 
 // ---------------------------------------------------------------- backup restore

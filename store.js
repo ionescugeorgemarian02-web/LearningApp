@@ -8,7 +8,7 @@
 // IMPORTANT (IndexedDB): inside a transaction callback only `await` calls to `t.*`. Any other await (e.g. crypto)
 // lets the transaction auto-commit. All hashing is therefore done BEFORE opening a transaction.
 import { blankState, validateState } from './core.js';
-import { canonicalJSON, checksumOf, sha256Hex, summarizeState } from './backup.js';
+import { canonicalJSON, checksumOf, sha256Hex, summarizeState, BackupError } from './backup.js';
 
 export const ENVELOPE_FORMAT = 'learningapp.progress';
 export const ENVELOPE_VERSION = 1;
@@ -32,6 +32,14 @@ const MSG = {
 
 export class StoreError extends Error {
   constructor(code, message, { cause, detail } = {}) { super(message || MSG[code] || code); this.name = 'StoreError'; this.code = code; if (cause) this.cause = cause; if (detail) this.detail = detail; }
+}
+
+// Text safe to show the user: our own errors are already in Romanian; anything unexpected gets a generic message
+// (never a raw English browser message), and never claims data was lost.
+export function userMessage(e) {
+  if (e instanceof StoreError || e instanceof BackupError) return e.message;
+  if (e && e.constructor === Error && typeof e.message === 'string') return e.message;
+  return 'A apărut o eroare neașteptată. Datele existente nu au fost modificate.';
 }
 
 export function classifyError(e) {
@@ -108,7 +116,7 @@ export class ProgressStore {
     if (!this.backend.available) return this._enterUnavailable('Stocarea (IndexedDB) nu este disponibilă.');
     let current;
     try { current = await this.backend.transact('r', t => t.get('state', 'current')); }
-    catch (e) { return this._enterUnavailable(e?.message || String(e)); }
+    catch (e) { return this._enterUnavailable(`Stocarea nu poate fi deschisă (cod browser: ${e?.name || 'necunoscut'}).`); }
 
     if (current !== undefined) {
       const r = await this.inspectEnvelope(current);
