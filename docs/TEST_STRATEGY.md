@@ -7,8 +7,8 @@ Principiu: **orice verificare care poate fi deterministă se face prin cod**, nu
 | Comandă | Ce verifică | Stare la 2026-12-02 |
 |---|---|---|
 | `npm run check` | Sintaxa JS a shell-ului | trecut |
-| `npm test` | `core` (6) + `contract` (30) + `contract-integrity` (79) + `backup` (14) + `store` (41) + `catalog-store` (5) + `library` (32) + `published` (11) + `full-backup` (9) + `import-security` (10) | 237/237 trecute |
-| `npm run test:e2e` | Chromium real: regresia D1 (3 verificări) + 14 scenarii F2 + 10 scenarii F3B (import v2, respingeri, import întrerupt, actualizare/rollback, retragere, offline, backup complet, date din `gh-pages`, actualizare de la F2, CSP) | 27 trecute |
+| `npm test` | `core` (6) + `contract` (30) + `contract-integrity` (79) + `backup` (14) + `store` (41) + `catalog-store` (5) + `library` (32) + `published` (12) + `full-backup` (9) + `import-security` (10) + `state-v2` (11) + `exercises` (12) + `pedagogy` (12) | 273/273 trecute |
+| `npm run test:e2e` | Chromium real: regresia D1 (3 verificări) + 14 scenarii F2 + 10 scenarii F3B + 8 scenarii F3C (toate cele 8 tipuri de exerciții în browser, parcurgere vs. promovare, simulare întreruptă și reluată, actualizare de catalog, misiuni/notițe/plan/fișe, date `gh-pages`, migrare 1→2 de la F2 și offline, backup complet cu încercări) | 35 trecute |
 | `python3 -I -m unittest discover -s tests -p 'test_*.py'` | auditul bazei vechi (6) + `ro_lint` (6) + `doi_check` (11) | 23/23 trecute |
 | `node tools/content/validate.mjs <pack>` | validarea unui pachet de conținut | folosit pe fixture |
 | `tools/package-skills.sh <out> <skill-creator-dir>` | împachetarea skillurilor | 7 arhive create |
@@ -39,6 +39,14 @@ Principiu: **orice verificare care poate fi deterministă se face prin cod**, nu
 - **`import-security.test.js`:** URL, text ascuns, chei periculoase, CSP, absența `innerHTML`/`eval`, lista offline a SW.
 - **Verificare prin mutație (manuală, nu automatizată):** 36 de reguli din `library.js`, `catalog-view.js`, `progress-alias.js`, `published.js`, `full-backup.js`, `backup.js`, `integrity.mjs`, `contract.mjs` și `core.js` au fost stricate pe rând; prima rulare a lăsat 7 supraviețuitori reali, pentru care s-au adăugat teste, și 2 tipare nepotrivite, corectate. La reluare 11 din 12 au fost prinse; supraviețuitorul rămas (`seen.has(cur)` în `libraryAliases`) este un mutant echivalent (ieșire timpurie; rezultatul este protejat de regula „nu urma o legătură intermediară”).
 - **Browser:** `tests/e2e/phase3b.e2e.cjs` (IndexedDB și Service Worker reale; cota simulată prin înlocuirea `IDBObjectStore.put`).
+
+## 2.3 Teste F3C (progres v2, exerciții, simulări, stare pedagogică)
+
+- **`state-v2.test.js`:** migrare aditivă, plic v1 → v2 cu instantaneu `pre-migration`, eșec de scriere în migrare, copie `localStorage`, versiune mai nouă, backup F2.
+- **`exercises.test.js`:** pachet cu **toate** tipurile de itemi, validat de contract; evaluare pozitivă și negativă pentru fiecare tip; autoevaluare; simulări cu reluare și detectarea parcurgerilor alterate.
+- **`pedagogy.test.js`:** cele șase noțiuni sunt distincte; încercările la revizii vechi nu transferă promovarea.
+- **Verificare prin mutație (manuală):** 24 de reguli din `exercises.js` și `pedagogy.js` stricate pe rând; 4 supraviețuitori reali la prima rulare au primit teste; la reluare toate prinse (un tipar nepotrivit).
+- **Browser:** `tests/e2e/phase3c.e2e.cjs`. Rulat pe codul F3B (`APP_ROOT`): 7 din 8 scenarii eșuează.
 
 ## 3. Cazuri obligatorii (de implementat odată cu codul)
 

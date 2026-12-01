@@ -77,5 +77,5 @@ test('sw.js: toate modulele importate de aplicație (inclusiv validatorul comun)
   }
   for (const f of seen) if (!assets.includes(f)) assert.fail(`${f} este importat dar lipsește din sw.js ASSETS`);
   assert.ok(seen.has('tools/content/contract.mjs') && seen.has('tools/content/integrity.mjs'));
-  assert.match(sw, /learningapp-shell-'\s*;?\s*const CACHE=PREFIX\+'v4'|PREFIX\+'v4'/);
+  assert.match(sw, /learningapp-shell-'\s*;?\s*const CACHE=PREFIX\+'v5'/);
 });

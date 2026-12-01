@@ -88,7 +88,7 @@ Importatorul de migrare este planificat. Toate entitățile migrate intră cu `s
 
 ## 8. Progres și backup (implementat în F2)
 
-Acesta este formatul datelor utilizatorului. Este separat de pachetele de conținut (§1–§7). Starea din interior este modelul v1 din `core.js` (`validateState`).
+Acesta este formatul datelor utilizatorului. Este separat de pachetele de conținut (§1–§7). Starea din interior este modelul din `core.js` (`validateState`); de la F3C este **versiunea 2** (§11), iar versiunea 1 se ridică automat.
 
 ### 8.1 Plicul de progres (IndexedDB `learningapp.progress.v1`)
 
@@ -207,3 +207,28 @@ Acea versiune ținea progresul în `learningapp.library.v1` / `packs` / `state` 
 
 ### 10.7 Securitate
 `unsafeTextProblem` și `urlProblem` (`integrity.mjs`) sunt singura definiție a regulilor de text și URL, folosită de ambele validatoare: caractere de control, invizibile, BiDi, surrogate singure și U+FFFD sunt respinse în orice șir (valori și chei); URL doar `https`, fără credențiale. Cheile `__proto__`, `constructor`, `prototype` sunt respinse. `index.html` are un CSP în `<meta>`: `default-src 'self'`, fără `unsafe-*`, `object-src 'none'`, `base-uri 'none'`, `form-action 'none'`. `frame-ancestors` nu poate fi setat prin `<meta>` și GitHub Pages nu permite antete: limitare cunoscută.
+
+## 11. Progres v2: încercări, simulări, date păstrate (F3C)
+
+`data.version: 2` (plic `envelopeVersion` neschimbat). Migrarea 1→2 (`migrateState1to2`) este **aditivă**: adaugă câmpuri goale, nu schimbă nimic și nu acordă niciun statut pedagogic. Se aplică la deschiderea plicului (cu instantaneul `pre-migration`, recitire și recuperare la eșec, ca în §8.2), la copia veche din `localStorage` și la restaurarea backupurilor F2. Câmpurile versiunii 1 rămân neschimbate; o stare cu versiune > 2 intră în recuperare «mai nouă».
+
+| Câmp | Conținut |
+|---|---|
+| `attempts[]` | `{id, itemId, itemRev, lessonId\|null, lessonRev\|null, packId\|null, type, at, result: correct\|incorrect\|self-assessed, score: 0..1\|null, response, durationSec?}`. `response` pe tip: alegere `{selected:[idOpțiune]}`; ordonare `{order:[indici originali]}`; potrivire `{pairs:[[stânga,dreapta]]}`; completare `{answers:[text]}`; deschise `{text, rubric:{rubricId, rubricRev, scores:[…]}}` |
+| `simulationRuns[]` | `{id, simulationId, simulationRev, packId, startedAt, updatedAt, status: in-progress\|finished, nodeId, vars, path:[{nodeId, choice, at}], endingNodeId}`; se salvează la fiecare alegere |
+| `completed[].rev`, `missions[].rev` | revizia lecției/misiunii la momentul înregistrării (opțional; absent la date vechi) |
+| `notes`, `bookmarks`, `missions`, `topics`, `recentLesson`, `onboardDone`, `diagnosticDone`, `simulations` (înregistrări vechi), `personalCards` | recuperate din versiunea publicată (`gh-pages`) și folosite în plan, lecții, misiuni și fișe |
+| `legacyLearning` | `{questions, cards, checkpoints}` din versiunea publicată, păstrate verbatim (fără ecrane) |
+
+### 11.1 Tipuri de exerciții (exact cele din contract)
+`single-choice`, `multi-choice`, `error-spotting` (alegere; răspunsul este corect doar la mulțimea exactă), `ordering`, `matching`, `cloze` (variante acceptate; diacriticele și majusculele se ignoră) se evaluează automat. `rewrite` și `open-response` **nu se evaluează niciodată automat**: utilizatorul scrie răspunsul, apoi vede exemplele (puternic și slab, comentate) și se autoevaluează pe fiecare criteriu al rubricii; rezultatul este `self-assessed`. Contractul nu definește tipuri separate pentru analiza conversațiilor, compararea strategiilor sau studii de caz: ele se exprimă prin aceste tipuri și prin simulări. Simulările sunt scenarii fictive, ramificate; o parcurgere neterminată se continuă doar dacă `simulationRev` este cel curent, altfel rămâne ca istoric.
+
+### 11.2 Cele șase noțiuni de progres (`pedagogy.js`, derivate, nestocate)
+1. **lecție parcursă** — bifată de utilizator; nu acordă nimic altceva;
+2. **exercițiu încercat** — există cel puțin o încercare, la orice revizie;
+3. **răspuns corect** — ultima încercare la revizia curentă a itemului este `correct` (itemii deschiși nu pot fi «corecți»);
+4. **evaluare promovată** — la nivel de lecție: ≥ 2 itemi automați, toți încercați la reviziile curente ale lecției și itemilor, proporția corectă ≥ `masteryThreshold` al modulului, iar itemii de transfer automați sunt corecți;
+5. **retenție demonstrată** — răspuns corect la ≥ 24 h după prima încercare la aceeași revizie; la nivel de lecție, la cel puțin pragul modulului dintre itemii automați;
+6. **competență exersată** — număr de activități legate de competență (încercări, simulări încheiate, misiuni făcute); niciodată «dobândită».
+
+Încercările la revizii vechi se păstrează, dar nu contează la 3–5: promovarea nu se transferă automat unei lecții modificate. Pragurile sunt alegeri conservatoare ale aplicației, nu dovezi de stăpânire.
