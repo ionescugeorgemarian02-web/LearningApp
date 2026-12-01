@@ -91,6 +91,23 @@ const fbText = (page, id) => ex(page, id).locator('.feedback').innerText();
   };
   server = await startServer(process.env.APP_ROOT || REPO); browser = await chromium.launch();
 
+  await test('navigare clară între exerciții și către plan după completarea lecției', async () => {
+    const ctx = await newContext(); const page = await open(ctx, server.url);
+    await importFile(page, file('navigation.json', ALL)); await go(page, 'lesson/les.test-lesson');
+    const ids = await page.locator('.exercise').evaluateAll(nodes => nodes.map(n => n.dataset.itemId));
+    const at = ids.indexOf('itm.test-single');
+    assert(at >= 0 && at + 1 < ids.length, 'exercițiul de test nu are un exercițiu următor: ' + ids);
+    const first = ex(page, 'itm.test-single');
+    await first.locator('label:has-text("Varianta A")').click(); await verify(page, 'itm.test-single');
+    await first.locator('button:has-text("Următorul exercițiu")').click();
+    const next = page.locator('.exercise').nth(at + 1);
+    const visible = await next.evaluate(node => { const r = node.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; });
+    assert(visible, 'butonul Următorul exercițiu nu a dus la următorul item');
+    await page.locator('button:has-text("Marchează ca parcursă")').click(); await page.waitForTimeout(500);
+    assert(/Vezi planul de studiu/.test(await mainText(page)), 'după completare nu există acțiune către plan');
+    assert(page.errors.length === 0, 'erori: ' + page.errors); await ctx.close();
+  });
+
   await test('toate cele 8 tipuri de exerciții funcționează în browser; fiecare încercare se salvează cu item, lecție, revizii, tip, rezultat și moment', async () => {
     const ctx = await newContext(); const page = await open(ctx, server.url);
     await importFile(page, file('all.json', ALL)); await go(page, 'lesson/les.test-lesson');
