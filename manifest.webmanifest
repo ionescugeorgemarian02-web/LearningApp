@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "LearningApp — Academia personală",
+  "short_name": "LearningApp",
+  "lang": "ro",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101523",
+  "theme_color": "#101523",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
