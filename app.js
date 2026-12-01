@@ -79,7 +79,9 @@ function lessonV1(id){const l=catalog.lessons.find(x=>x.id===id);if(!l){root.app
 function progress(){progress0();root.append(pedagogyCard());}
 function home(){home0();root.append(card(el('h2','','Planul tău'),el('p','','Următoarea lecție, lecțiile marcate și activitatea săptămânii.'),link('Deschide planul','plan')));}
 function train(){train0();root.append(card(el('h2','','Mai mult'),box('actions',link('Fișele mele','cards'),link('Practică','practice'),link('Plan de studiu','plan'))));}
-function exCtx(){return {state:()=>state,index,now:()=>Date.now(),rerender:()=>render(),
+function exCtx(extra={}){return {state:()=>state,index,now:()=>Date.now(),rerender:()=>render(),
+ onContinue:itemId=>{const cards=[...root.querySelectorAll('.exercise')],pos=cards.findIndex(n=>n.dataset.itemId===itemId),target=pos>=0?cards[pos+1]:null,next=target||root.querySelector('.lesson-status');if(next){next.scrollIntoView({behavior:'auto',block:'start'});const heading=next.querySelector('h2,h3');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}},
+ ...extra,
  recordAttempt:async a=>{const ok=await commit(s=>({...s,attempts:[...s.attempts,a]}),'încercare');if(ok&&afterAttempt)afterAttempt();return ok;},
  saveRun:r=>commit(s=>({...s,simulationRuns:[...s.simulationRuns.filter(x=>x.id!==r.id),r]}),'simulare'),
  saveMission:m=>commit(s=>({...s,missions:[...s.missions.filter(x=>!(x.id===m.id&&x.day===m.day)),m]}),'misiune')};}
@@ -94,17 +96,17 @@ function lesson(id){
  if(ls.revisedSinceCompleted)root.append(el('p','notice','Lecția a fost revizuită după ce ai parcurs-o (revizia '+ls.completedRev+' → '+full.rev+'). Exercițiile se reiau la revizia curentă; promovarea anterioară nu se transferă.'));
  for(const sct of l.sections)root.append(card(el('h2','',sct.heading),el('p','lesson-text',sct.text)));
  const items=(full.itemIds||[]).map(i=>index.items.get(i)).filter(Boolean);
- if(items.length){root.append(el('h2','','Exerciții'));for(const it of items)root.append(exerciseCard(H,exCtx(),it,{id:full.id,rev:full.rev,packId:full.packId}));}
+ if(items.length){root.append(el('h2','','Exerciții'));for(const [i,it] of items.entries()){const continueLabel=i+1<items.length?'Următorul exercițiu':'Vezi finalul lecției';root.append(exerciseCard(H,exCtx({continueLabel}),it,{id:full.id,rev:full.rev,packId:full.packId}));}}
  const sims=(full.simulationIds||[]).map(i=>index.simulations.get(i)).filter(Boolean);
  if(sims.length){root.append(el('h2','','Simulări'));for(const sm of sims)root.append(simulationCard(H,exCtx(),sm));}
  const mis=full.missionId?index.missions.get(full.missionId):null;
  if(mis){root.append(el('h2','','Misiune practică'),missionCard(H,exCtx(),mis));}
  const statusCard=()=>{const ls2=lessonStatus(pv(),index,full),it=ls2.items;return card(el('h2','','Stare pedagogică'),el('p','','Lecție parcursă: '+yn(ls2.completed)+' (a citi o lecție nu acordă nicio competență).'),el('p','','Exerciții încercate: '+it.attempted+' din '+it.total+' · răspunsuri corecte (automate): '+it.correct+' din '+it.auto+' · autoevaluări: '+it.selfAssessed+' din '+it.open),el('p','','Evaluare promovată: '+yn(ls2.assessmentPassed)+' (prag '+Math.round(ls2.threshold*100)+'%, doar încercări la revizia curentă) · retenție demonstrată: '+yn(ls2.retention)+'.'),...(ls2.staleAttempts?[el('small','',ls2.staleAttempts+' încercări la revizii vechi se păstrează în istoric, dar nu se numără.')]:[]));};
- let statusNode=statusCard();root.append(statusNode);afterAttempt=()=>{const n=statusCard();statusNode.replaceWith(n);statusNode=n;};
+ let statusNode=statusCard();statusNode.classList.add('lesson-status');root.append(statusNode);afterAttempt=()=>{const n=statusCard();n.classList.add('lesson-status');statusNode.replaceWith(n);statusNode=n;};
  const bm=S.bookmarks.includes(id),note=el('textarea');note.maxLength=10000;note.rows=4;note.value=state.notes[id]||'';note.setAttribute('aria-label','Notița ta pentru această lecție');
  root.append(card(el('h2','','Notițe și marcaj'),note,box('actions',btn('Salvează notița',async()=>{const v=note.value.trim();if(await commit(s=>{const n={...s.notes};if(v)n[id]=v;else delete n[id];return {...s,notes:n};},'notiță'))notify(v?'Notiță salvată.':'Notiță ștearsă.');},'secondary'),btn(bm?'Elimină marcajul':'Marchează lecția',async()=>{if(await commit(s=>({...s,bookmarks:s.bookmarks.includes(id)?s.bookmarks.filter(x=>x!==id):[...s.bookmarks,id]}),'marcaj'))render();},'secondary'))));
  const refs=card(el('h2','','Referințe'));for(const r of l.references){const s2=catalog.sources.find(x=>x.id===r.sourceId);if(s2)refs.append(el('p','',s2.author+' — '+s2.title+' · '+r.locator));}root.append(refs);
- const done=S.completed.some(x=>x.id===id),mark=btn(done?'Parcursă':'Marchează ca parcursă',async()=>{const rec={id,at:new Date().toISOString(),rev:full.rev};if(await commit(s=>s.completed.some(x=>x.id===id)?s:{...s,completed:[...s.completed,rec]},'lecție parcursă')){render();notify('Lecție înregistrată ca parcursă.');}});mark.disabled=done;root.append(mark);
+ const done=S.completed.some(x=>x.id===id),mark=btn(done?'Parcursă':'Marchează ca parcursă',async()=>{const rec={id,at:new Date().toISOString(),rev:full.rev};if(await commit(s=>s.completed.some(x=>x.id===id)?s:{...s,completed:[...s.completed,rec]},'lecție parcursă')){render();notify('Lecție înregistrată ca parcursă.');}});mark.disabled=done;root.append(mark);if(done){const next=nextLesson(catalog.lessons,pv()).lesson;root.append(card(el('h2','','Lecție încheiată'),el('p','',next?'Următoarea lecție este: '+next.title:'Ai parcurs toate lecțiile disponibile.'),next?link('Continuă la lecția următoare','lesson/'+next.id):link('Vezi planul de studiu','plan')));}
 }
 function pedagogyCard(){
  const S=pv(),ls=[...index.lessons.values()].map(l=>lessonStatus(S,index,l)),sum=f=>ls.filter(f).length,items=[...index.items.values()];
