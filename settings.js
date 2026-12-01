@@ -1,8 +1,9 @@
+import {importKnowledgeFolder} from './catalog-import.js';
 import {goals, validateCatalog} from './core.js';
-import {clearCatalog, deleteData, downloadJSON, exportProgress, importProgress, MAX_BACKUP_SIZE, parseFile, saveCatalog} from './storage.js';
+import {addCatalog, clearCatalog, deleteData, downloadJSON, exportProgress, importProgress, MAX_BACKUP_SIZE, parseFile, saveCatalog} from './storage.js';
 import {validateBackup} from './backup.js';
 
-export function renderSettings({root, el, btn, card, box, heading, state, themeNames, commit, notify, useCatalog, restore}) {
+export function renderSettings({root, el, btn, card, box, heading, state, themeNames, commit, notify, useCatalog, restore, bundled, offlineStatus}) {
   const themes = box('grid');
   for (const [id, name] of Object.entries(themeNames)) {
     const choice = btn(name, () => commit(current => ({...current, theme: id})), 'secondary theme-choice');
@@ -44,7 +45,29 @@ export function renderSettings({root, el, btn, card, box, heading, state, themeN
     return field;
   }
 
+  const folderLabel = el('label', 'field', 'Importă dosarul KnowledgeBase-v2');
+  const folder = el('input');
+  folder.type = 'file';
+  folder.setAttribute('webkitdirectory', '');
+  folder.multiple = true;
+  if (!('webkitdirectory' in folder)) folder.disabled = true;
+  folderLabel.append(folder);
+  folder.addEventListener('change', async () => {
+    folder.disabled = true;
+    try {
+      const incoming = await importKnowledgeFolder(folder.files);
+      if (!confirm('Adaugi conținutul la catalog? Elementele cu același ID vor fi actualizate.')) return;
+      useCatalog(await addCatalog(incoming, bundled));
+      notify('Au fost citite ' + incoming.lessons.length + ' lecții și ' + incoming.sources.length + ' surse din pachet.');
+    } catch (error) { report(error); }
+    finally { folder.value = ''; folder.disabled = false; }
+  });
+
+  const availability = el('p', '', offlineStatus());
+  availability.id = 'offline-status';
+  availability.setAttribute('role', 'status');
   root.append(heading('Preferințe', 'Configurează academia', 'Aspect, conținut și copii de siguranță.'),
+    card(el('h2', '', 'Utilizare offline'), availability),
     card(el('h2', '', 'Aspect'), themes, label),
     card(el('h2', '', 'Bibliotecă locală'),
       el('p', '', 'Importă un pachet de conținut verificat. Acesta este stocat pe dispozitiv.'),
@@ -55,6 +78,8 @@ export function renderSettings({root, el, btn, card, box, heading, state, themeN
         useCatalog(value);
         notify('Catalog importat.');
       }),
+      folderLabel,
+      ...(folder.disabled ? [el('p', 'muted', 'Pentru acest browser, convertește dosarul într-un fișier catalog JSON.')] : []),
       box('actions', btn('Export catalog', () => useCatalog('download'), 'secondary'),
         btn('Elimină catalogul local', async () => {
           if (!confirm('Elimini catalogul importat?')) return;

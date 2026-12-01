@@ -1,3 +1,4 @@
+import {mergeCatalogs} from './catalog-import.js';
 import {blankState, validateCatalog, validateState} from './core.js';
 import {blankLearning, validateLearning} from './engine.js';
 import {makeBackup, validateBackup} from './backup.js';
@@ -82,6 +83,10 @@ export function updateLearning(change) {
 export function saveCatalog(catalog) {
   const valid = validateCatalog(catalog);
   return transaction('readwrite', store => { store.put(valid, 'active'); });
+}
+
+export function addCatalog(incoming, bundled) {
+  return update('active', bundled, existing => mergeCatalogs(validateCatalog(existing), incoming));
 }
 
 export function clearCatalog() {
