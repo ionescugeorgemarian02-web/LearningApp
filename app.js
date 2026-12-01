@@ -438,7 +438,16 @@ try {
   if (Object.hasOwn(themeNames, cachedTheme)) state.theme = cachedTheme;
 } catch { /* IndexedDB also stores the theme. */ }
 applyTheme();
-$('#date-label').textContent = new Date().toLocaleDateString('ro-RO', {weekday:'long', day:'numeric', month:'long'});
+let displayedDay;
+function updateDay() {
+  const now = new Date();
+  const day = dayKey(now);
+  if (day === displayedDay) return;
+  displayedDay = day;
+  $('#date-label').textContent = now.toLocaleDateString('ro-RO', {weekday:'long', day:'numeric', month:'long'});
+  if (ready && ['home', 'progress', 'train'].includes(route())) render();
+}
+updateDay();
 $('#theme-shortcut').addEventListener('click', () => {
   const names = Object.keys(themeNames);
   commit(current => ({...current, theme: names[(names.indexOf(current.theme) + 1) % names.length]}));
@@ -455,6 +464,8 @@ window.addEventListener('hashchange', () => {
   window.scrollTo(0,0);
 });
 setInterval(updateClock, 250);
+setInterval(updateDay, 5000);
+window.addEventListener('focus', updateDay);
 connectivity();
 buildNav();
 const loading = el('p', '', 'Se încarcă LearningApp…');

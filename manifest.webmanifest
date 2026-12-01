@@ -1,6 +1,7 @@
 {
   "id": "./",
-  "name": "LearningApp — Academia personală",
+  "name": "LearningApp — Învață în ritmul tău",
+  "description": "Lecții, quizuri, recapitulări și simulări cu progres salvat local.",
   "short_name": "LearningApp",
   "lang": "ro",
   "start_url": "./",

@@ -14,3 +14,22 @@ test('onboarding preferences survive validation and legacy state is upgraded', (
   assert.deepEqual(validateState(personalized), personalized);
   assert.throws(() => validateState({...personalized,topics:['Necunoscut']}));
 });
+
+test('daily minutes roll over at local midnight and a missed day resets the streak', () => {
+  const local = (day, hour, minute) => new Date(2026, 11, day, hour, minute);
+  const state = {...blankState(), sessions:[{at:local(1,23,59).toISOString(), seconds:120}]};
+  assert.equal(metrics(state, local(1,23,59)).todaySeconds,120);
+  assert.equal(metrics(state, local(2,0,0)).todaySeconds,0);
+  assert.equal(metrics(state, local(2,0,0)).streak,1);
+  assert.equal(metrics(state, local(3,0,0)).streak,0);
+});
+
+test('a review becomes due at the exact saved instant', () => {
+  const now = new Date(2026, 11, 1, 23, 50).getTime();
+  const review = scheduleReview('card', null, 'again', now);
+  const catalog = {...empty, cards: [{id:'card',lessonId:'lesson'}]};
+  const state = {...blankState(), completed:[{id:'lesson',at:new Date(now).toISOString()}], reviews:[review]};
+  const due = Date.parse(review.due);
+  assert.equal(dueCards(catalog, state, due - 1).length, 0);
+  assert.equal(dueCards(catalog, state, due).length, 1);
+});

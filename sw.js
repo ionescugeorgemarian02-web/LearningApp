@@ -1,5 +1,5 @@
 const PREFIX = 'learningapp-shell-';
-const CACHE = PREFIX + 'v7';
+const CACHE = PREFIX + 'v8';
 const ASSETS = [
   './', './index.html', './offline.html', './styles.css', './app.js', './core.js',
   './engine.js', './reader.js', './practice.js', './practice-ui.js', './storage.js', './settings.js', './backup.js',
