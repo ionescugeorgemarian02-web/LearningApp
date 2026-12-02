@@ -14,14 +14,14 @@ export function projectPacks(packs) {
   const out = { version: 1, modules: [], lessons: [], sources: [], cards: [] };
   const info = { packs: [], deferred: { items: 0, simulations: 0, missions: 0, rubrics: 0 } };
   // Full approved entities by id (the exercise engine needs the real items, rubrics, simulations and missions, not the legacy projection).
-  const index = { lessons: new Map(), items: new Map(), modules: new Map(), rubrics: new Map(), simulations: new Map(), missions: new Map(), competencies: new Map(), cards: new Map() };
+  const index = { lessons: new Map(), items: new Map(), modules: new Map(), rubrics: new Map(), simulations: new Map(), missions: new Map(), competencies: new Map(), cards: new Map(), tracks: new Map(), sources: new Map(), concepts: new Map(), terms: new Map(), claims: new Map() };
   for (const pack of arr(packs)) {
     const sources = byId(pack.sources), claims = byId(pack.claims), items = byId(pack.items), cards = byId(pack.cards), lessons = byId(pack.lessons);
     for (const s of sources.values()) {
       if (!live(s)) continue;
       out.sources.push({ id: s.id, title: s.title, author: arr(s.authors).join('; ') || 'Autor nespecificat', license: s.rights?.license || 'Licență nespecificată', ...(s.url && !urlProblem(s.url) ? { url: s.url } : {}), origin: 'v2' });
     }
-    for (const col of ['items', 'modules', 'rubrics', 'simulations', 'missions', 'competencies', 'cards']) for (const e of arr(pack[col])) if (live(e)) index[col].set(e.id, { ...e, packId: pack.pack.id });
+    for (const col of ['items', 'modules', 'rubrics', 'simulations', 'missions', 'competencies', 'cards', 'tracks', 'sources', 'concepts', 'terms', 'claims']) for (const e of arr(pack[col])) if (live(e)) index[col].set(e.id, { ...e, packId: pack.pack.id });
     const placed = new Set();
     for (const m of arr(pack.modules)) {
       if (!live(m)) continue;

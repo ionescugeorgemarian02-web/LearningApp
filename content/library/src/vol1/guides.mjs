@@ -79,4 +79,4 @@ export const GUIDE_ITEMS = [
   sc('itm.v1-g-cam-2', 'Evaluezi o ofertă de curs online pentru echipă. Ce întrebare pui pe baza ghidului?', [yes('Ce strategii de învățare folosește (recuperare, spațiere) și ce dovezi are?', 'Corect.'), no('Câte videoclipuri are?', 'Cantitatea nu spune nimic despre învățare.'), no('Este adaptat stilurilor de învățare?', 'Ipoteză fără sprijin.')], { ...C, purpose: 'transfer' }),
 ];
 
-export const GUIDE_MODULE = mod('mod.v1-ghiduri', 'Ghiduri de carte · Volumul I', 'Șapte cărți despre învățare și metacogniție: ediții verificate, idei legate de cercetarea autorilor, exerciții. Ghidurile nu înlocuiesc lectura cărților.', { comps: ['cmp.v1-choose-strategies'], lessons: GUIDE_LESSONS.map(l => l.id), threshold: 0.7, chapter: 6 });
+export const GUIDE_MODULE = mod('mod.v1-ghiduri', 'Ghiduri de carte · Volumul I', 'Șapte cărți despre învățare și metacogniție: ediții verificate, idei legate de cercetarea autorilor, exerciții. Ghidurile nu înlocuiesc lectura cărților.', { comps: ['cmp.v1-explain-memory'], lessons: GUIDE_LESSONS.map(l => l.id), threshold: 0.7, chapter: 6 });
