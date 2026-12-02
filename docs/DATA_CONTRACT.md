@@ -243,3 +243,17 @@ Acea versiune ținea progresul în `learningapp.library.v1` / `packs` / `state` 
 | `dailyPlan` | `{day: AAAA-LL-ZZ, goal, createdAt, entries:[{kind, refId, lessonId\|null, minutes, reason}]}` sau `null`. `kind` ∈ `review`, `card`, `lesson`, `new`, `transfer`, `simulation`, `eloquence`, `mission`. Planul **nu conține rezultate**: progresul sesiunii se citește din încercările, recapitulările, lecțiile, simulările și misiunile înregistrate după `createdAt`, deci nimic nu se numără de două ori. |
 
 Nimic din programarea recapitulărilor sau din stăpânire nu se stochează: ambele se recalculează deterministic din `attempts` (vezi `CURRICULUM_ARCHITECTURE.md` §4.7).
+
+## 13. Biblioteca F7: câmpuri suplimentare și aprobarea proprietarului
+
+**Contractul nu s-a schimbat.** Pachetele bibliotecii (`docs/LIBRARY.md`) folosesc trei câmpuri opționale, pe care validatorul le tolerează și pe care doar interfața le citește:
+
+| Entitate | Câmp | Sens |
+|---|---|---|
+| `lessons` | `guideFor` | id-ul sursei de tip `book` pe care o prezintă lecția (ghid de carte) |
+| `lessons` | `kind` | `guide` sau `recap` (lecție de recapitulare a capitolului); lipsă = lecție obișnuită |
+| `modules` | `chapter` | numărul capitolului editorial în volum (1–5); lipsă la modulul de ghiduri |
+
+**Construire** (`tools/content/build-library.mjs`, `npm run build:library`): din `content/library/src/` rezultă cinci pachete cu `distribution: "private"`, `channel: "authoring"`. Elementele au `provenance.createdBy: "ai"`; afirmațiile au starea `reviewed`, cu o recenzie `evidence-audit` a modelului (`kind: "ai"`, `independent: false`) legată de amprenta exactă; restul elementelor sunt `validated`. Sursele de tip `book` primesc automat `access: "paywalled"` (sau `open` pentru text gratuit) și limita „Cartea NU a fost citită integral”; o lucrare consultată doar prin rezumat primește `access: "abstract-only"`. Pachetele se scriu în `content/build/` (exclus din git, G7); registrul `content/library/sources-master.json` și `content/library/manifest.json` sunt publice (conțin doar metadate bibliografice).
+
+**Aprobarea proprietarului pe dispozitiv** (`owner-review.js`): un pachet `authoring` importat nu intră în bibliotecă. Aplicația arată rezumatul (`reviewSummary`: câte elemente sunt scrise de AI, câte afirmații au doar audit AI, ce surse sunt consultate doar prin rezumat, ce cărți nu au fost citite) și cere numele și fraza exactă `APROB PENTRU UZ PERSONAL`. `approveForPersonalUse` adaugă fiecărui element o recenzie `{kind: "pedagogic", reviewer: {kind: "human", role: "owner"}, independent: true}` legată de amprenta curentă, trece elementele în `approved` și canalul în `catalog`, apoi rulează validatorul complet în modul `catalog`; doar un pachet valid ajunge la importatorul existent (`LibraryStore`). Aprobarea este acceptată de validator numai pentru `distribution: "private"`: pentru `public` sau `commercial` sunt necesare în continuare recenzia de expert și verificarea drepturilor (§9.2–§9.3).

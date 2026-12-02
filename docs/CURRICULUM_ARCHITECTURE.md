@@ -206,9 +206,19 @@ Este un traseu continuu, exclusiv textual. Familiile de exerciții, rubricile ș
 3. **Argumentare.** Apărarea unei poziții, contraargument, detectarea erorilor logice, răspunsuri contra cronometru.
 4. **Situații executive.** Simulări de ședințe și negocieri, obiecții, conversații dificile, propuneri către directori.
 
+**Implementarea din F7** (pachetul Volumului III, traseul `trk.articulation`) folosește **cinci** module, la cererea proprietarului: Claritate · Structură · Concizie · Argumentare · Comunicare executivă (9 lecții, exerciții de rescriere și răspuns deschis cu exemple bune și slabe, rubrici de autoevaluare, 15 termeni de vocabular activ). Ecranul „Articulation” oferă exercițiul zilei (se rotește zilnic, preferă ce nu ai încercat), istoricul cu prima și ultima variantă scrisă a fiecărui exercițiu și vocabularul. Nu există microfon, voce sau evaluator automat al sensului: compararea se face de tine, cu rubrica și exemplele.
+
 **Limită declarată în aplicație:** exercițiile antrenează gândirea și formularea. Ele nu măsoară pronunția, intonația sau fluența vorbirii.
 
 Inspirația din „Articulation Training” (RiseGuide) este critică. Am folosit doar ideea de practică zilnică scurtă cu feedback. Din sursele publice, funcția RiseGuide analizează vorbirea înregistrată, ceea ce nu se aplică aici. Nu copiem text, structură, denumiri sau identitate vizuală.
+
+## 5b. Biblioteca pe volume (F7)
+
+Conținutul real este organizat în cinci volume (detalii și cifre în `LIBRARY.md`): I Învățare, memorie și metacogniție · II Gândire critică și decizii · III Comunicare, scriere și argumentare (+ Articulation) · IV Negociere, influență și conflict · V Leadership, organizații și strategie. Fiecare volum este un traseu (`track`) cu cinci capitole editoriale (fundamente → mecanisme → dovezi și limite → aplicații → integrare și recapitulare) și un capitol de ghiduri de carte. Capitolele sunt module ale motorului F4: deblocarea, stăpânirea și planificarea recapitulărilor funcționează la fel ca pentru orice modul.
+
+Principii de învățare aplicate (skillul `learning-science`): problema sau întrebarea înaintea explicației acolo unde se poate; recuperare din memorie în fiecare lecție; exerciții de transfer în fiecare capitol; recapitulări cumulative la final de capitol și volum; feedback pe fiecare opțiune greșită. Ecranul „Antrenament” adaugă moduri fără presiune (fără puncte, clasamente sau serii): greșelile mele, transfer, recapitulare mixtă (alternând capitolele), recapitulare pe capitol, pe competență și vocabular activ. Ordinea de selecție este explicită: întâi ce n-ai încercat, apoi ce ai greșit, apoi restul; stabilă în aceeași zi.
+
+Diferență față de estimarea din §3: biblioteca actuală are 35 de module, 97 de lecții (din care 36 ghiduri) și 317 exerciții, dar a fost construită pe cinci domenii mari, nu pe cele ~24 de module ale planului anual. Planul anual rămâne ținta; maparea modulelor actuale pe fazele lui nu a fost încă făcută.
 
 ## 6. Ce nu face motorul
 

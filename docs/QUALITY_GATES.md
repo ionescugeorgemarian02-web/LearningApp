@@ -25,6 +25,7 @@ Regula de bază: **un material care nu trece toate porțile obligatorii nu intr�
 | A5 | Performanță | Mărimea shell-ului < 150 KB necomprimat; prima randare < 2 s pe profilul „Slow 4G” emulat; import 5 MB < 3 s | Măsurat și raportat |
 | A6 | Migrarea datelor | Teste: backup v1 → v2 → v3 (F2 și F3C), pachet `rev` nou, `retired → replacedBy`, progres păstrat, date din versiunea publicată (`gh-pages`). **Automat** (`library`, `published`, `full-backup`, `phase3b.e2e`) | Toate trec |
 | A8 | Motorul pedagogic (F4) | Teste unitare: `scheduler`, `mastery` (inclusiv deblocare), `session`, `diagnostic`, `state-v3`; Playwright `phase4.e2e` (Astăzi, sesiune, încercare salvată, reluare, diagnostic fără feedback, deblocare, offline). **Automat** | Toate trec; pragurile sunt documentate ca euristici (`CURRICULUM_ARCHITECTURE.md` §4.8); niciun termen „stăpânit” fără criterii îndeplinite |
+| A9 | Biblioteca și antrenamentul (F7) | Teste unitare `owner-review` (8) și `learn` (10); Playwright `f7-library.e2e` (8 scenarii: aprobarea proprietarului cu frază greșită/corectă, volume și capitole, ghid de carte și salvarea unei idei, antrenament pe capitol/greșeli/transfer, Articulation cu istoric, vocabular și căutare fără diacritice, Astăzi, offline). **Automat** | Toate trec; niciun pachet „în lucru” nu intră în bibliotecă fără fraza exactă |
 | A7 | Backup și restaurare | Teste: export → ștergere → import → stare identică (hash); backup corupt respins; date corupte puse în carantină, nu suprascrise | Toate trec |
 
 ## Stări și cine le schimbă
@@ -34,3 +35,20 @@ Regula de bază: **un material care nu trece toate porțile obligatorii nu intr�
 ## Declarația „gata pentru producție”
 
 Se face doar cu un raport care listează fiecare poartă, comanda rulată, data și rezultatul. În lipsa raportului, starea este „în dezvoltare”.
+
+## Raport de porți: biblioteca F7 (2026-12-02)
+
+Cinci pachete construite de `tools/content/build-library.mjs` (detalii în `LIBRARY.md`). Rezultatele de mai jos sunt ale comenzilor rulate în această sesiune.
+
+| Poartă | Comandă / metodă | Rezultat |
+|---|---|---|
+| G1, G2 (mod „în lucru”) | `node tools/content/validate.mjs content/build/<pachet>.json --mode authoring` | 5/5 valide, 0 erori; 3 avertismente (formulări absolute din exemple de afirmații slabe, intenționate) |
+| G1, G2 (mod „catalog”, după aprobarea proprietarului) | `approveForPersonalUse` pe o copie de test + `validate.mjs --mode catalog` | 5/5 valide, 0 erori |
+| Control negativ | același pachet **neaprobat**, în modul „catalog” | respins (756 de erori la Volumul I: nimic nu intră fără aprobare) |
+| G3 | `evidence-auditor`: toate cele 34 de afirmații cu cifre + 15 aleatoare; rezumatele recitite în OpenAlex | 5 formulări corectate; 124 „susținut cu limite”, 3 „contestat”; **audit AI, nu recenzie independentă** |
+| G4 | Structură verificată de validator (obiective, itemi, feedback); numărare prin script: toate cele 35 de module au itemi de recuperare și de transfer (la „Volumul V · Capitolul 5” itemul de recuperare a fost adăugat după această numărare), 16 au diagnostic (capitolele de fundamente, mecanisme și dovezi din primele volume și trei module Articulation) | Parțial: 19 module fără diagnostic (capitolele de aplicații, integrare și ghidurile; un diagnostic este opțional în motor, iar deblocarea lor depinde de capitolele anterioare); checklistul complet din `item-design.md` nu a fost bifat manual item cu item |
+| G5 | `ro_lint.py` pe cele 5 pachete | 0 erori; avertismentele analizate (`LIBRARY.md` §10) |
+| G6 | `rights` pe fiecare entitate, `reuse` pe fiecare sursă; distribuție `private` | Validat automat; textele sunt originale (nicio citare lungă din cărți); pachetele nu pot fi publicate fără recenzie de drepturi |
+| G7 | `content/build/` în `.gitignore`; `git ls-files content/build` gol | Trecut: niciun pachet privat în repository |
+
+Starea conținutului: **„în dezvoltare”**. Nu este „gata pentru producție”.

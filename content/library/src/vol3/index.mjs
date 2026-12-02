@@ -14,7 +14,7 @@ export default {
     'src.okeefe-1999-two-sided-messages': { method: 'Meta-analiză cu efecte aleatorii a mesajelor unilaterale vs. bilaterale (cu și fără combatere).' },
     'src.braddock-2016-narratives': { method: 'Meta-analize ale efectului narațiunilor asupra convingerilor (k = 37), atitudinilor (k = 40), intențiilor (k = 28) și comportamentelor (k = 5).' },
     'src.graham-2007-writing-instruction': { method: 'Meta-analiză: 123 de documente, 154 de efecte asupra calității scrisului, clasele 4–12, studii experimentale și cvasi-experimentale.' },
-    'src.scherer-2024-writing-feedback': { method: 'Meta-analiză a 200 de comparații din studii experimentale și cvasi-experimentale, liceu și universitate.' },
+    'src.scherer-2024-writing-feedback': { method: 'Meta-analiză a 200 de comparații din studii experimentale și cvasi-experimentale, învățământ secundar și universitar.' },
     'src.camerer-1989-curse-of-knowledge': { method: 'Experimente individuale și de piață cu informație asimetrică.' },
     'src.kruger-2005-email-egocentrism': { method: 'Cinci experimente despre transmiterea tonului prin e-mail.' },
   },

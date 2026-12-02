@@ -1,15 +1,50 @@
 # Starea proiectului
 
-> **În lucru (2026-12-02): biblioteca de conținut (F7).** Punct de reluare pentru sesiunea următoare:
-> - Registru: `content/library/src/books.mjs` (36 de cărți verificate în cataloage), `papers.mjs` (81 de lucrări verificate prin OpenAlex), `drive.mjs` (inventarul Drive: 72 de înregistrări + 3 → 34 de lucrări distincte). Generat: `content/library/sources-master.json`, `manifest.json`.
-> - Constructor: `npm run build:library` → `content/build/*.json` (pachete «authoring», «private»; NU se publică în git, G7). Validator: același ca în aplicație.
-> - Volumul I gata (`content/library/src/vol1/`). Volumele II–V și traseul Articulation Training: urmează (`volumes.mjs`).
-> - Aprobarea proprietarului pentru uz personal: `owner-review.js` (+ `tests/owner-review.test.js`); interfața din Setări: urmează.
-> - Rețeaua sesiunii blochează paginile editurilor, Crossref și Open Library; verificarea s-a făcut prin OpenAlex, PubMed și căutare web.
+## Punct de reluare (2026-12-02, după F7)
 
-> **F2–F4 sunt în `main`.** F4 (motorul pedagogic) este implementată și testată automat. Nu este declarată terminată până la verificarea pe un telefon Android real și calibrarea pragurilor pe date reale. Secțiunile F3B și F3C de mai jos sunt istorice.
+1. **Proprietarul:** primește cele cinci pachete (`content/build/*.json`, trimise în conversație; nu sunt în git). În aplicație: Setări → Import pachet → card de aprobare → nume + `APROB PENTRU UZ PERSONAL`. Apoi verifică pe telefonul real: Bibliotecă, un ghid, Antrenament, Articulation, Căutare, offline.
+2. **Sesiunea următoare de conținut:** citirea efectivă a cărților cumpărate (lista de achiziție în `LIBRARY.md` §6) și înlocuirea afirmațiilor „descriere editorială” cu afirmații din text (cu locator de capitol); prelucrarea materialelor din Drive (34 de lucrări inventariate, neconsultate); diagnostic pentru cele 19 module care nu au; maparea volumelor pe planul anual (`CURRICULUM_ARCHITECTURE.md` §3).
+3. **Validatorul nu a fost modificat.** O încercare a mea (modelul) de a schimba regulile de recenzie din validator a fost oprită automat de sistemul de siguranță; nu am ocolit-o. Aprobarea pentru uz personal folosește regulile existente. Orice schimbare a regulilor rămâne o decizie explicită a proprietarului.
+4. Comenzi: `npm run build:library`, `npm run check`, `npm test`, `npm run test:py`, `npm run test:e2e`.
 
-Ultima actualizare: 2026-12-02 · Faza curentă: **F4 implementată pe `main` (verificare pe telefon real în așteptare)** · Ramura de lucru: `main` (decizia proprietarului: commit direct, fără PR)
+## F7 — biblioteca de conținut (rezumat)
+
+Detalii complete, cifre și lista de achiziție: **`LIBRARY.md`**. Raportul de porți: `QUALITY_GATES.md` (secțiunea F7).
+
+| Livrabil | Fișier | Ce face |
+|---|---|---|
+| Registrul de surse | `content/library/src/books.mjs`, `papers.mjs`, `drive.mjs` → `content/library/sources-master.json` | 152 de surse: 36 de cărți (ediție, editură, ISBN verificate prin căutare web), 82 de lucrări (DOI verificat în OpenAlex), 34 de lucrări din Drive (75 de înregistrări deduplicate, 5 ghiduri AI respinse) |
+| Conținutul | `content/library/src/vol1…vol5/` | 5 volume, 35 de module (5 capitole editoriale + ghiduri pe volum; Articulation are 5 module), 97 de lecții (36 ghiduri de carte), 317 exerciții, 127 de afirmații cu sursă și limită, 51 de concepte, 57 de fișe, 15 termeni de vocabular, 16 rubrici, 5 simulări, 5 misiuni |
+| Constructorul | `tools/content/build-library.mjs` (`npm run build:library`) | Construiește pachetele private în `content/build/` (exclus din git), le validează și scrie registrul și `manifest.json` |
+| Aprobarea proprietarului | `owner-review.js`, cardul din Setări (`learn-ui.js`) | Pachetul „în lucru” nu intră în bibliotecă fără nume și frază exactă; aprobarea adaugă recenzia proprietarului pe fiecare element și revalidează în modul catalog; valabilă doar pentru uz personal |
+| Bibliotecă pe volume | `learn-ui.js`, `app.js` | Volume → capitole → lecții (✓ parcurs, 🔒 blocat), recapitulare și diagnostic pe capitol, lista cărților cu statutul lecturii, lucrările consultate |
+| Ghiduri de carte | lecții cu `guideFor` | Banner „GHID DE CARTE”, avertismentul că nu e rezumatul cărții, salvarea unei secțiuni ca fișă personală (fără dubluri) |
+| Antrenament | `learn.js`, `learn-ui.js` | Greșelile mele, transfer, mixt (alternează capitolele), pe capitol, pe competență, vocabular activ; fără puncte, clasamente sau serii |
+| Articulation Training | ecranul `#articulation` | Exercițiul zilei (scris), traseul în 5 etape, comparare cu exemple bune și slabe, autoevaluare pe rubrică, istoricul cu prima și ultima variantă; fără microfon și fără evaluator automat al sensului |
+| Căutare globală | `#search` | Volume, capitole, lecții, ghiduri, concepte, vocabular, surse, exerciții; fără diacritice |
+| Offline | `sw.js` | Cache `v8` cu modulele noi |
+
+**Executat (2026-12-02):**
+- `npm run build:library`: 5/5 pachete valide (mod „în lucru”), 0 erori.
+- `node tools/content/validate.mjs` pe fiecare pachet: valid în modul „în lucru”; după aprobarea proprietarului (copie de test): valid în modul „catalog”. Controlul negativ: pachetul neaprobat este respins în catalog (756 de erori la Volumul I).
+- `ro_lint.py` pe cele 5 pachete: 0 erori.
+- Audit de dovezi (G3, `evidence-auditor`): 34 de afirmații cu cifre + 15 aleatoare, rezumatele recitite în OpenAlex; 5 formulări corectate. **Audit AI, nu recenzie independentă.**
+- `npm run check`: OK. `npm test`: **346/346**. `npm run test:py`: 23/23.
+- `npm run test:e2e`: D1 + F2 (14/14) + F3B (10/10) + F3C (9/9) + F4 (7/7) + **F7 (8/8)**, Chromium cu telefon emulat (Pixel 7).
+
+**Limitări F7:**
+1. **Nicio carte citită integral.** Ghidurile se bazează pe descrierea editorului și pe cercetarea din domeniu și spun asta explicit.
+2. **64 de lucrări consultate doar prin rezumat**; un singur articol prin text integral (Weinstein și colab., 2018).
+3. **Auditul este făcut de un model AI** și nu este independent; pentru publicare e nevoie de un expert uman.
+4. **Materialele din Drive nu au fost prelucrate** (multe sunt video sau texte clasice inaccesibile din mediul de lucru).
+5. **Rețeaua sesiunii** a blocat paginile editurilor, Crossref și Open Library; datele cărților vin din rezumatele căutării web.
+6. **Colecțiile** sunt limitate la marcaje și fișe de idei; nu există colecții cu nume sau evidențiere în text.
+7. **Deblocarea strictă pe capitole:** capitolele avansate rămân blocate până la stăpânirea celor anterioare (regula F4).
+8. **Neverificat pe telefon real.** Nu este „gata pentru producție”.
+
+> **F2–F4 și F7 sunt în `main`.** F4 (motorul pedagogic) este implementată și testată automat. Nu este declarată terminată până la verificarea pe un telefon Android real și calibrarea pragurilor pe date reale. Secțiunile F3B și F3C de mai jos sunt istorice.
+
+Ultima actualizare: 2026-12-02 · Faza curentă: **F7 (biblioteca) implementată pe `main`; aprobarea proprietarului și verificarea pe telefon real în așteptare** · Ramura de lucru: `main` (decizia proprietarului: commit direct, fără PR)
 
 ## F4 — motorul pedagogic (rezumat)
 
@@ -48,7 +83,7 @@ Formulele și diferențele față de arhitectura inițială: `CURRICULUM_ARCHITE
 2. **Pragurile sunt euristici necalibrate** (ponderi, praguri, 24 h, 14 zile, 25%). Calibrarea cere date reale.
 3. **Încrederea înainte de răspuns nu este colectată.** Bonusul de ease pentru încredere mare nu există, iar aplicația nu inventează valori.
 4. **Trecerea accelerată pe baza diagnosticului, evaluarea de modul la ≥ 2 zile și recapitularea trimestrială nu sunt implementate.** Diagnosticul doar recomandă.
-5. **Stăpânirea cere conținut potrivit:** fără un item de transfer evaluat automat, o competență nu poate fi confirmată, iar aplicația explică asta. Biblioteca reală este încă goală (conținutul vine în F7).
+5. **Stăpânirea cere conținut potrivit:** fără un item de transfer evaluat automat, o competență nu poate fi confirmată, iar aplicația explică asta. La data F4, biblioteca reală era goală; conținutul a venit în F7.
 6. Lecțiile v1 (format vechi) și fișele intră în sesiune doar ca fișe scadente; lecțiile v1 nu au itemi cu revizii, deci nu produc dovezi de stăpânire.
 7. Recalculul are loc la fiecare afișare. Este testat rapid pe 2000–3000 de itemi și 20 000–30 000 de încercări (Node); pe telefon va fi mai lent.
 8. Backupurile noi (progres v3) sunt refuzate de versiunile mai vechi ale aplicației cu mesajul „versiune mai nouă”.

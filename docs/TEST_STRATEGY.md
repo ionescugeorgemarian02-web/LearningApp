@@ -4,13 +4,14 @@ Principiu: **orice verificare care poate fi deterministă se face prin cod**, nu
 
 ## 1. Comenzi (rulează în Claude Code Cloud; nu necesită `npm install`)
 
-| Comandă | Ce verifică | Stare la 2026-12-02 |
+| Comandă | Ce verifică | Stare la 2026-12-02 (după F7) |
 |---|---|---|
 | `npm run check` | Sintaxa JS a shell-ului | trecut |
-| `npm test` | `core` (6) + `contract` (30) + `contract-integrity` (79) + `backup` (14) + `store` (41) + `catalog-store` (5) + `library` (32) + `published` (12) + `full-backup` (9) + `import-security` (10) + `state-v2` (11) + `exercises` (12) + `pedagogy` (12) + `state-v3` (8) + `scheduler` (12) + `mastery` (18, inclusiv deblocarea) + `session` (12) + `diagnostic` (5) | 328/328 trecute |
-| `npm run test:e2e` | Chromium real: regresia D1 (3 verificări) + 14 scenarii F2 + 10 scenarii F3B + 7 scenarii F4 (Astăzi cu bibliotecă goală, sesiune generată, încercare salvată și continuare, întrerupere și reluare, diagnostic fără feedback, deblocarea unui modul, offline) + 9 scenarii F3C (toate cele 8 tipuri de exerciții în browser, parcurgere vs. promovare, simulare întreruptă și reluată, actualizare de catalog, misiuni/notițe/plan/fișe, date `gh-pages`, migrare 1→2 de la F2 și offline, backup complet cu încercări) | 35 trecute |
+| `npm test` | `core` (6) + `contract` (30) + `contract-integrity` (79) + `backup` (14) + `store` (41) + `catalog-store` (5) + `library` (32) + `published` (12) + `full-backup` (9) + `import-security` (10) + `state-v2` (11) + `exercises` (12) + `pedagogy` (12) + `state-v3` (8) + `scheduler` (12) + `mastery` (18, inclusiv deblocarea) + `session` (12) + `diagnostic` (5) + `owner-review` (8) + `learn` (10) | 346/346 trecute |
+| `npm run test:e2e` | Chromium real: regresia D1 (3 verificări) + 14 scenarii F2 + 10 scenarii F3B + 7 scenarii F4 (Astăzi cu bibliotecă goală, sesiune generată, încercare salvată și continuare, întrerupere și reluare, diagnostic fără feedback, deblocarea unui modul, offline) + 9 scenarii F3C (toate cele 8 tipuri de exerciții în browser, parcurgere vs. promovare, simulare întreruptă și reluată, actualizare de catalog, misiuni/notițe/plan/fișe, date `gh-pages`, migrare 1→2 de la F2 și offline, backup complet cu încercări) + 8 scenarii F7 (aprobarea proprietarului, volume și capitole, ghid de carte și idee salvată, antrenament, Articulation cu istoric, vocabular și căutare, Astăzi cu conținut real, offline) | 3 verificări D1 + 48 de scenarii (14 + 10 + 9 + 7 + 8), toate trecute la 2026-12-02 |
 | `python3 -I -m unittest discover -s tests -p 'test_*.py'` | auditul bazei vechi (6) + `ro_lint` (6) + `doi_check` (11) | 23/23 trecute |
-| `node tools/content/validate.mjs <pack>` | validarea unui pachet de conținut | folosit pe fixture |
+| `node tools/content/validate.mjs <pack>` | validarea unui pachet de conținut | folosit pe fixture și pe cele 5 pachete ale bibliotecii (ambele moduri) |
+| `npm run build:library` | construiește cele 5 pachete în `content/build/` și registrul de surse; oprește la orice eroare de validare | 5/5 valide |
 | `tools/package-skills.sh <out> <skill-creator-dir>` | împachetarea skillurilor | 7 arhive create |
 
 ## 2. Niveluri
@@ -47,6 +48,12 @@ Principiu: **orice verificare care poate fi deterministă se face prin cod**, nu
 - **`pedagogy.test.js`:** cele șase noțiuni sunt distincte; încercările la revizii vechi nu transferă promovarea.
 - **Verificare prin mutație (manuală):** 24 de reguli din `exercises.js` și `pedagogy.js` stricate pe rând; 4 supraviețuitori reali la prima rulare au primit teste; la reluare toate prinse (un tipar nepotrivit).
 - **Browser:** `tests/e2e/phase3c.e2e.cjs`. Rulat pe codul F3B (`APP_ROOT`): 7 din 8 scenarii eșuează.
+
+## 2.4 Teste F7 (biblioteca, aprobarea proprietarului, antrenament)
+
+- **`owner-review.test.js`:** pachetele construite sunt valide în modul „în lucru” și respinse la import direct; fiecare afirmație are un audit AI (rol „model”, niciodată independent) legat de amprentă; fără nume și frază exactă nu se aprobă nimic; aprobarea refuză pachetele publice sau invalide; aprobarea reușită dă un catalog valid cu recenzie umană pe fiecare element și păstrează auditul AI; orice modificare după aprobare invalidează recenzia; pachetul aprobat trece prin importatorul existent; rezumatul spune onest ce a fost citit.
+- **`learn.test.js`:** pe pachetele reale aprobate: cele 5 volume + Articulation, cel puțin 100 de surse, 36 de cărți fiecare cu ghid și niciuna declarată citită integral; greșelile (doar ultima încercare la revizia curentă), transfer, capitol, competență, recapitulare mixtă (alternează capitolele); exercițiul zilei (scris, se rotește); istoricul păstrează prima și ultima variantă; căutarea fără diacritice; fișa de idee respectă limitele și nu se dublează.
+- **Browser:** `tests/e2e/f7-library.e2e.cjs` (Pixel 7 emulat, IndexedDB și Service Worker reale): construiește pachetele din `content/library/src`, le importă prin interfață, verifică aprobarea, navigarea, salvarea încercărilor, istoricul scris, căutarea și funcționarea offline (cache `v8`).
 
 ## 3. Cazuri obligatorii (de implementat odată cu codul)
 
