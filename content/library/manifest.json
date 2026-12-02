@@ -14,7 +14,7 @@
    "src-04-protocol-operational",
    "src-02-ghid-curs-influenta"
   ],
-  "inPacks": 65,
+  "inPacks": 83,
   "byVolume": {
    "1": 45,
    "2": 21,
@@ -224,6 +224,65 @@
     "ok": true,
     "errors": 0,
     "warnings": 1
+   }
+  },
+  {
+   "id": "pack.vol4-negociere",
+   "title": "Volumul IV — Negociere, influență și gestionarea conflictelor",
+   "version": "1.0.0",
+   "file": "content/build/pack.vol4-negociere.json",
+   "counts": {
+    "sources": 18,
+    "claims": 18,
+    "concepts": 8,
+    "competencies": 4,
+    "tracks": 1,
+    "modules": 6,
+    "lessons": 17,
+    "items": 54,
+    "cards": 12,
+    "simulations": 1,
+    "missions": 1,
+    "rubrics": 1,
+    "terms": 0
+   },
+   "modules": [
+    {
+     "id": "mod.v4-c1-fundamente",
+     "title": "Capitolul 1 · Fundamente: interese, alternative, valoare",
+     "lessons": 2
+    },
+    {
+     "id": "mod.v4-c2-mecanisme",
+     "title": "Capitolul 2 · Mecanisme: ancore, emoții, influență",
+     "lessons": 3
+    },
+    {
+     "id": "mod.v4-c3-dovezi",
+     "title": "Capitolul 3 · Dovezi și mituri",
+     "lessons": 2
+    },
+    {
+     "id": "mod.v4-c4-aplicatii",
+     "title": "Capitolul 4 · Aplicații: conversații dificile, încredere, manipulare",
+     "lessons": 2
+    },
+    {
+     "id": "mod.v4-c5-integrare",
+     "title": "Capitolul 5 · Integrare: negocierea cu furnizorul",
+     "lessons": 1
+    },
+    {
+     "id": "mod.v4-ghiduri",
+     "title": "Ghiduri de carte · Volumul IV",
+     "lessons": 7
+    }
+   ],
+   "validation": {
+    "mode": "authoring",
+    "ok": true,
+    "errors": 0,
+    "warnings": 0
    }
   }
  ]

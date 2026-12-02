@@ -846,10 +846,23 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-book-getting-to-yes"
+    ],
+    "lessons": [
+     "les.v4-interests-batna",
+     "les.v4-guide-getting-to-yes"
+    ]
+   }
   },
   {
    "id": "src.book-difficult-conversations",
@@ -874,10 +887,23 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-book-difficult-conversations"
+    ],
+    "lessons": [
+     "les.v4-difficult-conversations",
+     "les.v4-guide-difficult-conversations"
+    ]
+   }
   },
   {
    "id": "src.book-negotiation-genius",
@@ -901,10 +927,22 @@
    },
    "bookAccess": "metadata",
    "note": "ISBN-ul presupus inițial (9780553804690) NU a fost găsit în nicio sursă și a fost corectat.",
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-book-negotiation-genius"
+    ],
+    "lessons": [
+     "les.v4-guide-negotiation-genius"
+    ]
+   }
   },
   {
    "id": "src.book-mind-heart-negotiator",
@@ -927,10 +965,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-book-mind-heart"
+    ],
+    "lessons": [
+     "les.v4-guide-mind-heart-negotiator"
+    ]
+   }
   },
   {
    "id": "src.book-beyond-reason",
@@ -954,10 +1004,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-book-beyond-reason"
+    ],
+    "lessons": [
+     "les.v4-guide-beyond-reason"
+    ]
+   }
   },
   {
    "id": "src.book-crucial-conversations",
@@ -983,10 +1045,22 @@
    },
    "bookAccess": "metadata",
    "note": "Cartea este literatură practică, nu cercetare evaluată academic.",
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-book-crucial-conversations"
+    ],
+    "lessons": [
+     "les.v4-guide-crucial-conversations"
+    ]
+   }
   },
   {
    "id": "src.book-influence-science-practice",
@@ -1009,10 +1083,24 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-book-influence"
+    ],
+    "lessons": [
+     "les.v4-influence",
+     "les.v4-trust-manipulation",
+     "les.v4-guide-influence"
+    ]
+   }
   },
   {
    "id": "src.book-organizational-behavior-robbins",
@@ -3111,10 +3199,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-first-offer"
+    ],
+    "lessons": [
+     "les.v4-anchors",
+     "les.v4-guide-negotiation-genius"
+    ]
+   }
   },
   {
    "id": "src.thompson-1990-fixed-pie",
@@ -3167,10 +3268,22 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-gender-context"
+    ],
+    "lessons": [
+     "les.v4-myths"
+    ]
+   }
   },
   {
    "id": "src.cialdini-2004-social-influence",
@@ -3193,10 +3306,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-influence-goals"
+    ],
+    "lessons": [
+     "les.v4-influence",
+     "les.v4-guide-influence"
+    ]
+   }
   },
   {
    "id": "src.dedreu-2000-social-motives",
@@ -3220,10 +3346,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-social-motives"
+    ],
+    "lessons": [
+     "les.v4-integrative",
+     "les.v4-guide-getting-to-yes"
+    ]
+   }
   },
   {
    "id": "src.dedreu-2003-task-relationship-conflict",
@@ -3246,10 +3385,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-task-relationship-conflict"
+    ],
+    "lessons": [
+     "les.v4-team-conflict",
+     "les.v4-guide-difficult-conversations"
+    ]
+   }
   },
   {
    "id": "src.vankleef-2004-anger-negotiation",
@@ -3273,10 +3425,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-anger"
+    ],
+    "lessons": [
+     "les.v4-emotions",
+     "les.v4-guide-mind-heart-negotiator"
+    ]
+   }
   },
   {
    "id": "src.ames-2015-range-offers",
@@ -3299,10 +3464,22 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-range-offers"
+    ],
+    "lessons": [
+     "les.v4-anchors"
+    ]
+   }
   },
   {
    "id": "src.brooks-2011-anxiety-negotiation",
@@ -3352,10 +3529,22 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-placebic"
+    ],
+    "lessons": [
+     "les.v4-influence"
+    ]
+   }
   },
   {
    "id": "src.ranehill-2015-power-posing",
@@ -3382,10 +3571,22 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Titlul și datele bibliografice (rezumat indisponibil în OpenAlex și PubMed)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-power-posing"
+    ],
+    "lessons": [
+     "les.v4-myths"
+    ]
+   }
   },
   {
    "id": "src.bond-2006-deception-judgments",
@@ -3408,10 +3609,22 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-deception"
+    ],
+    "lessons": [
+     "les.v4-myths"
+    ]
+   }
   },
   {
    "id": "src.kluger-1996-feedback-interventions",
@@ -3789,10 +4002,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol4-negociere"
+    ],
+    "claims": [
+     "clm.v4-trust-repair"
+    ],
+    "lessons": [
+     "les.v4-trust-manipulation",
+     "les.v4-guide-crucial-conversations"
+    ]
+   }
   },
   {
    "id": "src.ruitenburg-2026-classroom-strategies",
