@@ -3,7 +3,7 @@
 ## Punct de reluare (2026-12-02, după F8)
 
 1. **Proprietarul:** deschide aplicația publicată, apasă „Instalează și începe” (cardul de pe Acasă), apoi lucrează din „Astăzi” sau din Training → „Alege secțiunile”. Verifică pe telefonul real și spune ce nu merge.
-2. **Publicare:** codul din `main` a fost copiat ca un commit nou pe `gh-pages` (fără force push; revenirea se face cu `git revert` pe `gh-pages`). Setarea GitHub Pages nu a putut fi citită din sesiune; dacă site-ul e servit din `main`, push-ul pe `main` ajunge oricum.
+2. **Publicare (în așteptarea proprietarului):** codul este pe `main`. Copierea lui pe `gh-pages` (ramura din care pare servit site-ul) a fost oprită de sistemul de siguranță al sesiunii și nu a fost ocolită. Variante: (a) proprietarul schimbă în GitHub → Settings → Pages sursa pe `main` / `(root)`; (b) proprietarul permite explicit, într-o sesiune, actualizarea `gh-pages` cu un commit nou (fără force push). Setarea reală Pages nu a putut fi citită din sesiune.
 3. **Conținut, sesiunea următoare:** citirea cărților cumpărate și ghiduri cu trimitere la capitole; materialele din Drive; diagnostic pentru modulele care nu au; maparea pe planul anual. La orice schimbare de conținut se crește versiunea volumului.
 4. Comenzi: `npm run build:library`, `npm run check`, `npm test`, `npm run test:py`, `npm run test:e2e`.
 
@@ -63,7 +63,7 @@ Detalii complete, cifre și lista de achiziție: **`LIBRARY.md`**. Raportul de p
 
 > **F2–F4 și F7 sunt în `main`.** F4 (motorul pedagogic) este implementată și testată automat. Nu este declarată terminată până la verificarea pe un telefon Android real și calibrarea pragurilor pe date reale. Secțiunile F3B și F3C de mai jos sunt istorice.
 
-Ultima actualizare: 2026-12-02 · Faza curentă: **F8 (instalare din aplicație, sesiuni continue, antrenament pe secțiuni) pe `main` și publicată; verificarea pe telefon real în așteptare** · Ramura de lucru: `main` (decizia proprietarului: commit direct, fără PR)
+Ultima actualizare: 2026-12-02 · Faza curentă: **F8 (instalare din aplicație, sesiuni continue, antrenament pe secțiuni) pe `main`; publicarea pe site și verificarea pe telefon real în așteptare** · Ramura de lucru: `main` (decizia proprietarului: commit direct, fără PR)
 
 ## F4 — motorul pedagogic (rezumat)
 
