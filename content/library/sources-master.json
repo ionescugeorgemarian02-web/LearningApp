@@ -1124,10 +1124,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-book-robbins"
+    ],
+    "lessons": [
+     "les.v5-guide-robbins-ob"
+    ]
+   }
   },
   {
    "id": "src.book-leadership-in-organizations",
@@ -1151,10 +1163,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-book-yukl"
+    ],
+    "lessons": [
+     "les.v5-guide-yukl"
+    ]
+   }
   },
   {
    "id": "src.book-fearless-organization",
@@ -1177,10 +1201,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-book-fearless"
+    ],
+    "lessons": [
+     "les.v5-guide-fearless"
+    ]
+   }
   },
   {
    "id": "src.book-practice-adaptive-leadership",
@@ -1205,10 +1241,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-book-heifetz"
+    ],
+    "lessons": [
+     "les.v5-guide-adaptive-leadership"
+    ]
+   }
   },
   {
    "id": "src.book-good-strategy-bad-strategy",
@@ -1231,10 +1279,23 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-book-rumelt"
+    ],
+    "lessons": [
+     "les.v5-strategy",
+     "les.v5-guide-good-strategy"
+    ]
+   }
   },
   {
    "id": "src.book-thinking-in-systems",
@@ -1258,10 +1319,23 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-book-meadows"
+    ],
+    "lessons": [
+     "les.v5-systems",
+     "les.v5-guide-thinking-in-systems"
+    ]
+   }
   },
   {
    "id": "src.book-effective-executive",
@@ -1284,10 +1358,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-book-drucker"
+    ],
+    "lessons": [
+     "les.v5-guide-effective-executive"
+    ]
+   }
   },
   {
    "id": "src.book-fifth-discipline",
@@ -1310,10 +1396,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-book-senge"
+    ],
+    "lessons": [
+     "les.v5-guide-fifth-discipline"
+    ]
+   }
   },
   {
    "id": "src.weinstein-2018-teaching-science-learning",
@@ -3647,10 +3745,24 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-feedback-interventions"
+    ],
+    "lessons": [
+     "les.v5-goals-feedback",
+     "les.v5-evidence-limits",
+     "les.v5-guide-effective-executive"
+    ]
+   }
   },
   {
    "id": "src.edmondson-1999-psychological-safety",
@@ -3672,10 +3784,25 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-psych-safety-def",
+     "clm.v5-psych-safety-efficacy"
+    ],
+    "lessons": [
+     "les.v5-psych-safety",
+     "les.v5-guide-fearless",
+     "les.v5-guide-fifth-discipline"
+    ]
+   }
   },
   {
    "id": "src.frazier-2017-psych-safety-meta",
@@ -3701,10 +3828,22 @@
     "at": "2026-12-02"
    },
    "note": "OpenAlex: 2016 (online); volumul 70, 2017",
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-psych-safety-meta"
+    ],
+    "lessons": [
+     "les.v5-psych-safety"
+    ]
+   }
   },
   {
    "id": "src.judge-2004-transformational",
@@ -3727,10 +3866,24 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-transformational"
+    ],
+    "lessons": [
+     "les.v5-leadership-behaviors",
+     "les.v5-evidence-limits",
+     "les.v5-guide-yukl"
+    ]
+   }
   },
   {
    "id": "src.judge-2004-consideration-structure",
@@ -3754,10 +3907,24 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-consideration-structure"
+    ],
+    "lessons": [
+     "les.v5-leadership-behaviors",
+     "les.v5-evidence-limits",
+     "les.v5-guide-robbins-ob"
+    ]
+   }
   },
   {
    "id": "src.locke-2002-goal-setting",
@@ -3780,10 +3947,22 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-goal-setting"
+    ],
+    "lessons": [
+     "les.v5-goals-feedback"
+    ]
+   }
   },
   {
    "id": "src.esser-1998-groupthink",
@@ -3831,10 +4010,22 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-info-sharing"
+    ],
+    "lessons": [
+     "les.v5-hidden-profiles"
+    ]
+   }
   },
   {
    "id": "src.stasser-1985-hidden-profiles",
@@ -3857,10 +4048,22 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-hidden-profiles"
+    ],
+    "lessons": [
+     "les.v5-hidden-profiles"
+    ]
+   }
   },
   {
    "id": "src.banks-2016-authentic-transformational",
@@ -3911,10 +4114,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-bathtub"
+    ],
+    "lessons": [
+     "les.v5-systems",
+     "les.v5-guide-thinking-in-systems"
+    ]
+   }
   },
   {
    "id": "src.anderson-2014-power-organizations",
@@ -3937,10 +4153,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol5-leadership"
+    ],
+    "claims": [
+     "clm.v5-power-dynamics"
+    ],
+    "lessons": [
+     "les.v5-power",
+     "les.v5-guide-adaptive-leadership"
+    ]
+   }
   },
   {
    "id": "src.gross-2015-emotion-regulation",
