@@ -1,5 +1,12 @@
 # Starea proiectului
 
+> **În lucru (2026-12-02): biblioteca de conținut (F7).** Punct de reluare pentru sesiunea următoare:
+> - Registru: `content/library/src/books.mjs` (36 de cărți verificate în cataloage), `papers.mjs` (81 de lucrări verificate prin OpenAlex), `drive.mjs` (inventarul Drive: 72 de înregistrări + 3 → 34 de lucrări distincte). Generat: `content/library/sources-master.json`, `manifest.json`.
+> - Constructor: `npm run build:library` → `content/build/*.json` (pachete «authoring», «private»; NU se publică în git, G7). Validator: același ca în aplicație.
+> - Volumul I gata (`content/library/src/vol1/`). Volumele II–V și traseul Articulation Training: urmează (`volumes.mjs`).
+> - Aprobarea proprietarului pentru uz personal: `owner-review.js` (+ `tests/owner-review.test.js`); interfața din Setări: urmează.
+> - Rețeaua sesiunii blochează paginile editurilor, Crossref și Open Library; verificarea s-a făcut prin OpenAlex, PubMed și căutare web.
+
 > **F2–F4 sunt în `main`.** F4 (motorul pedagogic) este implementată și testată automat. Nu este declarată terminată până la verificarea pe un telefon Android real și calibrarea pragurilor pe date reale. Secțiunile F3B și F3C de mai jos sunt istorice.
 
 Ultima actualizare: 2026-12-02 · Faza curentă: **F4 implementată pe `main` (verificare pe telefon real în așteptare)** · Ramura de lucru: `main` (decizia proprietarului: commit direct, fără PR)

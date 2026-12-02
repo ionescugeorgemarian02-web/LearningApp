@@ -1,0 +1,4506 @@
+{
+ "format": "learningapp.sources-registry",
+ "generatedAt": "2026-12-02",
+ "note": "Registru bibliografic. «consulted» = ce s-a citit efectiv; o carte «metadata» NU a fost citită integral. Nu conține text din lucrări.",
+ "sources": [
+  {
+   "id": "src.book-make-it-stick",
+   "type": "carte",
+   "volume": 1,
+   "title": "Make It Stick: The Science of Successful Learning",
+   "authors": [
+    "Peter C. Brown",
+    "Henry L. Roediger III",
+    "Mark A. McDaniel"
+   ],
+   "year": 2014,
+   "publisher": "Belknap Press of Harvard University Press",
+   "edition": "ediția I (aprilie 2014)",
+   "isbn": "9780674729018",
+   "doi": null,
+   "url": "https://search.worldcat.org/oclc/859168651",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://search.worldcat.org/oclc/859168651",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-book-make-it-stick"
+    ],
+    "lessons": [
+     "les.v1-guide-make-it-stick"
+    ]
+   }
+  },
+  {
+   "id": "src.book-understanding-how-we-learn",
+   "type": "carte",
+   "volume": 1,
+   "title": "Understanding How We Learn: A Visual Guide",
+   "authors": [
+    "Yana Weinstein",
+    "Megan Sumeracki",
+    "Oliver Caviglioli"
+   ],
+   "year": 2018,
+   "publisher": "Routledge",
+   "edition": "ediția I",
+   "isbn": "9781138561724",
+   "doi": null,
+   "url": "https://www.routledge.com/products/9781138561724",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://www.routledge.com/products/9781138561724",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-book-uhwl"
+    ],
+    "lessons": [
+     "les.v1-guide-understanding-how-we-learn"
+    ]
+   }
+  },
+  {
+   "id": "src.book-powerful-teaching",
+   "type": "carte",
+   "volume": 1,
+   "title": "Powerful Teaching: Unleash the Science of Learning",
+   "authors": [
+    "Pooja K. Agarwal",
+    "Patrice M. Bain"
+   ],
+   "year": 2019,
+   "publisher": "Jossey-Bass (Wiley)",
+   "edition": "ediția I (copertă cartonată)",
+   "isbn": "9781119521846",
+   "doi": null,
+   "url": "https://retrievalpractice.org/powerful-teaching",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://retrievalpractice.org/powerful-teaching",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-book-powerful-teaching"
+    ],
+    "lessons": [
+     "les.v1-guide-powerful-teaching"
+    ]
+   }
+  },
+  {
+   "id": "src.book-how-learning-works",
+   "type": "carte",
+   "volume": 1,
+   "title": "How Learning Works: Seven Research-Based Principles for Smart Teaching",
+   "authors": [
+    "Susan A. Ambrose",
+    "Michael W. Bridges",
+    "Michele DiPietro",
+    "Marsha C. Lovett",
+    "Marie K. Norman"
+   ],
+   "year": 2010,
+   "publisher": "Jossey-Bass (Wiley)",
+   "edition": "ediția I (mai 2010); o ediție a II-a nu a putut fi confirmată",
+   "isbn": "9780470484104",
+   "doi": null,
+   "url": "https://oreilly.com/library/view/how-learning-works/9780470484104",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://oreilly.com/library/view/how-learning-works/9780470484104",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-book-how-learning-works"
+    ],
+    "lessons": [
+     "les.v1-guide-how-learning-works"
+    ]
+   }
+  },
+  {
+   "id": "src.book-metacognition",
+   "type": "carte",
+   "volume": 1,
+   "title": "Metacognition",
+   "authors": [
+    "John Dunlosky",
+    "Janet Metcalfe"
+   ],
+   "year": 2009,
+   "publisher": "SAGE Publications",
+   "edition": "ediția I (SAGE indică septembrie 2008; cataloagele: 2009)",
+   "isbn": "9781412939720",
+   "doi": null,
+   "url": "https://collegepublishing.sagepub.com/products/metacognition-1-229322",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://collegepublishing.sagepub.com/products/metacognition-1-229322",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-book-metacognition"
+    ],
+    "lessons": [
+     "les.v1-guide-metacognition"
+    ]
+   }
+  },
+  {
+   "id": "src.book-handbook-srl",
+   "type": "carte",
+   "volume": 1,
+   "title": "Handbook of Self-Regulation of Learning and Performance",
+   "authors": [
+    "Barry J. Zimmerman (ed.)",
+    "Dale H. Schunk (ed.)"
+   ],
+   "year": 2011,
+   "publisher": "Routledge",
+   "edition": "ediția I (2011); ediția a II-a (2017/2018) are alți editori: Schunk și Greene",
+   "isbn": "9780415871112",
+   "doi": null,
+   "url": "https://libcat.library.tamu.edu/Record/in00002712441",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://libcat.library.tamu.edu/Record/in00002712441",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-book-handbook-srl"
+    ],
+    "lessons": [
+     "les.v1-guide-handbook-srl"
+    ]
+   }
+  },
+  {
+   "id": "src.book-cambridge-cognition-education",
+   "type": "carte",
+   "volume": 1,
+   "title": "The Cambridge Handbook of Cognition and Education",
+   "authors": [
+    "John Dunlosky (ed.)",
+    "Katherine A. Rawson (ed.)"
+   ],
+   "year": 2019,
+   "publisher": "Cambridge University Press",
+   "edition": "ediția I (februarie 2019)",
+   "isbn": "9781108416016",
+   "doi": "10.1017/9781108235631",
+   "url": "https://www.cambridge.org/core/product/3983FDC96F4E72A7F57445406E10F4F4",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://assets.cambridge.org/97811084/16016/copyright/9781108416016_copyright_info.pdf",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-book-cambridge-handbook"
+    ],
+    "lessons": [
+     "les.v1-guide-cambridge-handbook"
+    ]
+   }
+  },
+  {
+   "id": "src.book-thinking-fast-slow",
+   "type": "carte",
+   "volume": 2,
+   "title": "Thinking, Fast and Slow",
+   "authors": [
+    "Daniel Kahneman"
+   ],
+   "year": 2011,
+   "publisher": "Farrar, Straus and Giroux",
+   "edition": "ediția I (copertă cartonată)",
+   "isbn": "9780374275631",
+   "doi": null,
+   "url": "https://search.worldcat.org/oclc/706020998",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://search.libraries.emory.edu/catalog/990029942470302486",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-noise",
+   "type": "carte",
+   "volume": 2,
+   "title": "Noise: A Flaw in Human Judgment",
+   "authors": [
+    "Daniel Kahneman",
+    "Olivier Sibony",
+    "Cass R. Sunstein"
+   ],
+   "year": 2021,
+   "publisher": "Little, Brown Spark",
+   "edition": "ediția I (18 mai 2021)",
+   "isbn": "9780316451406",
+   "doi": null,
+   "url": "https://www.hachettebookgroup.com/titles/daniel-kahneman/noise/9780316451406/",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://www.publishersweekly.com/9780316451406",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-superforecasting",
+   "type": "carte",
+   "volume": 2,
+   "title": "Superforecasting: The Art and Science of Prediction",
+   "authors": [
+    "Philip E. Tetlock",
+    "Dan Gardner"
+   ],
+   "year": 2015,
+   "publisher": "Crown Publishers",
+   "edition": "ediția I",
+   "isbn": "9780804136693",
+   "doi": null,
+   "url": "https://search.worldcat.org/oclc/898909721",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://search.worldcat.org/oclc/898909721",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-scout-mindset",
+   "type": "carte",
+   "volume": 2,
+   "title": "The Scout Mindset: Why Some People See Things Clearly and Others Don't",
+   "authors": [
+    "Julia Galef"
+   ],
+   "year": 2021,
+   "publisher": "Portfolio (Penguin)",
+   "edition": "ediția I (13 aprilie 2021)",
+   "isbn": "9780735217553",
+   "doi": null,
+   "url": "https://www.penguinrandomhouse.com/books/isbn/9780735217553",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://www.penguinrandomhouse.com/books/isbn/9780735217553",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-thinking-deciding",
+   "type": "carte",
+   "volume": 2,
+   "title": "Thinking and Deciding",
+   "authors": [
+    "Jonathan Baron"
+   ],
+   "year": 2008,
+   "publisher": "Cambridge University Press",
+   "edition": "ediția a IV-a",
+   "isbn": "9780521862073",
+   "doi": null,
+   "url": "https://www.cambridge.org/core/books/thinking-and-deciding/D61CB67A2638AAA41BF5C23DF7629C15",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://assets.cambridge.org/97805218/62073/copyright/9780521862073_copyright_info.pdf",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-intelligence-trap",
+   "type": "carte",
+   "volume": 2,
+   "title": "The Intelligence Trap: Why Smart People Make Dumb Mistakes",
+   "authors": [
+    "David Robson"
+   ],
+   "year": 2019,
+   "publisher": "W. W. Norton",
+   "edition": "prima ediție americană (august 2019); ediția britanică Hodder are alt subtitlu",
+   "isbn": "9780393651423",
+   "doi": null,
+   "url": "https://publishersweekly.com/978-0-393-65142-3",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://publishersweekly.com/978-0-393-65142-3",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-psychology-intelligence-analysis",
+   "type": "carte",
+   "volume": 2,
+   "title": "Psychology of Intelligence Analysis",
+   "authors": [
+    "Richards J. Heuer Jr."
+   ],
+   "year": 1999,
+   "publisher": "Center for the Study of Intelligence, Central Intelligence Agency",
+   "edition": "1999",
+   "isbn": "9781929667000",
+   "doi": null,
+   "url": "https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "full-text-available",
+   "note": "Text integral publicat gratuit de CIA (lucrare a guvernului SUA). Nu l-am putut descărca din container (rețea restricționată).",
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-pyramid-principle",
+   "type": "carte",
+   "volume": 3,
+   "title": "The Pyramid Principle: Logic in Writing and Thinking",
+   "authors": [
+    "Barbara Minto"
+   ],
+   "year": 2008,
+   "publisher": "Financial Times Prentice Hall",
+   "edition": "ediția a III-a (retipărire 2008); există tiraje din 2002, 2021 și 2026 cu același număr de ediție",
+   "isbn": "9780273710516",
+   "doi": null,
+   "url": "https://www.schweitzer-online.de/en/buch/Minto/Pyramid-Principle/9780273710516/B206749/",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://www.schweitzer-online.de/en/buch/Minto/Pyramid-Principle/9780273710516/B206749/",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-made-to-stick",
+   "type": "carte",
+   "volume": 3,
+   "title": "Made to Stick: Why Some Ideas Survive and Others Die",
+   "authors": [
+    "Chip Heath",
+    "Dan Heath"
+   ],
+   "year": 2007,
+   "publisher": "Random House",
+   "edition": "ediția I (2 ianuarie 2007)",
+   "isbn": "9781400064281",
+   "doi": null,
+   "url": "https://www.gsb.stanford.edu/faculty-research/books/made-stick-why-some-ideas-survive-others-die",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://libcat.library.tamu.edu/Record/in00003886735/Description",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-thank-you-for-arguing",
+   "type": "carte",
+   "volume": 3,
+   "title": "Thank You for Arguing: What Aristotle, Lincoln, and Homer Simpson Can Teach Us About the Art of Persuasion",
+   "authors": [
+    "Jay Heinrichs"
+   ],
+   "year": 2013,
+   "publisher": "Three Rivers Press",
+   "edition": "ediția revizuită (august 2013); ediția a IV-a: 2020",
+   "isbn": "9780385347754",
+   "doi": null,
+   "url": "https://penguinrandomhouse.com/books/646966/thank-you-for-arguing-fourth-edition-revised-and-updated-by-jay-heinrichs",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://www.bookwire.com/book/Thank-You-for-Arguing-Revised-and-Updated-Edition-9780385347754-Heinrichs-Jay-42611211",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-sense-of-style",
+   "type": "carte",
+   "volume": 3,
+   "title": "The Sense of Style: The Thinking Person's Guide to Writing in the 21st Century",
+   "authors": [
+    "Steven Pinker"
+   ],
+   "year": 2014,
+   "publisher": "Viking",
+   "edition": "ediția I (copertă cartonată)",
+   "isbn": "9780670025855",
+   "doi": null,
+   "url": "https://publishersweekly.com/9780670025855",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://libcat.library.tamu.edu/Record/in00003519207/Description",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-on-writing-well",
+   "type": "carte",
+   "volume": 3,
+   "title": "On Writing Well: The Classic Guide to Writing Nonfiction (30th Anniversary Edition)",
+   "authors": [
+    "William Zinsser"
+   ],
+   "year": 2006,
+   "publisher": "Harper Perennial (HarperCollins)",
+   "edition": "ediția aniversară 30 de ani (2006; retipăriri ulterioare)",
+   "isbn": "9780060891541",
+   "doi": null,
+   "url": "https://openlibrary.org/books/OL3430145M",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://www.powells.com/book/-9780060891541",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-craft-of-research",
+   "type": "carte",
+   "volume": 3,
+   "title": "The Craft of Research",
+   "authors": [
+    "Wayne C. Booth",
+    "Gregory G. Colomb",
+    "Joseph M. Williams",
+    "Joseph Bizup",
+    "William T. FitzGerald"
+   ],
+   "year": 2016,
+   "publisher": "University of Chicago Press",
+   "edition": "ediția a IV-a (2016); există o ediție a V-a mai nouă",
+   "isbn": "9780226239736",
+   "doi": null,
+   "url": "https://search.worldcat.org/title/The-Craft-of-Research-Fourth-Edition/oclc/951115619",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://libcat.library.tamu.edu/Record/in00003733521/Description",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-elements-of-eloquence",
+   "type": "carte",
+   "volume": 3,
+   "title": "The Elements of Eloquence: How to Turn the Perfect English Phrase",
+   "authors": [
+    "Mark Forsyth"
+   ],
+   "year": 2013,
+   "publisher": "Icon Books",
+   "edition": "ediția I (copertă cartonată)",
+   "isbn": "9781848316218",
+   "doi": null,
+   "url": "https://www.waterstones.com/book/9781848316218",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://www.waterstones.com/book/9781848316218",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-getting-to-yes",
+   "type": "carte",
+   "volume": 4,
+   "title": "Getting to Yes: Negotiating Agreement Without Giving In",
+   "authors": [
+    "Roger Fisher",
+    "William Ury",
+    "Bruce Patton"
+   ],
+   "year": 2011,
+   "publisher": "Penguin Books",
+   "edition": "ediția a III-a (mai 2011)",
+   "isbn": "9780143118756",
+   "doi": null,
+   "url": "https://penguinrandomhouse.com/books/324551/getting-to-yes-by-roger-fisher",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://search.worldcat.org/title/609540048",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-difficult-conversations",
+   "type": "carte",
+   "volume": 4,
+   "title": "Difficult Conversations: How to Discuss What Matters Most",
+   "authors": [
+    "Douglas Stone",
+    "Bruce Patton",
+    "Sheila Heen"
+   ],
+   "year": 2010,
+   "publisher": "Penguin Books",
+   "edition": "ediția aniversară 10 ani (a II-a, 2010); există o ediție a III-a",
+   "isbn": "9780143118442",
+   "doi": null,
+   "url": "https://libcat.library.tamu.edu/Record/in00003589320/Description",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://libcat.library.tamu.edu/Record/in00003589320/Description",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-negotiation-genius",
+   "type": "carte",
+   "volume": 4,
+   "title": "Negotiation Genius: How to Overcome Obstacles and Achieve Brilliant Results at the Bargaining Table and Beyond",
+   "authors": [
+    "Deepak Malhotra",
+    "Max H. Bazerman"
+   ],
+   "year": 2007,
+   "publisher": "Bantam Books",
+   "edition": "ediția I (octombrie 2007)",
+   "isbn": "9780553804881",
+   "doi": null,
+   "url": "https://www.pon.harvard.edu/shop/negotiation-geniushow-to-overcome-obstacles-and-achieve-brilliant-results-at-the-bargaining-table-and-beyond/",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://www.bookshare.org/browse/book/1635795",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": "ISBN-ul presupus inițial (9780553804690) NU a fost găsit în nicio sursă și a fost corectat.",
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-mind-heart-negotiator",
+   "type": "carte",
+   "volume": 4,
+   "title": "The Mind and Heart of the Negotiator",
+   "authors": [
+    "Leigh L. Thompson"
+   ],
+   "year": 2014,
+   "publisher": "Pearson",
+   "edition": "ediția a VI-a (august 2014); există ediția a VII-a",
+   "isbn": "9780133571776",
+   "doi": null,
+   "url": "https://oreilly.com/library/view/the-mind-and/9780133571776",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://oreilly.com/library/view/the-mind-and/9780133571776",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-beyond-reason",
+   "type": "carte",
+   "volume": 4,
+   "title": "Beyond Reason: Using Emotions as You Negotiate",
+   "authors": [
+    "Roger Fisher",
+    "Daniel Shapiro"
+   ],
+   "year": 2005,
+   "publisher": "Viking",
+   "edition": "ediția I (copertă cartonată)",
+   "isbn": "9780670034505",
+   "doi": null,
+   "url": "https://www.pon.harvard.edu/shop/beyond-reason-using-emotions-as-you-negotiate",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://search.worldcat.org/oclc/58789328",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-crucial-conversations",
+   "type": "carte",
+   "volume": 4,
+   "title": "Crucial Conversations: Tools for Talking When Stakes Are High",
+   "authors": [
+    "Kerry Patterson",
+    "Joseph Grenny",
+    "Ron McMillan",
+    "Al Switzler"
+   ],
+   "year": 2012,
+   "publisher": "McGraw-Hill",
+   "edition": "ediția a II-a (2011/2012); sursele dau ISBN-uri diferite pentru formate",
+   "isbn": "9780071771320",
+   "doi": null,
+   "url": "https://www.mheducation.com/highered/mhp/product/crucial-conversations-tools-talking-when-stakes-high-second-edition.html",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://oreilly.com/library/view/crucial-conversations/9780071771320",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": "Cartea este literatură practică, nu cercetare evaluată academic.",
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-influence-science-practice",
+   "type": "carte",
+   "volume": 4,
+   "title": "Influence: Science and Practice",
+   "authors": [
+    "Robert B. Cialdini"
+   ],
+   "year": 2009,
+   "publisher": "Pearson (Allyn & Bacon)",
+   "edition": "ediția a V-a (© 2009)",
+   "isbn": "9780205609994",
+   "doi": null,
+   "url": "https://www.pearson.com/en-us/subject-catalog/p/influence-science-and-practice/P200000002773",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://search.worldcat.org/title/227205869",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-organizational-behavior-robbins",
+   "type": "carte",
+   "volume": 5,
+   "title": "Organizational Behavior",
+   "authors": [
+    "Stephen P. Robbins",
+    "Timothy A. Judge"
+   ],
+   "year": 2019,
+   "publisher": "Pearson",
+   "edition": "ediția a 18-a (© 2019; ediția SUA)",
+   "isbn": "9780136879619",
+   "doi": null,
+   "url": "https://www.pearson.com/store/en-us/p/organizational-behavior/P200000006036",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://pearson.com/store/p/organizational-behavior/P200000006036/9780136879619",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-leadership-in-organizations",
+   "type": "carte",
+   "volume": 5,
+   "title": "Leadership in Organizations",
+   "authors": [
+    "Gary A. Yukl",
+    "William L. Gardner III"
+   ],
+   "year": 2020,
+   "publisher": "Pearson",
+   "edition": "ediția a 9-a (2020, ediția SUA)",
+   "isbn": "9780134895130",
+   "doi": null,
+   "url": "https://www.pearson.com/store/p/leadership-in-organizations/P200000006445",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://www.pearsonhighered.com/assets/preface/0/1/3/4/0134895134.pdf",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-fearless-organization",
+   "type": "carte",
+   "volume": 5,
+   "title": "The Fearless Organization: Creating Psychological Safety in the Workplace for Learning, Innovation, and Growth",
+   "authors": [
+    "Amy C. Edmondson"
+   ],
+   "year": 2018,
+   "publisher": "John Wiley & Sons",
+   "edition": "ediția I (noiembrie 2018)",
+   "isbn": "9781119477242",
+   "doi": null,
+   "url": "https://www.oreilly.com/library/view/the-fearless-organization/9781119477242/",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://search.worldcat.org/title/1047576773",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-practice-adaptive-leadership",
+   "type": "carte",
+   "volume": 5,
+   "title": "The Practice of Adaptive Leadership: Tools and Tactics for Changing Your Organization and the World",
+   "authors": [
+    "Ronald A. Heifetz",
+    "Alexander Grashow",
+    "Marty Linsky"
+   ],
+   "year": 2009,
+   "publisher": "Harvard Business Press",
+   "edition": "ediția I (aprilie 2009)",
+   "isbn": "9781422105764",
+   "doi": null,
+   "url": "https://www.hks.harvard.edu/publications/practice-adaptive-leadership-tools-and-tactics-changing-your-organization-and-world",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://www.hks.harvard.edu/publications/practice-adaptive-leadership-tools-and-tactics-changing-your-organization-and-world",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-good-strategy-bad-strategy",
+   "type": "carte",
+   "volume": 5,
+   "title": "Good Strategy Bad Strategy: The Difference and Why It Matters",
+   "authors": [
+    "Richard P. Rumelt"
+   ],
+   "year": 2011,
+   "publisher": "Crown Business",
+   "edition": "ediția I (2011)",
+   "isbn": "9780307886231",
+   "doi": null,
+   "url": "https://penguinrandomhouse.com/books/208668/good-strategy-bad-strategy-by-richard-rumelt/9780307886231",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://search.worldcat.org/oclc/676726571",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-thinking-in-systems",
+   "type": "carte",
+   "volume": 5,
+   "title": "Thinking in Systems: A Primer",
+   "authors": [
+    "Donella H. Meadows",
+    "Diana Wright (ed.)"
+   ],
+   "year": 2008,
+   "publisher": "Chelsea Green Publishing",
+   "edition": "ediția I (decembrie 2008; postumă, editată de Diana Wright)",
+   "isbn": "9781603580557",
+   "doi": null,
+   "url": "https://chelseagreen.com/product/thinking-in-systems/",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://search.worldcat.org/oclc/225871309",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-effective-executive",
+   "type": "carte",
+   "volume": 5,
+   "title": "The Effective Executive: The Definitive Guide to Getting the Right Things Done",
+   "authors": [
+    "Peter F. Drucker"
+   ],
+   "year": 2006,
+   "publisher": "HarperBusiness (HarperCollins)",
+   "edition": "ediția HarperBusiness Essentials (2006); prima ediție: 1967",
+   "isbn": "9780060833459",
+   "doi": null,
+   "url": "https://openlibrary.org/isbn/9780060833459",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://www.schweitzer-online.de/en/buch/Drucker/Effective-Executive/9780060833459/A494503/",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.book-fifth-discipline",
+   "type": "carte",
+   "volume": 5,
+   "title": "The Fifth Discipline: The Art and Practice of the Learning Organization",
+   "authors": [
+    "Peter M. Senge"
+   ],
+   "year": 2006,
+   "publisher": "Currency/Doubleday",
+   "edition": "ediția revizuită și actualizată (2006); prima ediție: 1990",
+   "isbn": "9780385517256",
+   "doi": null,
+   "url": "https://www.penguinrandomhouse.com/books/163984/the-fifth-discipline-by-peter-m-senge/",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://search.worldcat.org/oclc/65166960",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.weinstein-2018-teaching-science-learning",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 1,
+   "title": "Teaching the science of learning",
+   "authors": [
+    "Yana Weinstein",
+    "Christopher R. Madan",
+    "Megan A. Sumeracki"
+   ],
+   "year": 2018,
+   "venue": "Cognitive Research: Principles and Implications",
+   "doi": "10.1186/s41235-017-0087-y",
+   "url": "https://doi.org/10.1186/s41235-017-0087-y",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2782252983",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)",
+    "Text integral (PMC5780548): secțiunea «Spaced practice»",
+    "Text integral (PMC5780548): secțiunea «Interleaving»",
+    "Text integral (PMC5780548): secțiunea «Retrieval practice»",
+    "Text integral (PMC5780548): secțiunea «Elaboration»",
+    "Text integral (PMC5780548): secțiunea «Concrete examples»",
+    "Text integral (PMC5780548): secțiunea «Dual coding»",
+    "Text integral (PMC5780548): secțiunea «Conclusion»"
+   ],
+   "access": "open",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-weinstein-six",
+     "clm.v1-w-spacing-basic",
+     "clm.v1-w-desirable-difficulty",
+     "clm.v1-w-optimal-gap",
+     "clm.v1-w-interleaving-discrimination",
+     "clm.v1-w-interleaving-caveat",
+     "clm.v1-w-retrieval-act",
+     "clm.v1-w-retrieval-complex",
+     "clm.v1-w-retrieval-indirect",
+     "clm.v1-w-low-stakes",
+     "clm.v1-w-elaborative-interrogation",
+     "clm.v1-w-concrete-examples",
+     "clm.v1-w-dual-coding",
+     "clm.v1-w-learning-styles",
+     "clm.v1-w-combinations"
+    ],
+    "lessons": [
+     "les.v1-retrieval",
+     "les.v1-spacing",
+     "les.v1-interleaving",
+     "les.v1-elaboration-examples",
+     "les.v1-evidence-ranking",
+     "les.v1-personal-plan",
+     "les.v1-recap",
+     "les.v1-guide-understanding-how-we-learn"
+    ]
+   }
+  },
+  {
+   "id": "src.carpenter-2022-spacing-retrieval",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 1,
+   "title": "The science of effective learning with spacing and retrieval practice",
+   "authors": [
+    "Shana K. Carpenter",
+    "Steven C. Pan",
+    "Andrew C. Butler"
+   ],
+   "year": 2022,
+   "venue": "Nature Reviews Psychology",
+   "doi": "10.1038/s44159-022-00089-1",
+   "url": "https://doi.org/10.1038/s44159-022-00089-1",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W4289520269",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.dunlosky-2013-effective-techniques",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 1,
+   "title": "Improving Students' Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology",
+   "authors": [
+    "John Dunlosky",
+    "Katherine A. Rawson",
+    "Elizabeth J. Marsh",
+    "Mitchell J. Nathan",
+    "Daniel T. Willingham"
+   ],
+   "year": 2013,
+   "venue": "Psychological Science in the Public Interest",
+   "doi": "10.1177/1529100612453266",
+   "url": "https://doi.org/10.1177/1529100612453266",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2126180793",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-dunlosky-high-utility",
+     "clm.v1-dunlosky-low-utility",
+     "clm.v1-dunlosky-moderate",
+     "clm.v1-w-elaborative-interrogation"
+    ],
+    "lessons": [
+     "les.v1-elaboration-examples",
+     "les.v1-evidence-ranking",
+     "les.v1-personal-plan",
+     "les.v1-guide-cambridge-handbook"
+    ]
+   }
+  },
+  {
+   "id": "src.cepeda-2006-distributed-practice",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "Distributed practice in verbal recall tasks: A review and quantitative synthesis",
+   "authors": [
+    "Nicholas J. Cepeda",
+    "Harold Pashler",
+    "Edward Vul",
+    "John T. Wixted",
+    "Doug Rohrer"
+   ],
+   "year": 2006,
+   "venue": "Psychological Bulletin",
+   "doi": "10.1037/0033-2909.132.3.354",
+   "url": "https://doi.org/10.1037/0033-2909.132.3.354",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2049428464",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-cepeda-lag",
+     "clm.v1-w-spacing-basic",
+     "clm.v1-w-optimal-gap"
+    ],
+    "lessons": [
+     "les.v1-spacing"
+    ]
+   }
+  },
+  {
+   "id": "src.rowland-2014-testing-effect",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "The effect of testing versus restudy on retention: A meta-analytic review of the testing effect",
+   "authors": [
+    "Christopher A. Rowland"
+   ],
+   "year": 2014,
+   "venue": "Psychological Bulletin",
+   "doi": "10.1037/a0037559",
+   "url": "https://doi.org/10.1037/a0037559",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2050255700",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-rowland-recall"
+    ],
+    "lessons": [
+     "les.v1-retrieval"
+    ]
+   }
+  },
+  {
+   "id": "src.adesope-2017-practice-testing",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "Rethinking the Use of Tests: A Meta-Analysis of Practice Testing",
+   "authors": [
+    "Olusola O. Adesope",
+    "Dominic A. Trevisan",
+    "Narayankripa Sundararajan"
+   ],
+   "year": 2017,
+   "venue": "Review of Educational Research",
+   "doi": "10.3102/0034654316689306",
+   "url": "https://doi.org/10.3102/0034654316689306",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2624412722",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-adesope-tests"
+    ],
+    "lessons": [
+     "les.v1-retrieval",
+     "les.v1-recap",
+     "les.v1-guide-make-it-stick"
+    ]
+   }
+  },
+  {
+   "id": "src.brunmair-2019-interleaving",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "Similarity matters: A meta-analysis of interleaved learning and its moderators",
+   "authors": [
+    "Matthias Brunmair",
+    "Tobias Richter"
+   ],
+   "year": 2019,
+   "venue": "Psychological Bulletin",
+   "doi": "10.1037/bul0000209",
+   "url": "https://doi.org/10.1037/bul0000209",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2974119506",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-brunmair-interleaving",
+     "clm.v1-brunmair-limits",
+     "clm.v1-w-interleaving-discrimination",
+     "clm.v1-w-interleaving-caveat"
+    ],
+    "lessons": [
+     "les.v1-interleaving",
+     "les.v1-recap",
+     "les.v1-guide-make-it-stick"
+    ]
+   }
+  },
+  {
+   "id": "src.yang-2021-classroom-testing",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review",
+   "authors": [
+    "Chunliang Yang",
+    "Liang Luo",
+    "Miguel A. Vadillo",
+    "Rongjun Yu",
+    "David R. Shanks"
+   ],
+   "year": 2021,
+   "venue": "Psychological Bulletin",
+   "doi": "10.1037/bul0000309",
+   "url": "https://doi.org/10.1037/bul0000309",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W3134904819",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-yang-classroom"
+    ],
+    "lessons": [
+     "les.v1-retrieval",
+     "les.v1-guide-powerful-teaching"
+    ]
+   }
+  },
+  {
+   "id": "src.wisniewski-2020-feedback",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "The Power of Feedback Revisited: A Meta-Analysis of Educational Feedback Research",
+   "authors": [
+    "Benedikt Wisniewski",
+    "Klaus Zierer",
+    "John Hattie"
+   ],
+   "year": 2020,
+   "venue": "Frontiers in Psychology",
+   "doi": "10.3389/fpsyg.2019.03087",
+   "url": "https://doi.org/10.3389/fpsyg.2019.03087",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W3002947507",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-wisniewski-feedback",
+     "clm.v1-hattie-feedback-model"
+    ],
+    "lessons": [
+     "les.v1-feedback",
+     "les.v1-guide-how-learning-works"
+    ]
+   }
+  },
+  {
+   "id": "src.roediger-2006-test-enhanced",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 1,
+   "title": "Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention",
+   "authors": [
+    "Henry L. Roediger III",
+    "Jeffrey D. Karpicke"
+   ],
+   "year": 2006,
+   "venue": "Psychological Science",
+   "doi": "10.1111/j.1467-9280.2006.01693.x",
+   "url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2163569782",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-roediger-delayed",
+     "clm.v1-performance-not-learning",
+     "clm.v1-w-retrieval-act"
+    ],
+    "lessons": [
+     "les.v1-learning-vs-performance",
+     "les.v1-retrieval",
+     "les.v1-calibration",
+     "les.v1-guide-make-it-stick"
+    ]
+   }
+  },
+  {
+   "id": "src.sala-2017-far-transfer",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "Does Far Transfer Exist? Negative Evidence From Chess, Music, and Working Memory Training",
+   "authors": [
+    "Giovanni Sala",
+    "Fernand Gobet"
+   ],
+   "year": 2017,
+   "venue": "Current Directions in Psychological Science",
+   "doi": "10.1177/0963721417712760",
+   "url": "https://doi.org/10.1177/0963721417712760",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2766093218",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-sala-far-transfer",
+     "clm.v1-w-retrieval-complex"
+    ],
+    "lessons": [
+     "les.v1-recent-evidence"
+    ]
+   }
+  },
+  {
+   "id": "src.soderstrom-2015-learning-performance",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 1,
+   "title": "Learning Versus Performance: An Integrative Review",
+   "authors": [
+    "Nicholas C. Soderstrom",
+    "Robert A. Bjork"
+   ],
+   "year": 2015,
+   "venue": "Perspectives on Psychological Science",
+   "doi": "10.1177/1745691615569000",
+   "url": "https://doi.org/10.1177/1745691615569000",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2162764535",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-performance-not-learning",
+     "clm.v1-w-desirable-difficulty"
+    ],
+    "lessons": [
+     "les.v1-learning-vs-performance",
+     "les.v1-spacing",
+     "les.v1-guide-make-it-stick"
+    ]
+   }
+  },
+  {
+   "id": "src.latimier-2021-spaced-retrieval",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "A Meta-Analytic Review of the Benefit of Spacing out Retrieval Practice Episodes on Retention",
+   "authors": [
+    "Alice Latimier",
+    "Hugo Peyre",
+    "Franck Ramus"
+   ],
+   "year": 2020,
+   "venue": "Educational Psychology Review",
+   "doi": "10.1007/s10648-020-09572-8",
+   "url": "https://doi.org/10.1007/s10648-020-09572-8",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W3092361271",
+    "at": "2026-12-02"
+   },
+   "note": "publicat online 2020; volumul tipărit 2021",
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.rhodes-2011-delayed-jol",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "The influence of delaying judgments of learning on metacognitive accuracy: A meta-analytic review",
+   "authors": [
+    "Matthew G. Rhodes",
+    "Sarah K. Tauber"
+   ],
+   "year": 2011,
+   "venue": "Psychological Bulletin",
+   "doi": "10.1037/a0021705",
+   "url": "https://doi.org/10.1037/a0021705",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2061235287",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-delayed-jol",
+     "clm.v1-delayed-jol-mechanism"
+    ],
+    "lessons": [
+     "les.v1-calibration",
+     "les.v1-personal-plan",
+     "les.v1-guide-metacognition"
+    ]
+   }
+  },
+  {
+   "id": "src.hattie-2007-power-feedback",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 1,
+   "title": "The Power of Feedback",
+   "authors": [
+    "John Hattie",
+    "Helen Timperley"
+   ],
+   "year": 2007,
+   "venue": "Review of Educational Research",
+   "doi": "10.3102/003465430298487",
+   "url": "https://doi.org/10.3102/003465430298487",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2560140854",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-hattie-feedback-model"
+    ],
+    "lessons": [
+     "les.v1-feedback"
+    ]
+   }
+  },
+  {
+   "id": "src.theobald-2021-srl-training",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "Self-regulated learning training programs enhance university students' academic performance, self-regulated learning strategies, and motivation: A meta-analysis",
+   "authors": [
+    "Maria Theobald"
+   ],
+   "year": 2021,
+   "venue": "Contemporary Educational Psychology",
+   "doi": "10.1016/j.cedpsych.2021.101976",
+   "url": "https://doi.org/10.1016/j.cedpsych.2021.101976",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W3160045617",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.dunlosky-2012-overconfidence",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 1,
+   "title": "Overconfidence produces underachievement: Inaccurate self evaluations undermine students' learning and retention",
+   "authors": [
+    "John Dunlosky",
+    "Katherine A. Rawson"
+   ],
+   "year": 2011,
+   "venue": "Learning and Instruction",
+   "doi": "10.1016/j.learninstruc.2011.08.003",
+   "url": "https://doi.org/10.1016/j.learninstruc.2011.08.003",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2134929852",
+    "at": "2026-12-02"
+   },
+   "note": "online 2011; număr tipărit 2012",
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.cowan-2001-magical-number-4",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 1,
+   "title": "The magical number 4 in short-term memory: A reconsideration of mental storage capacity",
+   "authors": [
+    "Nelson Cowan"
+   ],
+   "year": 2001,
+   "venue": "Behavioral and Brain Sciences",
+   "doi": "10.1017/s0140525x01003922",
+   "url": "https://doi.org/10.1017/s0140525x01003922",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2166667242",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-cowan-four-chunks"
+    ],
+    "lessons": [
+     "les.v1-memory-limits"
+    ]
+   }
+  },
+  {
+   "id": "src.sweller-1988-cognitive-load",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 1,
+   "title": "Cognitive Load During Problem Solving: Effects on Learning",
+   "authors": [
+    "John Sweller"
+   ],
+   "year": 1988,
+   "venue": "Cognitive Science",
+   "doi": "10.1207/s15516709cog1202_4",
+   "url": "https://doi.org/10.1207/s15516709cog1202_4",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2130736456",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-sweller-load",
+     "clm.v1-w-dual-coding"
+    ],
+    "lessons": [
+     "les.v1-memory-limits",
+     "les.v1-elaboration-examples"
+    ]
+   }
+  },
+  {
+   "id": "src.webb-2012-emotion-regulation",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "Dealing with feeling: A meta-analysis of the effectiveness of strategies derived from the process model of emotion regulation",
+   "authors": [
+    "Thomas L. Webb",
+    "Eleanor Miles",
+    "Paschal Sheeran"
+   ],
+   "year": 2012,
+   "venue": "Psychological Bulletin",
+   "doi": "10.1037/a0027600",
+   "url": "https://doi.org/10.1037/a0027600",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2058490785",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-webb-reappraisal",
+     "clm.v1-webb-within"
+    ],
+    "lessons": [
+     "les.v1-emotion-regulation",
+     "les.v1-guide-handbook-srl"
+    ]
+   }
+  },
+  {
+   "id": "src.gollwitzer-2006-implementation-intentions",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "Implementation Intentions and Goal Achievement: A Meta-analysis of Effects and Processes",
+   "authors": [
+    "Peter M. Gollwitzer",
+    "Paschal Sheeran"
+   ],
+   "year": 2006,
+   "venue": "Advances in Experimental Social Psychology",
+   "doi": "10.1016/s0065-2601(06)38002-1",
+   "url": "https://doi.org/10.1016/s0065-2601(06)38002-1",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1818536883",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.hagger-2016-ego-depletion",
+   "type": "lucrare academică",
+   "paperKind": "replication",
+   "volume": 1,
+   "title": "A Multilab Preregistered Replication of the Ego-Depletion Effect",
+   "authors": [
+    "Martin S. Hagger",
+    "Nikos L. D. Chatzisarantis",
+    "et al."
+   ],
+   "year": 2016,
+   "venue": "Perspectives on Psychological Science",
+   "doi": "10.1177/1745691616652873",
+   "url": "https://doi.org/10.1177/1745691616652873",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2499154041",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-ego-depletion-replication"
+    ],
+    "lessons": [
+     "les.v1-self-control",
+     "les.v1-guide-handbook-srl"
+    ]
+   }
+  },
+  {
+   "id": "src.deridder-2012-self-control",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "Taking Stock of Self-Control: A Meta-Analysis of How Trait Self-Control Relates to a Wide Range of Behaviors",
+   "authors": [
+    "Denise T. D. de Ridder",
+    "Gerty Lensvelt-Mulders",
+    "Catrin Finkenauer",
+    "F. Marijn Stok",
+    "Roy F. Baumeister"
+   ],
+   "year": 2011,
+   "venue": "Personality and Social Psychology Review",
+   "doi": "10.1177/1088868311418749",
+   "url": "https://doi.org/10.1177/1088868311418749",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2077057247",
+    "at": "2026-12-02"
+   },
+   "note": "online 2011; număr tipărit 2012",
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-ego-depletion-replication",
+     "clm.v1-trait-self-control"
+    ],
+    "lessons": [
+     "les.v1-self-control",
+     "les.v1-guide-handbook-srl"
+    ]
+   }
+  },
+  {
+   "id": "src.tversky-1974-heuristics-biases",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 2,
+   "title": "Judgment under Uncertainty: Heuristics and Biases",
+   "authors": [
+    "Amos Tversky",
+    "Daniel Kahneman"
+   ],
+   "year": 1974,
+   "venue": "Science",
+   "doi": "10.1126/science.185.4157.1124",
+   "url": "https://doi.org/10.1126/science.185.4157.1124",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W4292157289",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.kahneman-1979-prospect-theory",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 2,
+   "title": "Prospect Theory: An Analysis of Decision under Risk",
+   "authors": [
+    "Daniel Kahneman",
+    "Amos Tversky"
+   ],
+   "year": 1979,
+   "venue": "Econometrica",
+   "doi": "10.2307/1914185",
+   "url": "https://doi.org/10.2307/1914185",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W3011865677",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.kahneman-2009-intuitive-expertise",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 2,
+   "title": "Conditions for intuitive expertise: A failure to disagree",
+   "authors": [
+    "Daniel Kahneman",
+    "Gary Klein"
+   ],
+   "year": 2009,
+   "venue": "American Psychologist",
+   "doi": "10.1037/a0016755",
+   "url": "https://doi.org/10.1037/a0016755",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2140543255",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.mellers-2014-forecasting-tournament",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 2,
+   "title": "Psychological Strategies for Winning a Geopolitical Forecasting Tournament",
+   "authors": [
+    "Barbara Mellers",
+    "Lyle Ungar",
+    "Jonathan Baron",
+    "et al."
+   ],
+   "year": 2014,
+   "venue": "Psychological Science",
+   "doi": "10.1177/0956797614524255",
+   "url": "https://doi.org/10.1177/0956797614524255",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2131472525",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.morewedge-2015-debiasing",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 2,
+   "title": "Debiasing Decisions: Improved Decision Making With a Single Training Intervention",
+   "authors": [
+    "Carey K. Morewedge",
+    "Haewon Yoon",
+    "Irene Scopelliti",
+    "Carl W. Symborski",
+    "James H. Korris",
+    "Karim S. Kassam"
+   ],
+   "year": 2015,
+   "venue": "Policy Insights from the Behavioral and Brain Sciences",
+   "doi": "10.1177/2372732215600886",
+   "url": "https://doi.org/10.1177/2372732215600886",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2338305963",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.abrami-2015-critical-thinking",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 2,
+   "title": "Strategies for Teaching Students to Think Critically: A Meta-Analysis",
+   "authors": [
+    "Philip C. Abrami",
+    "Robert M. Bernard",
+    "Eugene Borokhovski",
+    "David I. Waddington",
+    "C. Anne Wade",
+    "Tonje Persson"
+   ],
+   "year": 2015,
+   "venue": "Review of Educational Research",
+   "doi": "10.3102/0034654314551063",
+   "url": "https://doi.org/10.3102/0034654314551063",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2130102695",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.osc-2015-reproducibility",
+   "type": "lucrare academică",
+   "paperKind": "replication",
+   "volume": 2,
+   "title": "Estimating the reproducibility of psychological science",
+   "authors": [
+    "Open Science Collaboration"
+   ],
+   "year": 2015,
+   "venue": "Science",
+   "doi": "10.1126/science.aac4716",
+   "url": "https://doi.org/10.1126/science.aac4716",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1897139626",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.stanovich-2000-individual-differences",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 2,
+   "title": "Individual differences in reasoning: Implications for the rationality debate?",
+   "authors": [
+    "Keith E. Stanovich",
+    "Richard F. West"
+   ],
+   "year": 2000,
+   "venue": "Behavioral and Brain Sciences",
+   "doi": "10.1017/s0140525x00003435",
+   "url": "https://doi.org/10.1017/s0140525x00003435",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2167366201",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.gigerenzer-2011-heuristic-decision",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 2,
+   "title": "Heuristic Decision Making",
+   "authors": [
+    "Gerd Gigerenzer",
+    "Wolfgang Gaissmaier"
+   ],
+   "year": 2011,
+   "venue": "Annual Review of Psychology",
+   "doi": "10.1146/annurev-psych-120709-145346",
+   "url": "https://doi.org/10.1146/annurev-psych-120709-145346",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2096016260",
+    "at": "2026-12-02"
+   },
+   "note": "OpenAlex indică 2010 (online); volumul 62, 2011",
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.moore-2008-overconfidence",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 2,
+   "title": "The trouble with overconfidence",
+   "authors": [
+    "Don A. Moore",
+    "Paul J. Healy"
+   ],
+   "year": 2008,
+   "venue": "Psychological Review",
+   "doi": "10.1037/0033-295x.115.2.502",
+   "url": "https://doi.org/10.1037/0033-295x.115.2.502",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W3123271477",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.pennycook-2019-lazy-not-biased",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 2,
+   "title": "Lazy, not biased: Susceptibility to partisan fake news is better explained by lack of reasoning than by motivated reasoning",
+   "authors": [
+    "Gordon Pennycook",
+    "David G. Rand"
+   ],
+   "year": 2019,
+   "venue": "Cognition",
+   "doi": "10.1016/j.cognition.2018.06.011",
+   "url": "https://doi.org/10.1016/j.cognition.2018.06.011",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W3121274724",
+    "at": "2026-12-02"
+   },
+   "note": "online 2018; volumul 188, 2019",
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.lilienfeld-2009-debiasing",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 2,
+   "title": "Giving Debiasing Away: Can Psychological Research on Correcting Cognitive Errors Promote Human Welfare?",
+   "authors": [
+    "Scott O. Lilienfeld",
+    "Rachel Ammirati",
+    "Kristin Landfield"
+   ],
+   "year": 2009,
+   "venue": "Perspectives on Psychological Science",
+   "doi": "10.1111/j.1745-6924.2009.01144.x",
+   "url": "https://doi.org/10.1111/j.1745-6924.2009.01144.x",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2091769128",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.mercier-2011-argumentative-theory",
+   "type": "lucrare academică",
+   "paperKind": "theory",
+   "volume": 2,
+   "title": "Why do humans reason? Arguments for an argumentative theory",
+   "authors": [
+    "Hugo Mercier",
+    "Dan Sperber"
+   ],
+   "year": 2011,
+   "venue": "Behavioral and Brain Sciences",
+   "doi": "10.1017/s0140525x10000968",
+   "url": "https://doi.org/10.1017/s0140525x10000968",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2104256533",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.nickerson-1998-confirmation-bias",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 2,
+   "title": "Confirmation Bias: A Ubiquitous Phenomenon in Many Guises",
+   "authors": [
+    "Raymond S. Nickerson"
+   ],
+   "year": 1998,
+   "venue": "Review of General Psychology",
+   "doi": "10.1037/1089-2680.2.2.175",
+   "url": "https://doi.org/10.1037/1089-2680.2.2.175",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2075585362",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.oppenheimer-2006-long-words",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 3,
+   "title": "Consequences of erudite vernacular utilized irrespective of necessity: problems with using long words needlessly",
+   "authors": [
+    "Daniel M. Oppenheimer"
+   ],
+   "year": 2006,
+   "venue": "Applied Cognitive Psychology",
+   "doi": "10.1002/acp.1178",
+   "url": "https://doi.org/10.1002/acp.1178",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2056533510",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.okeefe-1999-two-sided-messages",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 3,
+   "title": "How to Handle Opposing Arguments in Persuasive Messages: A Meta-Analytic Review of the Effects of One-Sided and Two-Sided Messages",
+   "authors": [
+    "Daniel J. O'Keefe"
+   ],
+   "year": 1999,
+   "venue": "Annals of the International Communication Association (Communication Yearbook)",
+   "doi": "10.1080/23808985.1999.11678963",
+   "url": "https://doi.org/10.1080/23808985.1999.11678963",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2503528511",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.braddock-2016-narratives",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 3,
+   "title": "Meta-analytic evidence for the persuasive effect of narratives on beliefs, attitudes, intentions, and behaviors",
+   "authors": [
+    "Kurt Braddock",
+    "James Price Dillard"
+   ],
+   "year": 2016,
+   "venue": "Communication Monographs",
+   "doi": "10.1080/03637751.2015.1128555",
+   "url": "https://doi.org/10.1080/03637751.2015.1128555",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2293452863",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.graham-2007-writing-instruction",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 3,
+   "title": "A meta-analysis of writing instruction for adolescent students",
+   "authors": [
+    "Steve Graham",
+    "Dolores Perin"
+   ],
+   "year": 2007,
+   "venue": "Journal of Educational Psychology",
+   "doi": "10.1037/0022-0663.99.3.445",
+   "url": "https://doi.org/10.1037/0022-0663.99.3.445",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1964493548",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.alter-2009-fluency",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 3,
+   "title": "Uniting the Tribes of Fluency to Form a Metacognitive Nation",
+   "authors": [
+    "Adam L. Alter",
+    "Daniel M. Oppenheimer"
+   ],
+   "year": 2009,
+   "venue": "Personality and Social Psychology Review",
+   "doi": "10.1177/1088868309341564",
+   "url": "https://doi.org/10.1177/1088868309341564",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2150228737",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.hornikx-2005-evidence-types",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 3,
+   "title": "A review of experimental research on the relative persuasiveness of anecdotal, statistical, causal, and expert evidence",
+   "authors": [
+    "Jos Hornikx"
+   ],
+   "year": 2005,
+   "venue": "Studies in Communication Sciences",
+   "doi": "10.5169/seals-790921",
+   "url": "https://doi.org/10.5169/seals-790921",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1547456766",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.camerer-1989-curse-of-knowledge",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 3,
+   "title": "The Curse of Knowledge in Economic Settings: An Experimental Analysis",
+   "authors": [
+    "Colin Camerer",
+    "George Loewenstein",
+    "Martin Weber"
+   ],
+   "year": 1989,
+   "venue": "Journal of Political Economy",
+   "doi": "10.1086/261651",
+   "url": "https://doi.org/10.1086/261651",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2025871550",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.petty-1986-elm",
+   "type": "lucrare academică",
+   "paperKind": "theory",
+   "volume": 3,
+   "title": "The Elaboration Likelihood Model of Persuasion",
+   "authors": [
+    "Richard E. Petty",
+    "John T. Cacioppo"
+   ],
+   "year": 1986,
+   "venue": "Advances in Experimental Social Psychology",
+   "doi": "10.1016/s0065-2601(08)60214-2",
+   "url": "https://doi.org/10.1016/s0065-2601(08)60214-2",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1539896512",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.kruger-2005-email-egocentrism",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 3,
+   "title": "Egocentrism over e-mail: Can we communicate as well as we think?",
+   "authors": [
+    "Justin Kruger",
+    "Nicholas Epley",
+    "Jason Parker",
+    "Zhi-Wen Ng"
+   ],
+   "year": 2005,
+   "venue": "Journal of Personality and Social Psychology",
+   "doi": "10.1037/0022-3514.89.6.925",
+   "url": "https://doi.org/10.1037/0022-3514.89.6.925",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2155644471",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.reber-1999-fluency-truth",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 3,
+   "title": "Effects of Perceptual Fluency on Judgments of Truth",
+   "authors": [
+    "Rolf Reber",
+    "Norbert Schwarz"
+   ],
+   "year": 1999,
+   "venue": "Consciousness and Cognition",
+   "doi": "10.1006/ccog.1999.0386",
+   "url": "https://doi.org/10.1006/ccog.1999.0386",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2024415362",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.bodie-2010-speaking-anxiety",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 3,
+   "title": "A Racing Heart, Rattling Knees, and Ruminative Thoughts: Defining, Explaining, and Treating Public Speaking Anxiety",
+   "authors": [
+    "Graham D. Bodie"
+   ],
+   "year": 2010,
+   "venue": "Communication Education",
+   "doi": "10.1080/03634520903443849",
+   "url": "https://doi.org/10.1080/03634520903443849",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2001079483",
+    "at": "2026-12-02"
+   },
+   "note": "OpenAlex: 2009 (online)",
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.toulmin-2003-uses-of-argument",
+   "type": "carte academică",
+   "paperKind": "book",
+   "volume": 3,
+   "title": "The Uses of Argument (Updated Edition)",
+   "authors": [
+    "Stephen E. Toulmin"
+   ],
+   "year": 2003,
+   "venue": "Cambridge University Press",
+   "doi": "10.1017/cbo9780511840005",
+   "url": "https://doi.org/10.1017/cbo9780511840005",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1997210479",
+    "at": "2026-12-02"
+   },
+   "note": "prima ediție 1958; ediția actualizată 2003 (potrivire «likely» în OpenAlex, anul diferă de 1958)",
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.galinsky-2001-first-offers",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 4,
+   "title": "First offers as anchors: The role of perspective-taking and negotiator focus",
+   "authors": [
+    "Adam D. Galinsky",
+    "Thomas Mussweiler"
+   ],
+   "year": 2001,
+   "venue": "Journal of Personality and Social Psychology",
+   "doi": "10.1037/0022-3514.81.4.657",
+   "url": "https://doi.org/10.1037/0022-3514.81.4.657",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2049988107",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.thompson-1990-fixed-pie",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 4,
+   "title": "Social perception in negotiation",
+   "authors": [
+    "Leigh Thompson",
+    "Reid Hastie"
+   ],
+   "year": 1990,
+   "venue": "Organizational Behavior and Human Decision Processes",
+   "doi": "10.1016/0749-5978(90)90048-e",
+   "url": "https://doi.org/10.1016/0749-5978(90)90048-e",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1984507281",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.mazei-2015-gender-negotiation",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 4,
+   "title": "A meta-analysis on gender differences in negotiation outcomes and their moderators",
+   "authors": [
+    "Jens Mazei",
+    "Joachim Hüffmeier",
+    "Philipp A. Freund",
+    "Alice F. Stuhlmacher",
+    "Lena Bilke",
+    "Guido Hertel"
+   ],
+   "year": 2015,
+   "venue": "Psychological Bulletin",
+   "doi": "10.1037/a0038184",
+   "url": "https://doi.org/10.1037/a0038184",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2132407976",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.cialdini-2004-social-influence",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 4,
+   "title": "Social Influence: Compliance and Conformity",
+   "authors": [
+    "Robert B. Cialdini",
+    "Noah J. Goldstein"
+   ],
+   "year": 2004,
+   "venue": "Annual Review of Psychology",
+   "doi": "10.1146/annurev.psych.55.090902.142015",
+   "url": "https://doi.org/10.1146/annurev.psych.55.090902.142015",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2096563449",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.dedreu-2000-social-motives",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 4,
+   "title": "Influence of social motives on integrative negotiation: A meta-analytic review and test of two theories",
+   "authors": [
+    "Carsten K. W. De Dreu",
+    "Laurie R. Weingart",
+    "Seungwoo Kwon"
+   ],
+   "year": 2000,
+   "venue": "Journal of Personality and Social Psychology",
+   "doi": "10.1037/0022-3514.78.5.889",
+   "url": "https://doi.org/10.1037/0022-3514.78.5.889",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1992444044",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.dedreu-2003-task-relationship-conflict",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 4,
+   "title": "Task versus relationship conflict, team performance, and team member satisfaction: A meta-analysis",
+   "authors": [
+    "Carsten K. W. De Dreu",
+    "Laurie R. Weingart"
+   ],
+   "year": 2003,
+   "venue": "Journal of Applied Psychology",
+   "doi": "10.1037/0021-9010.88.4.741",
+   "url": "https://doi.org/10.1037/0021-9010.88.4.741",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2128483484",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.vankleef-2004-anger-negotiation",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 4,
+   "title": "The Interpersonal Effects of Anger and Happiness in Negotiations",
+   "authors": [
+    "Gerben A. Van Kleef",
+    "Carsten K. W. De Dreu",
+    "Antony S. R. Manstead"
+   ],
+   "year": 2004,
+   "venue": "Journal of Personality and Social Psychology",
+   "doi": "10.1037/0022-3514.86.1.57",
+   "url": "https://doi.org/10.1037/0022-3514.86.1.57",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2017725200",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.ames-2015-range-offers",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 4,
+   "title": "Tandem anchoring: Informational and politeness effects of range offers in social exchange",
+   "authors": [
+    "Daniel R. Ames",
+    "Malia F. Mason"
+   ],
+   "year": 2015,
+   "venue": "Journal of Personality and Social Psychology",
+   "doi": "10.1037/pspi0000016",
+   "url": "https://doi.org/10.1037/pspi0000016",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2002921992",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.brooks-2011-anxiety-negotiation",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 4,
+   "title": "Can Nervous Nelly negotiate? How anxiety causes negotiators to make low first offers, exit early, and earn less profit",
+   "authors": [
+    "Alison Wood Brooks",
+    "Maurice E. Schweitzer"
+   ],
+   "year": 2011,
+   "venue": "Organizational Behavior and Human Decision Processes",
+   "doi": "10.1016/j.obhdp.2011.01.008",
+   "url": "https://doi.org/10.1016/j.obhdp.2011.01.008",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2135567766",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.langer-1978-placebic-information",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 4,
+   "title": "The mindlessness of ostensibly thoughtful action: The role of \"placebic\" information in interpersonal interaction",
+   "authors": [
+    "Ellen J. Langer",
+    "Arthur Blank",
+    "Benzion Chanowitz"
+   ],
+   "year": 1978,
+   "venue": "Journal of Personality and Social Psychology",
+   "doi": "10.1037/0022-3514.36.6.635",
+   "url": "https://doi.org/10.1037/0022-3514.36.6.635",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2087275828",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.ranehill-2015-power-posing",
+   "type": "lucrare academică",
+   "paperKind": "replication",
+   "volume": 4,
+   "title": "Assessing the Robustness of Power Posing: No Effect on Hormones and Risk Tolerance in a Large Sample of Men and Women",
+   "authors": [
+    "Eva Ranehill",
+    "Anna Dreber",
+    "Magnus Johannesson",
+    "Susanne Leiberg",
+    "Sunhae Sul",
+    "Roberto A. Weber"
+   ],
+   "year": 2015,
+   "venue": "Psychological Science",
+   "doi": "10.1177/0956797614553946",
+   "url": "https://doi.org/10.1177/0956797614553946",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2134702245",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.bond-2006-deception-judgments",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 4,
+   "title": "Accuracy of Deception Judgments",
+   "authors": [
+    "Charles F. Bond Jr.",
+    "Bella M. DePaulo"
+   ],
+   "year": 2006,
+   "venue": "Personality and Social Psychology Review",
+   "doi": "10.1207/s15327957pspr1003_2",
+   "url": "https://doi.org/10.1207/s15327957pspr1003_2",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2113335527",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.kluger-1996-feedback-interventions",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 5,
+   "title": "The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory",
+   "authors": [
+    "Avraham N. Kluger",
+    "Angelo DeNisi"
+   ],
+   "year": 1996,
+   "venue": "Psychological Bulletin",
+   "doi": "10.1037/0033-2909.119.2.254",
+   "url": "https://doi.org/10.1037/0033-2909.119.2.254",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2030441548",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.edmondson-1999-psychological-safety",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 5,
+   "title": "Psychological Safety and Learning Behavior in Work Teams",
+   "authors": [
+    "Amy C. Edmondson"
+   ],
+   "year": 1999,
+   "venue": "Administrative Science Quarterly",
+   "doi": "10.2307/2666999",
+   "url": "https://doi.org/10.2307/2666999",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2156435103",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.frazier-2017-psych-safety-meta",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 5,
+   "title": "Psychological Safety: A Meta-Analytic Review and Extension",
+   "authors": [
+    "M. Lance Frazier",
+    "Stav Fainshmidt",
+    "Ryan L. Klinger",
+    "Amir Pezeshkan",
+    "Veselina Vracheva"
+   ],
+   "year": 2017,
+   "venue": "Personnel Psychology",
+   "doi": "10.1111/peps.12183",
+   "url": "https://doi.org/10.1111/peps.12183",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2495600728",
+    "at": "2026-12-02"
+   },
+   "note": "OpenAlex: 2016 (online); volumul 70, 2017",
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.judge-2004-transformational",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 5,
+   "title": "Transformational and Transactional Leadership: A Meta-Analytic Test of Their Relative Validity",
+   "authors": [
+    "Timothy A. Judge",
+    "Ronald F. Piccolo"
+   ],
+   "year": 2004,
+   "venue": "Journal of Applied Psychology",
+   "doi": "10.1037/0021-9010.89.5.755",
+   "url": "https://doi.org/10.1037/0021-9010.89.5.755",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2041204043",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.judge-2004-consideration-structure",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 5,
+   "title": "The Forgotten Ones? The Validity of Consideration and Initiating Structure in Leadership Research",
+   "authors": [
+    "Timothy A. Judge",
+    "Ronald F. Piccolo",
+    "Remus Ilies"
+   ],
+   "year": 2004,
+   "venue": "Journal of Applied Psychology",
+   "doi": "10.1037/0021-9010.89.1.36",
+   "url": "https://doi.org/10.1037/0021-9010.89.1.36",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2153235646",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.locke-2002-goal-setting",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 5,
+   "title": "Building a practically useful theory of goal setting and task motivation: A 35-year odyssey",
+   "authors": [
+    "Edwin A. Locke",
+    "Gary P. Latham"
+   ],
+   "year": 2002,
+   "venue": "American Psychologist",
+   "doi": "10.1037/0003-066x.57.9.705",
+   "url": "https://doi.org/10.1037/0003-066x.57.9.705",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W4237356565",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.esser-1998-groupthink",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 5,
+   "title": "Alive and Well after 25 Years: A Review of Groupthink Research",
+   "authors": [
+    "James K. Esser"
+   ],
+   "year": 1998,
+   "venue": "Organizational Behavior and Human Decision Processes",
+   "doi": "10.1006/obhd.1998.2758",
+   "url": "https://doi.org/10.1006/obhd.1998.2758",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2048191404",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.mesmer-2009-information-sharing",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 5,
+   "title": "Information sharing and team performance: A meta-analysis",
+   "authors": [
+    "Jessica R. Mesmer-Magnus",
+    "Leslie A. DeChurch"
+   ],
+   "year": 2009,
+   "venue": "Journal of Applied Psychology",
+   "doi": "10.1037/a0013773",
+   "url": "https://doi.org/10.1037/a0013773",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1970251998",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.stasser-1985-hidden-profiles",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 5,
+   "title": "Pooling of unshared information in group decision making: Biased information sampling during discussion",
+   "authors": [
+    "Garold Stasser",
+    "William Titus"
+   ],
+   "year": 1985,
+   "venue": "Journal of Personality and Social Psychology",
+   "doi": "10.1037/0022-3514.48.6.1467",
+   "url": "https://doi.org/10.1037/0022-3514.48.6.1467",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2153691814",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.banks-2016-authentic-transformational",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 5,
+   "title": "A meta-analytic review of authentic and transformational leadership: A test for redundancy",
+   "authors": [
+    "George C. Banks",
+    "Kelly Davis McCauley",
+    "William L. Gardner",
+    "Courtney E. Guler"
+   ],
+   "year": 2016,
+   "venue": "The Leadership Quarterly",
+   "doi": "10.1016/j.leaqua.2016.02.006",
+   "url": "https://doi.org/10.1016/j.leaqua.2016.02.006",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2296871093",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.sweeney-2000-bathtub-dynamics",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 5,
+   "title": "Bathtub dynamics: initial results of a systems thinking inventory",
+   "authors": [
+    "Linda Booth Sweeney",
+    "John D. Sterman"
+   ],
+   "year": 2000,
+   "venue": "System Dynamics Review",
+   "doi": "10.1002/sdr.198",
+   "url": "https://doi.org/10.1002/sdr.198",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2141851260",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.anderson-2014-power-organizations",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 5,
+   "title": "Perspectives on Power in Organizations",
+   "authors": [
+    "Cameron Anderson",
+    "Sebastien Brion"
+   ],
+   "year": 2014,
+   "venue": "Annual Review of Organizational Psychology and Organizational Behavior",
+   "doi": "10.1146/annurev-orgpsych-031413-091259",
+   "url": "https://doi.org/10.1146/annurev-orgpsych-031413-091259",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2101679165",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.gross-2015-emotion-regulation",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 1,
+   "title": "Emotion Regulation: Current Status and Future Prospects",
+   "authors": [
+    "James J. Gross"
+   ],
+   "year": 2015,
+   "venue": "Psychological Inquiry",
+   "doi": "10.1080/1047840x.2014.940781",
+   "url": "https://doi.org/10.1080/1047840x.2014.940781",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2003220763",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-gross-process-model"
+    ],
+    "lessons": [
+     "les.v1-emotion-regulation"
+    ]
+   }
+  },
+  {
+   "id": "src.kim-2004-trust-repair",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 4,
+   "title": "Removing the Shadow of Suspicion: The Effects of Apology Versus Denial for Repairing Competence- Versus Integrity-Based Trust Violations",
+   "authors": [
+    "Peter H. Kim",
+    "Donald L. Ferrin",
+    "Cecily D. Cooper",
+    "Kurt T. Dirks"
+   ],
+   "year": 2004,
+   "venue": "Journal of Applied Psychology",
+   "doi": "10.1037/0021-9010.89.1.104",
+   "url": "https://doi.org/10.1037/0021-9010.89.1.104",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1701983757",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.ruitenburg-2026-classroom-strategies",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "A Meta-Analysis of the Effectiveness and Boundary Conditions of Retrieval Practice, Distributed Practice, and Interleaved Practice in Authentic School Classrooms",
+   "authors": [
+    "Sterre K. Ruitenburg",
+    "Mieke Goos",
+    "Guus Lambert",
+    "Paul A. Kirschner",
+    "Halszka Jarodzka",
+    "Gino Camp"
+   ],
+   "year": 2026,
+   "venue": "Educational Psychology Review",
+   "doi": "10.1007/s10648-026-10225-5",
+   "url": "https://doi.org/10.1007/s10648-026-10225-5",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W7224189015",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-ruitenburg-classroom",
+     "clm.v1-ruitenburg-conditions"
+    ],
+    "lessons": [
+     "les.v1-recent-evidence",
+     "les.v1-guide-make-it-stick"
+    ]
+   }
+  },
+  {
+   "id": "src.mawson-2025-distributed-classroom",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "The Distributed Practice Effect on Classroom Learning: A Meta-Analytic Review of Applied Research",
+   "authors": [
+    "Rhys D. Mawson",
+    "Sean H. K. Kang"
+   ],
+   "year": 2025,
+   "venue": "Behavioral Sciences",
+   "doi": "10.3390/bs15060771",
+   "url": "https://doi.org/10.3390/bs15060771",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W4411009548",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-mawson-classroom-spacing"
+    ],
+    "lessons": [
+     "les.v1-spacing",
+     "les.v1-recent-evidence",
+     "les.v1-guide-powerful-teaching"
+    ]
+   }
+  },
+  {
+   "id": "src.gereau-2026-direct-forward-testing",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "Research on \"the testing effect\" routinely conflates direct and forward testing effects: A meta-analysis of testing effects with free recall",
+   "authors": [
+    "Annabel Dare Gereau",
+    "Neil W. Mulligan"
+   ],
+   "year": 2026,
+   "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition",
+   "doi": "10.1037/xlm0001634",
+   "url": "https://doi.org/10.1037/xlm0001634",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W4415628126",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol1-invatare"
+    ],
+    "claims": [
+     "clm.v1-gereau-mixed-testing"
+    ],
+    "lessons": [
+     "les.v1-recent-evidence"
+    ]
+   }
+  },
+  {
+   "id": "src.goncalves-2025-retrieval-vs-elaboration",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "Retrieval Practice Versus Elaborative Encoding: A Systematic and Meta-analytic Review",
+   "authors": [
+    "Ariel de Oliveira Gonçalves",
+    "Bruno F. B. Muniz",
+    "Antônio Jaeger"
+   ],
+   "year": 2025,
+   "venue": "Educational Psychology Review",
+   "doi": "10.1007/s10648-025-10076-6",
+   "url": "https://doi.org/10.1007/s10648-025-10076-6",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W4415693505",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.kandemir-2026-feedback-timing",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "A Meta-Analysis of the Impact of Feedback Timing on Learning Outcomes in Computer-Assisted Learning",
+   "authors": [
+    "Erva Nihan Kandemir",
+    "E. Esposito",
+    "Lilas Gurgand",
+    "Franck Ramus"
+   ],
+   "year": 2026,
+   "venue": "Educational Psychology Review",
+   "doi": "10.1007/s10648-026-10117-8",
+   "url": "https://doi.org/10.1007/s10648-026-10117-8",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W7125698084",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.murray-2025-math-spacing-retrieval",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 1,
+   "title": "A Meta-analytic Review of the Effectiveness of Spacing and Retrieval Practice for Mathematics Learning",
+   "authors": [
+    "Ewan Murray",
+    "Aidan J. Horner",
+    "Silke M. Goebel"
+   ],
+   "year": 2025,
+   "venue": "Educational Psychology Review",
+   "doi": "10.1007/s10648-025-10035-1",
+   "url": "https://doi.org/10.1007/s10648-025-10035-1",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W4412730051",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.aristotle-rhetoric",
+   "type": "text clasic",
+   "volume": 4,
+   "title": "Rhetoric",
+   "authors": [
+    "Aristotle"
+   ],
+   "url": "https://classics.mit.edu/Aristotle/rhetoric.mb.txt",
+   "edition": "Traducere W. Rhys Roberts (The Internet Classics Archive, MIT)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb03)",
+   "driveRecords": [
+    "src-03-aristotle-rhetoric"
+   ],
+   "driveAccess": [
+    "integral_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Underlying translation public domain; MIT Internet Classics Archive compilation copyright notice (All rights reserved, C. Stevenson / Web Atomics)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.wilding-managing-up",
+   "type": "prelegere video",
+   "volume": 4,
+   "title": "Managing Up: 10 Conversations with your Manager | Melody Wilding | The Art of Charm",
+   "authors": [
+    "Melody Wilding"
+   ],
+   "url": "https://www.youtube.com/watch?v=W2be8v_-9ww",
+   "edition": "Interviu podcast video (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb03)",
+   "driveRecords": [
+    "src-03-wilding-managing-up"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.neale-negotiating-part1",
+   "type": "prelegere video",
+   "volume": 4,
+   "title": "Margaret Neale: Negotiating (more of) What You Want Anywhere with Anyone – Part 1",
+   "authors": [
+    "Margaret A. Neale"
+   ],
+   "url": "https://www.youtube.com/watch?v=203Kt_jWTUI",
+   "edition": "Prelegere scurtă Stanford GSB (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb03)",
+   "driveRecords": [
+    "src-03-neale-negotiating-part1"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.neale-getting-what-you-want",
+   "type": "prelegere video",
+   "volume": 4,
+   "title": "Margaret Neale: Negotiation: Getting What You Want",
+   "authors": [
+    "Margaret A. Neale"
+   ],
+   "url": "https://www.youtube.com/watch?v=MXFpOWDAhvM",
+   "edition": "Prelegere Stanford (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb03)",
+   "driveRecords": [
+    "src-03-neale-getting-what-you-want"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.shapiro-negotiating-nonnegotiable",
+   "type": "prelegere video",
+   "volume": 4,
+   "title": "Negotiating the Nonnegotiable | Dan Shapiro | Talks at Google",
+   "authors": [
+    "Daniel Shapiro"
+   ],
+   "url": "https://www.youtube.com/watch?v=xBu9aSR3q7A",
+   "edition": "Prelegere Talks at Google (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb03)",
+   "driveRecords": [
+    "src-03-shapiro-negotiating-nonnegotiable"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.openstax-organizational-behavior",
+   "type": "manual universitar",
+   "volume": 4,
+   "title": "Organizational Behavior (OpenStax)",
+   "authors": [
+    "J. Stewart Black",
+    "David S. Bright"
+   ],
+   "url": "https://openstax.org/books/organizational-behavior",
+   "edition": "OpenStax First Edition (Jun 5, 2019)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb01, nb02, nb03)",
+   "driveRecords": [
+    "src-03-openstax-ob-14-1",
+    "src-03-openstax-ob-14-3",
+    "src-03-openstax-ob-14-4",
+    "src-01-openstax-ob-1-4",
+    "src-01-openstax-ob-12-1",
+    "src-01-openstax-ob-14-2",
+    "src-01-openstax-ob-9-3",
+    "src-01-openstax-ob-9-4",
+    "src-02-openstax-ob-13-1",
+    "src-02-openstax-ob-13-2",
+    "src-02-openstax-ob-13-3",
+    "src-02-openstax-ob-13-4",
+    "src-02-openstax-ob-13-key-terms"
+   ],
+   "driveAccess": [
+    "integral_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "CC BY-NC-SA 4.0 (Rice University / OpenStax)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.openstax-principles-management",
+   "type": "manual universitar",
+   "volume": 4,
+   "title": "Principles of Management (OpenStax)",
+   "authors": [
+    "David S. Bright",
+    "Anastasia H. Cortes"
+   ],
+   "url": "https://openstax.org/books/principles-management",
+   "edition": "OpenStax First Edition (Mar 20, 2019)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb01, nb02, nb03, nb04)",
+   "driveRecords": [
+    "src-03-openstax-pm-16-2",
+    "src-03-openstax-pm-16-3",
+    "src-03-openstax-pm-16-4",
+    "src-01-openstax-pm-13-1",
+    "src-01-openstax-pm-13-2",
+    "src-01-openstax-pm-13-5",
+    "src-01-openstax-pm-13-6",
+    "src-01-openstax-pm-13-8",
+    "src-01-openstax-pm-15-1",
+    "src-01-openstax-pm-15-2",
+    "src-01-openstax-pm-15-3",
+    "src-01-openstax-pm-2-6",
+    "src-04-openstax-pm-16-1",
+    "src-02-openstax-pm-14-1"
+   ],
+   "driveAccess": [
+    "integral_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "CC BY-NC-SA 4.0 (Rice University / OpenStax)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.voss-masterclass-parrish",
+   "type": "prelegere video",
+   "volume": 4,
+   "title": "The Negotiating MASTERCLASS | Chris Voss and Shane Parrish",
+   "authors": [
+    "Chris Voss"
+   ],
+   "url": "https://www.youtube.com/watch?v=yHjUApypNsU",
+   "edition": "Interviu podcast (The Knowledge Project / YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb03)",
+   "driveRecords": [
+    "src-03-voss-masterclass-parrish"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.voss-explaining-losing",
+   "type": "prelegere video",
+   "volume": 4,
+   "title": "Why Explaining Your Position is the Fastest Way to Lose | Chris Voss",
+   "authors": [
+    "Chris Voss"
+   ],
+   "url": "https://www.youtube.com/watch?v=hfdSNrHPZ64",
+   "edition": "Interviu video (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb03)",
+   "driveRecords": [
+    "src-03-voss-explaining-losing"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.gruenfeld-acting-with-power-full",
+   "type": "prelegere video",
+   "volume": 5,
+   "title": "Acting with Power (Deborah Gruenfeld — Prelegere video)",
+   "authors": [
+    "Deborah Gruenfeld"
+   ],
+   "url": "https://www.youtube.com/watch?v=fI0vPTPoE-Q",
+   "edition": "",
+   "origin": "Google Drive KnowledgeBase-v2 (nb01)",
+   "driveRecords": [
+    "src-01-gruenfeld-acting-with-power-full"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.aristotle-politics",
+   "type": "text clasic",
+   "volume": 5,
+   "title": "Politics",
+   "authors": [
+    "Aristotle"
+   ],
+   "url": "https://classics.mit.edu/Aristotle/politics.mb.txt",
+   "edition": "Traducere Benjamin Jowett (The Internet Classics Archive, MIT)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb01)",
+   "driveRecords": [
+    "src-01-aristotle-politics"
+   ],
+   "driveAccess": [
+    "partial_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Underlying translation public domain; MIT Internet Classics Archive compilation copyright notice (All rights reserved, C. Stevenson / Web Atomics)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.marquet-turn-the-ship-around",
+   "type": "prelegere video",
+   "volume": 5,
+   "title": "EP 258: Turn the Ship Around with L. David Marquet",
+   "authors": [
+    "L. David Marquet"
+   ],
+   "url": "https://www.youtube.com/watch?v=87cad5HCWQk",
+   "edition": "Interviu podcast (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb01)",
+   "driveRecords": [
+    "src-01-marquet-turn-the-ship-around"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.taylor-scientific-management",
+   "type": "text clasic",
+   "volume": 5,
+   "title": "The Principles of Scientific Management",
+   "authors": [
+    "Frederick Winslow Taylor"
+   ],
+   "url": "https://en.wikisource.org/wiki/The_Principles_of_Scientific_Management",
+   "edition": "Harper & Brothers (1913; serializat inițial 1911; Wikisource landing page)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb01)",
+   "driveRecords": [
+    "src-01-taylor-scientific-management",
+    "src-01-taylor-intro",
+    "src-01-taylor-ch1",
+    "src-01-taylor-ch2"
+   ],
+   "driveAccess": [
+    "integral_indexed_semantic_retrieval",
+    "toc_or_landing_only"
+   ],
+   "licenseNote": "Public Domain (PD-old; original work published pre-1931); Wikisource site markup CC BY-SA 4.0",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.willink-extreme-ownership-tedx",
+   "type": "prelegere video",
+   "volume": 5,
+   "title": "Jocko Willink - Extreme Ownership | TEDxUniversityofNevada",
+   "authors": [
+    "Jocko Willink"
+   ],
+   "url": "https://www.youtube.com/watch?v=Qnr_VW-AuI4",
+   "edition": "Discurs TEDx (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb01)",
+   "driveRecords": [
+    "src-01-willink-extreme-ownership-tedx"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.machiavelli-the-prince",
+   "type": "text clasic",
+   "volume": 5,
+   "title": "The Prince (Il Principe)",
+   "authors": [
+    "Niccolò Machiavelli"
+   ],
+   "url": "https://www.earlymoderntexts.com/assets/pdfs/machiavelli1532.pdf",
+   "edition": "Early Modern Texts (adaptare modernă Jonathan Bennett, lansată Aug 2010)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb01)",
+   "driveRecords": [
+    "src-01-machiavelli-the-prince"
+   ],
+   "driveAccess": [
+    "integral_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Underlying historical work in public domain; Jonathan Bennett modernized English version Copyright © Jonathan Bennett (All rights reserved)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.sun-tzu-art-of-war",
+   "type": "text clasic",
+   "volume": 5,
+   "title": "The Art of War",
+   "authors": [
+    "Sun Tzu"
+   ],
+   "url": "https://classics.mit.edu/Tzu/artwar.html",
+   "edition": "Traducere Lionel Giles (The Internet Classics Archive, MIT)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb01)",
+   "driveRecords": [
+    "src-01-sun-tzu-art-of-war"
+   ],
+   "driveAccess": [
+    "integral_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Underlying translation public domain; MIT Internet Classics Archive compilation copyright notice (All rights reserved, C. Stevenson / Web Atomics)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.pfeffer-business-of-power",
+   "type": "prelegere video",
+   "volume": 5,
+   "title": "The Business of Power with Jeffrey Pfeffer",
+   "authors": [
+    "Jeffrey Pfeffer"
+   ],
+   "url": "https://www.youtube.com/watch?v=JENEsGsB08s",
+   "edition": "Interviu video (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb01)",
+   "driveRecords": [
+    "src-01-pfeffer-business-of-power"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.hobbes-leviathan",
+   "type": "text clasic",
+   "volume": 5,
+   "title": "Leviathan (Partea I și Partea a II-a)",
+   "authors": [
+    "Thomas Hobbes"
+   ],
+   "url": "https://www.earlymoderntexts.com/assets/pdfs/hobbes1651part2.pdf",
+   "edition": "Early Modern Texts (adaptare Jonathan Bennett, Copyright © 2017; lansată Aug 2007)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb01, nb02)",
+   "driveRecords": [
+    "src-01-hobbes-leviathan-part2",
+    "src-02-hobbes-leviathan-part1"
+   ],
+   "driveAccess": [
+    "integral_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Underlying historical work in public domain; Jonathan Bennett modernized English version Copyright © Jonathan Bennett (All rights reserved)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.thucydides-peloponnesian-war",
+   "type": "text clasic",
+   "volume": 5,
+   "title": "History of the Peloponnesian War",
+   "authors": [
+    "Thucydides"
+   ],
+   "url": "https://classics.mit.edu/Thucydides/pelopwar.mb.txt",
+   "edition": "The Internet Classics Archive (MIT)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb01)",
+   "driveRecords": [
+    "src-01-thucydides-peloponnesian-war"
+   ],
+   "driveAccess": [
+    "integral_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Underlying translation public domain; MIT Internet Classics Archive compilation copyright notice (All rights reserved, C. Stevenson / Web Atomics)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.gruenfeld-acting-power-short",
+   "type": "prelegere video",
+   "volume": 1,
+   "title": "Acting with Power with Deborah Gruenfeld",
+   "authors": [
+    "Deborah Gruenfeld"
+   ],
+   "url": "https://www.youtube.com/watch?v=6mLFUtv0pCo",
+   "edition": "Prelegere scurtă video (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb04)",
+   "driveRecords": [
+    "src-04-gruenfeld-acting-power-short"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.aristotle-nicomachean-ethics",
+   "type": "text clasic",
+   "volume": 1,
+   "title": "Nicomachean Ethics",
+   "authors": [
+    "Aristotle"
+   ],
+   "url": "https://classics.mit.edu/Aristotle/nicomachaen.mb.txt",
+   "edition": "The Internet Classics Archive (MIT)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb04)",
+   "driveRecords": [
+    "src-04-aristotle-nicomachean-ethics"
+   ],
+   "driveAccess": [
+    "integral_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Underlying translation public domain; MIT Internet Classics Archive compilation copyright notice (All rights reserved, C. Stevenson / Web Atomics)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.epictetus-discourses",
+   "type": "text clasic",
+   "volume": 1,
+   "title": "The Discourses",
+   "authors": [
+    "Epictetus"
+   ],
+   "url": "https://classics.mit.edu/Epictetus/discourses.mb.txt",
+   "edition": "The Internet Classics Archive (MIT)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb04)",
+   "driveRecords": [
+    "src-04-epictetus-discourses"
+   ],
+   "driveAccess": [
+    "integral_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Underlying translation public domain; MIT Internet Classics Archive compilation copyright notice (All rights reserved, C. Stevenson / Web Atomics)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.epictetus-enchiridion",
+   "type": "text clasic",
+   "volume": 1,
+   "title": "The Enchiridion (Manual)",
+   "authors": [
+    "Epictetus"
+   ],
+   "url": "https://classics.mit.edu/Epictetus/epicench.html",
+   "edition": "The Internet Classics Archive (MIT)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb04)",
+   "driveRecords": [
+    "src-04-epictetus-enchiridion"
+   ],
+   "driveAccess": [
+    "integral_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Underlying translation public domain; MIT Internet Classics Archive compilation copyright notice (All rights reserved, C. Stevenson / Web Atomics)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.marcus-aurelius-meditations",
+   "type": "text clasic",
+   "volume": 1,
+   "title": "The Meditations",
+   "authors": [
+    "Marcus Aurelius"
+   ],
+   "url": "https://classics.mit.edu/Antoninus/meditations.mb.txt",
+   "edition": "The Internet Classics Archive (MIT)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb04)",
+   "driveRecords": [
+    "src-04-marcus-aurelius-meditations"
+   ],
+   "driveAccess": [
+    "integral_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Underlying translation public domain; MIT Internet Classics Archive compilation copyright notice (All rights reserved, C. Stevenson / Web Atomics)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.openstax-psychology-2e",
+   "type": "manual universitar",
+   "volume": 1,
+   "title": "Psychology 2e (OpenStax)",
+   "authors": [
+    "Rose M. Spielman",
+    "William J. Jenkins",
+    "Marilyn D. Lovett"
+   ],
+   "url": "https://openstax.org/books/psychology-2e",
+   "edition": "2e (Apr 22, 2020)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb02, nb04)",
+   "driveRecords": [
+    "src-04-openstax-psy-10-1",
+    "src-04-openstax-psy-10-4",
+    "src-04-openstax-psy-14-1",
+    "src-04-openstax-psy-14-4",
+    "src-02-openstax-psy-12-2",
+    "src-02-openstax-psy-12-3",
+    "src-02-openstax-psy-12-4",
+    "src-02-openstax-psy-7-3"
+   ],
+   "driveAccess": [
+    "integral_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "CC BY-NC-SA 4.0 (Rice University / OpenStax)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.greene-holiday-seattle",
+   "type": "prelegere video",
+   "volume": 1,
+   "title": "Power, Stoicism, and Human Nature with Robert Greene and Ryan Holiday | Live from Seattle",
+   "authors": [
+    "Robert Greene",
+    "Ryan Holiday"
+   ],
+   "url": "https://www.youtube.com/watch?v=HSgLWVPmfqI",
+   "edition": "Conversație live video (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb04)",
+   "driveRecords": [
+    "src-04-greene-holiday-seattle"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.holiday-stoics-ai",
+   "type": "prelegere video",
+   "volume": 1,
+   "title": "You Can't Outsource Wisdom: Bestselling Author Ryan Holiday on What the Stoics Have to Say About AI",
+   "authors": [
+    "Ryan Holiday"
+   ],
+   "url": "https://www.youtube.com/watch?v=w-KmhckQkbU",
+   "edition": "Interviu video (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb04)",
+   "driveRecords": [
+    "src-04-holiday-stoics-ai"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.pfeffer-7-rules-of-power",
+   "type": "prelegere video",
+   "volume": 4,
+   "title": "7 Rules of Power: How to Master Them with Jeffrey Pfeffer",
+   "authors": [
+    "Jeffrey Pfeffer"
+   ],
+   "url": "https://www.youtube.com/watch?v=6pBOJQY87zQ",
+   "edition": "Interviu video (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb02)",
+   "driveRecords": [
+    "src-02-pfeffer-7-rules-of-power"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.schopenhauer-art-of-controversy",
+   "type": "text clasic",
+   "volume": 4,
+   "title": "The Art of Controversy (Eristische Dialektik — 38 Stratagems)",
+   "authors": [
+    "Arthur Schopenhauer"
+   ],
+   "url": "https://en.wikisource.org/wiki/The_Art_of_Controversy",
+   "edition": "Traducere în engleză (1896, Wikisource)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb02)",
+   "driveRecords": [
+    "src-02-schopenhauer-art-of-controversy"
+   ],
+   "driveAccess": [
+    "integral_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Public Domain (PD-old; original work published pre-1931); Wikisource site markup CC BY-SA 4.0",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.gruenfeld-power-influence",
+   "type": "prelegere video",
+   "volume": 4,
+   "title": "Deborah Gruenfeld: Power & Influence",
+   "authors": [
+    "Deborah Gruenfeld"
+   ],
+   "url": "https://www.youtube.com/watch?v=KdQHAeAnHmw",
+   "edition": "Prelegere video (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb02)",
+   "driveRecords": [
+    "src-02-gruenfeld-power-influence"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.plato-republic",
+   "type": "text clasic",
+   "volume": 4,
+   "title": "The Republic",
+   "authors": [
+    "Plato"
+   ],
+   "url": "https://classics.mit.edu/Plato/republic.mb.txt",
+   "edition": "The Internet Classics Archive (MIT)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb02)",
+   "driveRecords": [
+    "src-02-plato-republic"
+   ],
+   "driveAccess": [
+    "integral_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Underlying translation public domain; MIT Internet Classics Archive compilation copyright notice (All rights reserved, C. Stevenson / Web Atomics)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.cialdini-power-of-influence",
+   "type": "prelegere video",
+   "volume": 4,
+   "title": "Power of Influence and Persuasion: Robert Cialdini",
+   "authors": [
+    "Robert B. Cialdini"
+   ],
+   "url": "https://www.youtube.com/watch?v=8Cx1XHfQnjU",
+   "edition": "Interviu video (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb02)",
+   "driveRecords": [
+    "src-02-cialdini-power-of-influence"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.greene-laws-human-nature-google",
+   "type": "prelegere video",
+   "volume": 4,
+   "title": "Robert Greene | The Laws of Human Nature | Talks at Google",
+   "authors": [
+    "Robert Greene"
+   ],
+   "url": "https://www.youtube.com/watch?v=KcaVhMt71qE",
+   "edition": "Prelegere Talks at Google (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb02)",
+   "driveRecords": [
+    "src-02-greene-laws-human-nature-google"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "drive.greene-chapman-university",
+   "type": "prelegere video",
+   "volume": 4,
+   "title": "The Laws of Power and Human Nature | Robert Greene at Chapman University",
+   "authors": [
+    "Robert Greene"
+   ],
+   "url": "https://www.youtube.com/watch?v=zOksAgrwdZE",
+   "edition": "Prelegere / Q&A universitar (YouTube)",
+   "origin": "Google Drive KnowledgeBase-v2 (nb02)",
+   "driveRecords": [
+    "src-02-greene-chapman-university"
+   ],
+   "driveAccess": [
+    "transcript_indexed_semantic_retrieval"
+   ],
+   "licenseNote": "Standard YouTube License / Creator Copyright (exact creator terms not verified individually)",
+   "verification": {
+    "method": "inventar din Drive; neconsultat direct în sesiunea 2026-12-02",
+    "at": "2026-12-02"
+   },
+   "status": "inventariat din Drive, neconsultat",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  }
+ ]
+}
