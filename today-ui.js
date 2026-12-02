@@ -1,0 +1,163 @@
+// Screens of the pedagogical engine (F4): «Astăzi», per-module diagnostic, mastery and module availability.
+// All text is set through the `h` helpers (textContent only). `A` is the small API that app.js passes in.
+import { exerciseCard, simulationCard, missionCard } from './exercise-ui.js';
+import { composeSession, sessionProgress, planIsCurrent, storedPlan, KIND_LABEL, SESSION } from './session.js';
+import { diagnosticStatus, startDiagnostic, withDiagnosticAttempt, withDiagnosticFinished, diagnosticReport } from './diagnostic.js';
+import { MASTERY } from './mastery.js';
+
+const fmtDate = ms => new Date(ms).toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long' });
+const pct = x => Math.round(x * 100) + '%';
+let reveal = null, lastNotes = null;   // card being revealed; composition notes of the plan created in this page load
+
+const competencyNames = (A, ids) => (ids ?? []).map(id => A.index().competencies.get(id)?.name ?? id).join(', ');
+function entryTitle(A, e) {
+  const ix = A.index();
+  if (e.kind === 'lesson') return ix.lessons.get(e.refId)?.title ?? e.refId;
+  if (e.kind === 'card') { const own = A.raw().personalCards[e.refId]; return own ? own.front : A.catalog().cards.find(c => c.id === e.refId)?.front ?? 'Fișă'; }
+  if (e.kind === 'simulation') return ix.simulations.get(e.refId)?.title ?? e.refId;
+  if (e.kind === 'mission') return ix.missions.get(e.refId)?.title ?? e.refId;
+  const p = ix.items.get(e.refId)?.prompt ?? e.refId; return p.length > 90 ? p.slice(0, 87) + '…' : p;
+}
+
+// ---------------------------------------------------------------- Astăzi
+export function todayView(A, root) {
+  const { h } = A, E = A.engine(), goal = A.raw().goal;
+  root.append(h.heading('Astăzi', 'Sesiunea de azi', 'Compusă din activitatea ta reală: recapitulări scadente, conținut nou, aplicare.'));
+  let plan = A.raw().dailyPlan;
+  if (!planIsCurrent(plan, E.now, goal)) {
+    const s = composeSession({ state: E.S, index: A.index(), now: E.now, goal, availability: E.avail, cards: A.dueCards(), ctx: E.ctx });
+    if (s.empty) { root.append(A.empty('Nu există conținut disponibil', s.notes.join(' '), A.link('Gestionează biblioteca', 'settings'))); return; }
+    lastNotes = { createdAt: s.createdAt, notes: s.notes }; plan = storedPlan(s);
+    if (A.storeOk()) { root.append(h.card(h.el('p', '', 'Se pregătește sesiunea…'))); A.commit(st => ({ ...st, dailyPlan: plan }), 'plan zilnic').then(() => A.render()); return; }
+    root.append(h.el('p', 'notice', 'Stocarea nu este disponibilă: planul de azi nu se poate salva și nu va putea fi reluat.'));
+  }
+  const P = sessionProgress(plan, E.S, A.index(), E.now, E.ctx);
+  const reviews = plan.entries.filter(e => e.kind === 'review' || e.kind === 'card').length;
+  const head = h.card(h.el('span', 'eyebrow', 'SESIUNEA DE AZI · ' + goal + ' MINUTE ALESE'),
+    h.el('p', '', `Progres: ${P.done} din ${P.total} activități · aproximativ ${P.summary.minutesDone} din ${P.summary.minutesTotal} minute estimate.`),
+    A.progressBar(P.total ? P.done / P.total * 100 : 0),
+    h.el('small', '', `Recapitulări scadente incluse: ${reviews} (maximum ${SESSION.reviewCap} pe zi). Timpul estimat este orientativ și diferă de cronometrul de concentrare.`));
+  head.classList.add('today-head'); root.append(head);
+  const notes = lastNotes?.createdAt === plan.createdAt ? lastNotes.notes : (P.summary.minutesTotal < goal * SESSION.shortRatio ? [`Sesiunea durează aproximativ ${Math.round(P.summary.minutesTotal)} din ${goal} minute: azi nu există mai mult conținut potrivit (recapitulări scadente, elemente noi în limita zilnică, module deblocate). Nu adăugăm activități fără valoare.`] : []);
+  for (const n of notes) root.append(h.el('p', 'notice', n));
+  if (P.unavailable) root.append(h.el('p', 'notice', `${P.unavailable} activități din plan nu mai există în biblioteca activă și au fost sărite.`));
+
+  if (P.finished) root.append(summaryCard(A, P));
+  else root.append(nextCard(A, P.next, plan));
+
+  const list = h.card(h.el('h2', '', 'Planul de azi'));
+  for (const e of P.entries) list.append(h.el('p', 'plan-row' + (e.done ? ' done' : ''), (e.done ? '✓ ' : e.available ? '○ ' : '– ') + KIND_LABEL[e.kind] + ': ' + entryTitle(A, e) + ' · ~' + e.minutes + ' min'));
+  list.append(h.box('actions', h.btn('Recompune sesiunea', async () => { if (await A.commit(st => ({ ...st, dailyPlan: null }), 'plan zilnic')) A.render(); }, 'secondary')),
+    h.el('small', '', 'Recompune după ce imporți conținut nou. Răspunsurile date rămân salvate; nimic nu se numără de două ori.'));
+  root.append(list, diagnosticsCard(A, E), modulesCard(A, E));
+}
+
+function nextCard(A, e, plan) {
+  const { h } = A, ix = A.index(), item = ix.items.get(e.refId);
+  const c = h.card(h.el('span', 'eyebrow', 'URMEAZĂ · ' + KIND_LABEL[e.kind].toUpperCase()), h.el('h2', '', entryTitle(A, e)), h.el('p', '', 'De ce: ' + e.reason));
+  c.classList.add('today-next');
+  if (item) c.append(h.el('small', '', 'Competență exersată: ' + (competencyNames(A, item.competencyIds) || '—') + ' · timp estimat ~' + e.minutes + ' min'));
+  else c.append(h.el('small', '', 'Timp estimat ~' + e.minutes + ' min'));
+  const go = () => A.render();
+  if (item) {
+    const l = e.lessonId ? ix.lessons.get(e.lessonId) : null;
+    c.append(exerciseCard(h, A.exCtx({ continueLabel: 'Continuă sesiunea', onContinue: go }), item, l ? { id: l.id, rev: l.rev, packId: l.packId } : null));
+    if (l && /recitește/.test(e.reason)) c.append(A.link('Recitește lecția', 'lesson/' + l.id));
+  } else if (e.kind === 'lesson') {
+    c.append(h.el('p', '', 'Citește lecția, încearcă exercițiile ei și marchează-o ca parcursă; apoi revino aici.'), A.link('Deschide lecția', 'lesson/' + e.refId, ''));
+  } else if (e.kind === 'card') {
+    const own = A.raw().personalCards[e.refId], cat = A.catalog().cards.find(x => x.id === e.refId), front = own?.front ?? cat?.front, back = own?.back ?? cat?.back;
+    if (reveal === e.refId) {
+      c.append(h.el('p', 'lesson-text', back ?? ''), h.box('actions', ...[['again', 'Repetă'], ['good', 'Bine'], ['easy', 'Ușor']].map(([r, n]) => h.btn(n, async () => { if (await A.rateCard(e.refId, own ? 'personal' : 'catalog', r)) { reveal = null; go(); } }, 'secondary'))));
+    } else c.append(h.el('p', '', front ?? ''), h.btn('Arată răspunsul', () => { reveal = e.refId; go(); }));
+  } else if (e.kind === 'simulation') { const s = ix.simulations.get(e.refId); if (s) c.append(simulationCard(h, A.exCtx(), s)); }
+  else if (e.kind === 'mission') { const m = ix.missions.get(e.refId); if (m) c.append(missionCard(h, A.exCtx(), m)); }
+  return c;
+}
+
+function summaryCard(A, P) {
+  const { h } = A, s = P.summary;
+  const c = h.card(h.el('span', 'eyebrow', 'SESIUNE ÎNCHEIATĂ'), h.el('h2', '', 'Ai terminat planul de azi.'),
+    h.el('p', '', `Activități: ${P.done} · răspunsuri corecte (evaluate automat): ${s.correct} · de revizuit: ${s.incorrect} · autoevaluări: ${s.selfAssessed}.`),
+    h.el('p', '', P.nextDue ? 'Următoarea recapitulare programată: ' + fmtDate(P.nextDue) + '.' : 'Nu există recapitulări programate încă.'),
+    h.el('small', '', 'Progresul pe competențe se vede în ecranul Progres; stăpânirea cere dovezi repetate în zile diferite, nu doar sesiunea de azi.'),
+    A.link('Vezi progresul pe competențe', 'progress'));
+  c.classList.add('today-summary'); return c;
+}
+
+function diagnosticsCard(A, E) {
+  const { h } = A, c = h.card(h.el('h2', '', 'Diagnostic pe module'));
+  let n = 0;
+  for (const m of A.index().modules.values()) {
+    const st = diagnosticStatus(E.S, A.index(), m); if (!st.available) continue; n++;
+    const label = st.finished ? 'Raport disponibil' : st.record ? `În desfășurare (${st.answered.size} din ${st.record.itemIds.length})` : `${st.items.length} întrebări, fără feedback până la final`;
+    c.append(h.box('actions', h.el('span', '', m.title + ' — ' + label), A.link(st.finished ? 'Vezi raportul' : st.record ? 'Continuă diagnosticul' : 'Începe diagnosticul', 'diagnostic/' + m.id)));
+  }
+  if (!n) c.append(h.el('p', '', 'Modulele instalate nu au itemi de diagnostic validați.'));
+  return c;
+}
+
+export function modulesCard(A, E) {
+  const { h } = A, c = h.card(h.el('h2', '', 'Module'), h.el('small', '', 'Un modul se deblochează când competențele prealabile sunt stăpânite (dovezi din încercări, nu lecții citite).'));
+  if (!A.index().modules.size) c.append(h.el('p', '', 'Nu există module instalate.'));
+  for (const m of A.index().modules.values()) { const av = E.avail.get(m.id); c.append(h.el('p', av.available ? '' : 'notice', (av.available ? '🔓 ' : '🔒 ') + m.title + ': ' + av.explanation)); }
+  return c;
+}
+
+// ---------------------------------------------------------------- diagnostic
+export function diagnosticView(A, root, moduleId) {
+  const { h } = A, ix = A.index(), m = ix.modules.get(moduleId);
+  if (!m) { root.append(A.empty('Modul indisponibil', 'Modulul nu există în biblioteca activă.', A.link('Astăzi', 'today'))); return; }
+  root.append(h.heading('Diagnostic', m.title, 'Răspunzi fără să vezi dacă ai greșit; rezultatele apar la final.'), A.link('Înapoi la Astăzi', 'today'));
+  const E = A.engine(), st = diagnosticStatus(E.S, ix, m);
+  if (!st.available) { root.append(A.empty('Fără diagnostic', 'Modulul nu are itemi de diagnostic validați. Nu inventăm întrebări.')); return; }
+  const begin = async () => { const rec = startDiagnostic(m, st.items, Date.now()); if (await A.commit(s => ({ ...s, diagnostics: [...s.diagnostics, rec] }), 'diagnostic')) A.render(); };
+  if (!st.record) {
+    root.append(h.card(h.el('p', '', `${st.items.length} întrebări evaluate automat. Nu primești feedback până la final.`),
+      h.el('p', '', 'Diagnosticul nu deblochează module și nu sare peste lecții; recomandă lecții de recuperare. Răspunsurile se păstrează și contează ca dovezi cu pondere mică.'),
+      ...(st.outdated ? [h.el('small', '', 'Există un diagnostic al unei revizii anterioare a modulului; nu se mai folosește pentru revizia curentă.')] : []), h.btn('Începe diagnosticul', begin)));
+    return;
+  }
+  const rec = st.record;
+  if (!st.finished) {
+    root.append(h.card(h.el('p', '', `Răspunsuri înregistrate: ${st.answered.size} din ${rec.itemIds.length}. Poți întrerupe oricând; reiei de aici.`), A.progressBar(st.answered.size / rec.itemIds.length * 100)));
+    const nextId = st.pending[0], item = nextId ? ix.items.get(nextId) : null;
+    if (item) {
+      const ctx = A.exCtx({ blind: true, continueLabel: 'Următoarea întrebare', onContinue: () => A.render(), recordAttempt: a => A.commit(s => withDiagnosticAttempt(s, rec.id, a), 'diagnostic') });
+      root.append(exerciseCard(h, ctx, item, null));
+    } else root.append(h.card(h.el('p', '', 'Ai răspuns la toate întrebările disponibile.'), h.btn('Finalizează și vezi raportul', async () => { if (await A.commit(s => withDiagnosticFinished(s, rec.id, Date.now()), 'diagnostic')) A.render(); })));
+    return;
+  }
+  const r = diagnosticReport(E.S, ix, m, rec), c = h.card(h.el('h2', '', 'Raportul diagnosticului'), h.el('p', '', `Răspunsuri corecte: ${r.correct} din ${r.answered}.`));
+  c.classList.add('diagnostic-report');
+  for (const x of r.competencies) {
+    c.append(h.el('p', '', x.name + ': ' + (x.sufficient ? `${x.correct} din ${x.answered} corecte (${pct(x.ratio)})` : `dovezi insuficiente (${x.answered} întrebări; minimum 2)`)));
+    if (x.recommended.length) c.append(h.box('actions', h.el('small', '', 'Lecții de recuperare:'), ...x.recommended.map(l => A.link(l.title, 'lesson/' + l.id))));
+  }
+  for (const n of r.notes) c.append(h.el('small', '', n));
+  c.append(h.btn('Reia diagnosticul', begin, 'secondary'));
+  root.append(c);
+}
+
+// ---------------------------------------------------------------- progres pe competențe
+export function masteryCard(A) {
+  const { h } = A, E = A.engine(), c = h.card(h.el('h2', '', 'Stăpânirea competențelor'),
+    h.el('small', '', `Reguli operaționale (euristici de calibrat, nu constante științifice): minimum ${MASTERY.minValid} încercări valide evaluate automat, ${MASTERY.minRetention} dovezi de retenție (la ≥ 1 zi), ${MASTERY.minTransfer} de transfer și media ponderată ≥ pragul modulului. Autoevaluările contează cel mult 25% și separat.`));
+  c.classList.add('mastery');
+  if (!E.mastery.size) c.append(h.el('p', '', 'Nu există competențe în biblioteca instalată.'));
+  for (const [cid, r] of E.mastery) {
+    const k = r.counts, parts = [`${k.valid} încercări valide`, `retenție ${k.retention}/${MASTERY.minRetention}`, `transfer ${k.transfer}/${MASTERY.minTransfer}`];
+    if (r.mean !== null) parts.push(`medie ponderată ${pct(r.mean)} (prag ${pct(r.threshold)})`);
+    if (k.selfAssessed) parts.push(`autoevaluări ${k.selfAssessed} (contribuție ${pct(r.selfShare)}, maximum 25%)`);
+    c.append(h.box('competency-row', h.el('strong', '', (A.index().competencies.get(cid)?.name ?? cid) + ' — ' + r.label), h.el('small', '', parts.join(' · ')), ...(r.reasons.length ? [h.el('small', '', 'Lipsește: ' + r.reasons.join('; ') + '.')] : [])));
+  }
+  return c;
+}
+
+export function todayTeaser(A) {
+  const { h } = A, plan = A.raw().dailyPlan, E = A.engine();
+  let text = 'Deschide sesiunea de azi: recapitulări scadente, conținut nou și aplicare.';
+  if (planIsCurrent(plan, E.now, A.raw().goal)) { const P = sessionProgress(plan, E.S, A.index(), E.now, E.ctx); text = P.finished ? 'Planul de azi este încheiat.' : `Ai parcurs ${P.done} din ${P.total} activități azi.`; }
+  const c = h.card(h.el('span', 'eyebrow', 'ASTĂZI'), h.el('h2', '', 'Sesiunea zilnică'), h.el('p', '', text), A.link('Deschide Astăzi', 'today', ''));
+  c.classList.add('today-teaser'); return c;
+}

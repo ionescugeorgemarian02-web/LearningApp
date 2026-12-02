@@ -10,6 +10,7 @@ const { chromium, devices } = require('playwright');
 const { startServer } = require('./server.cjs');
 
 const REPO = path.resolve(__dirname, '..', '..');
+const CUR_CACHE = 'learningapp-shell-' + /CACHE=PREFIX\+'(v\d+)'/.exec(fs.readFileSync(path.join(REPO, 'sw.js'), 'utf8'))[1];   // current shell cache name
 const OLD_REV = process.env.OLD_REV || 'addf5ee'; // last commit before Phase 2 (merge of PR #11)
 const PROGRESS_DB = 'learningapp.progress.v1';
 const LEGACY_KEY = 'learningapp.state.v1';
@@ -253,9 +254,9 @@ async function backupModule() { return import(pathToFileURL(path.join(REPO, 'bac
     await p2.waitForTimeout(1500); await p2.close(); await new Promise(r => setTimeout(r, 2500));
 
     const p3 = await open(ctx, origin); let keys = [];
-    for (let i = 0; i < 20; i++) { keys = await p3.evaluate(() => caches.keys()); if (keys.includes('learningapp-shell-v5') && !keys.includes('learningapp-shell-v2')) break; await p3.waitForTimeout(500); }
-    assert(keys.includes('learningapp-shell-v5') && !keys.includes('learningapp-shell-v2'), 'noul Service Worker nu s-a activat: ' + keys);
-    const cached = await p3.evaluate(async () => (await (await caches.open('learningapp-shell-v5')).keys()).map(r => new URL(r.url).pathname));
+    for (let i = 0; i < 20; i++) { keys = await p3.evaluate(() => caches.keys()); if (keys.includes(CUR_CACHE) && !keys.includes('learningapp-shell-v2')) break; await p3.waitForTimeout(500); }
+    assert(keys.includes(CUR_CACHE) && !keys.includes('learningapp-shell-v2'), 'noul Service Worker nu s-a activat: ' + keys);
+    const cached = await p3.evaluate(async c => (await (await caches.open(c)).keys()).map(r => new URL(r.url).pathname), CUR_CACHE);
     for (const f of ['/store.js', '/backup.js', '/idb.js', '/safety-ui.js', '/app.js']) assert(cached.includes(f), 'lipsește din cache: ' + f);
     await p3.reload(); await p3.waitForTimeout(600);
     await ctx.setOffline(true); await p3.reload(); await p3.waitForFunction(() => document.querySelector('main h1'), null, { timeout: 15000 });

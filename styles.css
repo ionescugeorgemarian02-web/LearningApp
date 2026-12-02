@@ -22,3 +22,6 @@ body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}button,inpu
 .exercise textarea,.mission textarea{width:100%}
 .exemplar{padding:.6rem;border-left:3px solid var(--line,#3a4256);margin:.5rem 0}
 .sim-vars{font-weight:600}
+
+/* F4: Astăzi, diagnostic, stăpânire */
+.plan-row{color:var(--ink);overflow-wrap:anywhere}.plan-row.done{color:var(--muted)}.locked-lesson{color:var(--muted);padding:6px 0;overflow-wrap:anywhere}.competency-row{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--line)}.competency-row small{overflow-wrap:anywhere}.today-next .exercise{border:0;padding:0;background:transparent}.today-head p,.today-next p{overflow-wrap:anywhere}

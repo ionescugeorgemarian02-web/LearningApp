@@ -1,5 +1,6 @@
 // Screens for exercises, simulations, missions and self-assessment. Text is always set with textContent (via the `h` helpers).
 // ctx: { state(), index, recordAttempt(attempt), saveRun(run), saveMission(row), now() }
+// ctx.blind (diagnostic mode): the answer is recorded but no correctness, score or explanation is shown until the report.
 import { gradeItem, selfAssess, responseProblem, buildAttempt, shuffledIndices, clozeParts, isOpen, startRun, choose, resumable, nodeOf } from './exercises.js';
 import { dayKey } from './core.js';
 
@@ -22,12 +23,18 @@ export function exerciseCard(h, ctx, item, lesson) {
   const lock = () => { locked = true; for (const i of inputs) i.disabled = true; if (checkButton) checkButton.disabled = true; };
 
   async function record(graded, response) {
-    const a = buildAttempt({ item, lesson, response, graded, now: ctx.now(), durationSec: Math.min(86400, Math.round((ctx.now() - started) / 1000)) });
+    const a = buildAttempt({ item, lesson, packId: lesson?.packId ?? item.packId ?? null, response, graded, now: ctx.now(), durationSec: Math.min(86400, Math.round((ctx.now() - started) / 1000)) });
     return ctx.recordAttempt(a);
   }
   const retry = () => h.btn('Încearcă din nou', () => ctx.rerender(), 'secondary');
+  const blindNote = h.box('feedback'); blindNote.setAttribute('aria-live', 'polite');
   async function finishAttempt(graded, response) {
-    if (!(await record(graded, response))) { h.notify('Încercarea nu a putut fi salvată.'); feedback.append(retry()); return; }
+    if (!(await record(graded, response))) { h.notify('Încercarea nu a putut fi salvată.'); (ctx.blind ? blindNote : feedback).append(retry()); return; }
+    if (ctx.blind) {
+      blindNote.append(h.el('p', 'notice', 'Răspuns înregistrat. Rezultatele apar în raportul de la final.'));
+      if (typeof ctx.onContinue === 'function') blindNote.append(h.btn(ctx.continueLabel || 'Următoarea întrebare', () => ctx.onContinue(item.id), 'secondary'));
+      return;
+    }
     feedback.append(retry());
     if (typeof ctx.onContinue === 'function') feedback.append(h.btn(ctx.continueLabel || 'Următorul exercițiu', () => ctx.onContinue(item.id), 'secondary'));
   }
@@ -127,6 +134,7 @@ export function exerciseCard(h, ctx, item, lesson) {
   root.append(h.el('small', 'exercise-meta', meta), item.type === 'cloze' ? h.el('h3', '', 'Completează golurile') : h.el('h3', '', item.prompt), body);
   if (check) { checkButton = h.btn('Verifică', check); root.append(checkButton); }
   root.append(feedback);
+  if (ctx.blind) { feedback.hidden = true; root.append(blindNote); }
   return root;
 }
 

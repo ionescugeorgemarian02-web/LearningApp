@@ -9,6 +9,7 @@ const { chromium, devices } = require('playwright');
 const { startServer } = require('./server.cjs');
 
 const REPO = path.resolve(__dirname, '..', '..');
+const CUR_CACHE = 'learningapp-shell-' + /CACHE=PREFIX\+'(v\d+)'/.exec(fs.readFileSync(path.join(REPO, 'sw.js'), 'utf8'))[1];   // current shell cache name
 const F2_REV = process.env.F2_REV || '7cea3ef';        // tip of the F2 branch (cache v3), the version this build replaces
 const PROGRESS_DB = 'learningapp.progress.v1', LIBRARY_DB = 'learningapp.library.v1';
 const results = []; let browser, server, TMP;
@@ -180,7 +181,7 @@ const settingsText = async page => { await go(page, 'settings'); return mainText
   await test('offline complet: pachetul se validează și se importă fără rețea; aplicația repornește offline cu biblioteca', async () => {
     const ctx = await newContext(); let page = await open(ctx, server.url);
     await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await page.waitForTimeout(1000);
-    const cached = await page.evaluate(async () => (await (await caches.open('learningapp-shell-v5')).keys()).map(r => new URL(r.url).pathname));
+    const cached = await page.evaluate(async c => (await (await caches.open(c)).keys()).map(r => new URL(r.url).pathname), CUR_CACHE);
     for (const f of ['/library.js', '/catalog-view.js', '/progress-alias.js', '/published.js', '/full-backup.js', '/tools/content/contract.mjs', '/tools/content/integrity.mjs']) assert(cached.includes(f), 'lipsește din cache: ' + f);
     await ctx.setOffline(true);
     await page.reload(); await page.waitForFunction(() => document.querySelector('main h1'), null, { timeout: 15000 });
@@ -238,11 +239,11 @@ const settingsText = async page => { await go(page, 'settings'); return mainText
     const f2Env = (await idbDump(p1)).state.current; await p1.close(); await srv.close();
     srv = await startServer(REPO, port);
     const p2 = await open(ctx, origin); await go(p2, 'journal'); assert((await mainText(p2)).includes('REFLECTIE-F2'), 'progresul F2 lipsește');
-    { const now = (await idbDump(p2)).state.current.data; assert(now.version === 2, 'migrarea la v2 lipsește'); for (const k of ['theme', 'goal', 'journal', 'sessions', 'completed', 'reviews']) assert(JSON.stringify(now[k]) === JSON.stringify(f2Env.data[k]), 'progresul F2 modificat de actualizare: ' + k); }
+    { const now = (await idbDump(p2)).state.current.data; assert(now.version === 3, 'migrarea la versiunea curentă lipsește'); for (const k of ['theme', 'goal', 'journal', 'sessions', 'completed', 'reviews']) assert(JSON.stringify(now[k]) === JSON.stringify(f2Env.data[k]), 'progresul F2 modificat de actualizare: ' + k); }
     await p2.waitForTimeout(1500); await p2.close(); await new Promise(r => setTimeout(r, 2500));
     const p3 = await open(ctx, origin); let keys = [];
-    for (let i = 0; i < 20; i++) { keys = await p3.evaluate(() => caches.keys()); if (keys.includes('learningapp-shell-v5') && !keys.includes('learningapp-shell-v3')) break; await p3.waitForTimeout(500); }
-    assert(keys.includes('learningapp-shell-v5') && !keys.includes('learningapp-shell-v3'), 'noul SW nu este activ: ' + keys);
+    for (let i = 0; i < 20; i++) { keys = await p3.evaluate(() => caches.keys()); if (keys.includes(CUR_CACHE) && !keys.includes('learningapp-shell-v3')) break; await p3.waitForTimeout(500); }
+    assert(keys.includes(CUR_CACHE) && !keys.includes('learningapp-shell-v3'), 'noul SW nu este activ: ' + keys);
     await p3.reload(); await p3.waitForTimeout(600); await ctx.setOffline(true); await p3.reload(); await p3.waitForFunction(() => document.querySelector('main h1'), null, { timeout: 15000 });
     await importFile(p3, file('p1.json', P1)); assert(/Import reușit/.test(await mainText(p3)), 'import offline după actualizare: ' + (await mainText(p3)).slice(0, 300));
     await go(p3, 'journal'); assert((await mainText(p3)).includes('REFLECTIE-F2'), 'progresul F2 lipsește offline');

@@ -9,6 +9,7 @@ const { chromium, devices } = require('playwright');
 const { startServer } = require('./server.cjs');
 
 const REPO = path.resolve(__dirname, '..', '..');
+const CUR_CACHE = 'learningapp-shell-' + /CACHE=PREFIX\+'(v\d+)'/.exec(fs.readFileSync(path.join(REPO, 'sw.js'), 'utf8'))[1];   // current shell cache name
 const F2_REV = process.env.F2_REV || '7cea3ef';        // tip of the F2 branch (cache v3), the version this build replaces
 const PROGRESS_DB = 'learningapp.progress.v1', LIBRARY_DB = 'learningapp.library.v1';
 const results = []; let browser, server, TMP;
@@ -233,10 +234,10 @@ const fbText = (page, id) => ex(page, id).locator('.feedback').innerText();
     await go(p1, 'journal'); await p1.fill('#journal-input', 'REFLECTIE-F2'); await p1.click('button:has-text("Salvează reflecția")'); await p1.waitForTimeout(500);
     const env1 = (await idbDump(p1)).state.current; assert(env1.data.version === 1, 'F2 trebuia să scrie v1'); await p1.close(); await srv.close();
     srv = await startServer(REPO, port); const p2 = await open(ctx, origin);
-    const dump = await idbDump(p2), cur = dump.state.current; assert(cur.data.version === 2 && cur.data.journal[0].text === 'REFLECTIE-F2' && cur.data.attempts.length === 0, 'migrare: ' + JSON.stringify(cur.data).slice(0, 200));
+    const dump = await idbDump(p2), cur = dump.state.current; assert(cur.data.version === 3 && cur.data.journal[0].text === 'REFLECTIE-F2' && cur.data.attempts.length === 0, 'migrare: ' + JSON.stringify(cur.data).slice(0, 200));
     const snapKey = Object.keys(dump.snapshots).find(k => k.includes('pre-migration')); assert(snapKey && dump.snapshots[snapKey].env.data.version === 1 && JSON.stringify(dump.snapshots[snapKey].env.data.journal) === JSON.stringify(env1.data.journal), 'copia pre-migration lipsește sau diferă');
     await p2.waitForTimeout(1500); await p2.close(); await new Promise(r => setTimeout(r, 2500)); const p3 = await open(ctx, origin);
-    for (let i = 0; i < 20; i++) { const k = await p3.evaluate(() => caches.keys()); if (k.includes('learningapp-shell-v5') && !k.includes('learningapp-shell-v3')) break; await p3.waitForTimeout(500); }
+    for (let i = 0; i < 20; i++) { const k = await p3.evaluate(() => caches.keys()); if (k.includes(CUR_CACHE) && !k.includes('learningapp-shell-v3')) break; await p3.waitForTimeout(500); }
     await p3.reload(); await p3.waitForTimeout(600); await ctx.setOffline(true); await p3.reload(); await p3.waitForFunction(() => document.querySelector('main h1'), null, { timeout: 15000 });
     await importFile(p3, file('all.json', ALL)); assert(/Import reușit/.test(await mainText(p3)), 'import offline'); await go(p3, 'lesson/les.test-lesson');
     await ex(p3, 'itm.test-single').locator('label:has-text("Varianta A")').click(); await verify(p3, 'itm.test-single'); assert((await attemptsOf(p3)).length === 1, 'încercarea offline nu s-a salvat');
@@ -259,7 +260,7 @@ const fbText = (page, id) => ex(page, id).locator('.feedback').innerText();
     const v1 = { version: 1, theme: 'obsidian', goal: 20, journal: [], sessions: [], completed: [{ id: 'les.test-lesson', at: '2026-12-01T10:00:00.000Z' }], reviews: [] };
     const f2 = JSON.stringify({ format: 'learningapp.backup', backupVersion: 1, app: 'LearningApp', createdAt: '2026-12-01T10:00:00.000Z', contents: 'progress', summary: {}, checksum: await B.checksumOf(v1), data: v1 });
     const c = await newContext(), pc = await open(c, server.url); await go(pc, 'settings'); await pc.locator('input[aria-label="Restaurează dintr-un backup"]').setInputFiles(file('f2.json', f2)); await pc.waitForTimeout(1200);
-    const r = await progressOf(pc); assert(r.version === 2 && r.goal === 20 && r.completed.length === 1 && r.attempts.length === 0, 'backup F2: ' + JSON.stringify(r).slice(0, 200));
+    const r = await progressOf(pc); assert(r.version === 3 && r.goal === 20 && r.completed.length === 1 && r.attempts.length === 0, 'backup F2: ' + JSON.stringify(r).slice(0, 200));
     for (const p of [pa, pb, pc]) assert(p.errors.length === 0, 'erori: ' + p.errors); await a.close(); await b.close(); await c.close();
   });
 

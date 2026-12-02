@@ -49,3 +49,23 @@ export function packAllTypes() {
   add('itm.test-open', 'transfer', { type: 'open-response', prompt: 'Descrie cum ai aplica ideea.', rubricId: 'rub.test-rubric', exemplars: structuredClone(p.items[1].exemplars) });
   return approveAll(p);
 }
+
+// F4: a pack for the pedagogical engine — the all-types lesson, two diagnostic items for the first module, and a second
+// module that REQUIRES the first one (prerequisite), with its own competency and lesson. Synthetic content only.
+export function packEngine() {
+  const p = packAllTypes(); p.pack.version = '1.0.0';
+  const base = p.items.find(i => i.id === 'itm.test-single');
+  const single = (id, purpose, competencyIds, prompt) => ({ ...structuredClone(base), id, purpose, prompt, competencyIds, provenance: { createdBy: 'ai' },
+    options: [{ id: 'a', text: 'Răspunsul corect', correct: true, feedback: 'Explicație corectă.' }, { id: 'b', text: 'Răspunsul greșit', correct: false, feedback: 'Explicație greșit.' }] });
+  p.items.push(single('itm.diag-1', 'diagnostic', ['cmp.test-competency'], 'Întrebare de diagnostic unu?'), single('itm.diag-2', 'diagnostic', ['cmp.test-competency'], 'Întrebare de diagnostic doi?'));
+  p.modules[0].diagnosticItemIds = ['itm.diag-1', 'itm.diag-2'];
+  p.items.push(single('itm.tr-1', 'transfer', ['cmp.test-competency'], 'Aplică ideea într-o situație nouă?')); p.lessons[0].itemIds.push('itm.tr-1');   // auto-graded transfer evidence
+  const comp = structuredClone(p.competencies[0]); comp.id = 'cmp.test-advanced'; comp.name = 'Competență avansată de test'; comp.provenance = { createdBy: 'ai' }; p.competencies.push(comp);
+  p.items.push(single('itm.adv-1', 'practice', ['cmp.test-advanced'], 'Întrebare avansată unu?'), single('itm.adv-2', 'transfer', ['cmp.test-advanced'], 'Întrebare avansată de transfer?'));
+  const les = structuredClone(p.lessons[0]); Object.assign(les, { id: 'les.test-advanced', title: 'Lecție avansată de test', moduleId: 'mod.test-advanced', itemIds: ['itm.adv-1', 'itm.adv-2'], cardIds: [], simulationIds: [], provenance: { createdBy: 'ai' } }); delete les.missionId;
+  p.lessons.push(les);
+  const mod = structuredClone(p.modules[0]); Object.assign(mod, { id: 'mod.test-advanced', title: 'Modul avansat de test', competencyIds: ['cmp.test-advanced'], prerequisiteIds: ['mod.test-module'], lessonIds: ['les.test-advanced'], diagnosticItemIds: [], provenance: { createdBy: 'ai' } });
+  p.modules.push(mod);
+  for (const t of p.tracks) if (t.moduleIds.includes('mod.test-module')) t.moduleIds.push('mod.test-advanced');
+  return approveAll(p);
+}
