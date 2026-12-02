@@ -7,8 +7,8 @@ Principiu: **orice verificare care poate fi deterministă se face prin cod**, nu
 | Comandă | Ce verifică | Stare la 2026-12-02 |
 |---|---|---|
 | `npm run check` | Sintaxa JS a shell-ului | trecut |
-| `npm test` | `core` (6) + `contract` (30) + `contract-integrity` (79) + `backup` (14) + `store` (41) + `catalog-store` (5) + `library` (32) + `published` (12) + `full-backup` (9) + `import-security` (10) + `state-v2` (11) + `exercises` (12) + `pedagogy` (12) | 273/273 trecute |
-| `npm run test:e2e` | Chromium real: regresia D1 (3 verificări) + 14 scenarii F2 + 10 scenarii F3B + 8 scenarii F3C (toate cele 8 tipuri de exerciții în browser, parcurgere vs. promovare, simulare întreruptă și reluată, actualizare de catalog, misiuni/notițe/plan/fișe, date `gh-pages`, migrare 1→2 de la F2 și offline, backup complet cu încercări) | 35 trecute |
+| `npm test` | `core` (6) + `contract` (30) + `contract-integrity` (79) + `backup` (14) + `store` (41) + `catalog-store` (5) + `library` (32) + `published` (12) + `full-backup` (9) + `import-security` (10) + `state-v2` (11) + `exercises` (12) + `pedagogy` (12) + `state-v3` (8) + `scheduler` (12) + `mastery` (18, inclusiv deblocarea) + `session` (12) + `diagnostic` (5) | 328/328 trecute |
+| `npm run test:e2e` | Chromium real: regresia D1 (3 verificări) + 14 scenarii F2 + 10 scenarii F3B + 7 scenarii F4 (Astăzi cu bibliotecă goală, sesiune generată, încercare salvată și continuare, întrerupere și reluare, diagnostic fără feedback, deblocarea unui modul, offline) + 9 scenarii F3C (toate cele 8 tipuri de exerciții în browser, parcurgere vs. promovare, simulare întreruptă și reluată, actualizare de catalog, misiuni/notițe/plan/fișe, date `gh-pages`, migrare 1→2 de la F2 și offline, backup complet cu încercări) | 35 trecute |
 | `python3 -I -m unittest discover -s tests -p 'test_*.py'` | auditul bazei vechi (6) + `ro_lint` (6) + `doi_check` (11) | 23/23 trecute |
 | `node tools/content/validate.mjs <pack>` | validarea unui pachet de conținut | folosit pe fixture |
 | `tools/package-skills.sh <out> <skill-creator-dir>` | împachetarea skillurilor | 7 arhive create |

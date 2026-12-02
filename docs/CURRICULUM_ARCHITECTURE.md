@@ -119,6 +119,82 @@ Misiunea are criterii observabile și limite etice. Raportarea este autodeclarat
 
 Jurnalul are întrebări ghidate (ce am încercat, ce s-a întâmplat, ce aș schimba) și nu produce niciun scor psihologic.
 
+### 4.8 Reguli efective implementate în F4 (diferențe față de §4.1–§4.4)
+
+Toate valorile de mai jos sunt **reguli operaționale euristice**, nu constante științifice. Sunt alese conservator și trebuie calibrate pe date reale. Codul sursă: `scheduler.js`, `mastery.js`, `session.js`, `diagnostic.js`.
+
+**Ce este dovadă și ce nu.**
+- Dovadă: o încercare înregistrată la revizia curentă a itemului (și a lecției, dacă a fost dată în lecție), evaluată automat.
+- Nu sunt dovezi de stăpânire:
+  - timpul petrecut în aplicație (cronometrul de concentrare);
+  - lecțiile citite sau bifate;
+  - o lecție promovată;
+  - autoevaluările (acestea se afișează separat).
+
+**Repetiția spațiată (`scheduler.js`).**
+- Programul nu se stochează: se recalculează deterministic din încercări. Astfel nu poate rămâne niciodată învechit după o actualizare de catalog sau după o restaurare.
+- Ease implicit 2,3, minimum 1,3.
+- Prima reușită dă un interval de 1 zi.
+- Un răspuns corect dă `max(1, round(interval × ease))`.
+- Un răspuns greșit dă 1 zi, ease − 0,2 și se numără ca eșec. De la 4 eșecuri, itemul este semnalat pentru reînvățare prin lecție.
+- Plafonul intervalului este de 180 de zile.
+- Un răspuns corect dat **înainte de scadență** nu crește intervalul, deci repetarea aceluiași item de mai multe ori într-o zi nu aduce nimic. Un răspuns greșit dat înainte de scadență se numără ca eșec.
+- Autoevaluarea (`rewrite`, `open-response`) nu este răspuns corect:
+  - de la scorul 0,5 în sus, intervalul crește lent: `max(interval + 1, round(interval × 1,2))`;
+  - sub 0,5, se numără ca eșec.
+- Recapitulările zilnice au plafonul 20, cele mai vechi întâi. Restul se amână pe zilele următoare.
+- Ordinea alternează competențele: nu apar două recapitulări consecutive din aceeași competență, dacă există alternativă.
+- Itemii cu scop `diagnostic` nu intră în recapitulare, ca să nu își piardă valoarea de diagnostic.
+- **Încrederea declarată nu se folosește:** interfața nu o colectează încă, iar aplicația nu inventează o valoare. Bonusul „ease + 0,05 la încredere mare” rămâne neimplementat până la o modificare de interfață testată.
+
+**Stăpânirea (`mastery.js`).**
+- Ponderi:
+  - diagnostic: 1;
+  - item de transfer: 2;
+  - recuperare la ≥ 24 h după prima încercare la aceeași revizie: 1,5;
+  - recuperare în aceeași zi: 0,5.
+- Recența: ponderea se înjumătățește la 30 de zile.
+- **Regula anti-umflare:** pe item și pe zi contează doar prima încercare; pe item se păstrează cel mult ultimele 3 zile numărate. Același item repetat de 50 de ori dă cel mult 3 dovezi.
+- „Stăpânit” cere toate condițiile de mai jos:
+  - ≥ 6 încercări valide evaluate automat;
+  - ≥ 2 dovezi de retenție (corecte, întârziate, nu de diagnostic);
+  - ≥ 1 dovadă de transfer (item de transfer evaluat automat, corect);
+  - media ponderată ≥ pragul cel mai strict dintre modulele care predau competența (implicit 0,8).
+- Autoevaluările contează cel mult 25% din media ponderată și nu se numără niciodată la încercări valide, la retenție sau la transfer.
+- „Consolidat” înseamnă stăpânire plus o dovadă nouă de retenție sau transfer, corectă, la ≥ 14 zile după momentul în care stăpânirea a fost atinsă prima dată.
+- Stări afișate: „Dovezi insuficiente” (fără procent), „În curs”, „Stăpânit”, „Consolidat”. Aplicația nu folosește „nestăpânit”, „expert” sau „dobândit”.
+- Dacă biblioteca nu are niciun item de transfer evaluat automat pentru o competență, aplicația explică faptul că stăpânirea nu poate fi confirmată.
+
+**Sesiunea zilnică (`session.js`).**
+- Ordinea afișată: recapitulări → lecție nouă și itemii ei → aplicare (transfer sau simulare) → elocvență → misiune opțională.
+- Când timpul nu ajunge, selecția urmează prioritatea 1 → 4 → 2 → 3 → 5.
+- Limite: 20 de recapitulări și 8 itemi noi pe zi. Itemii noi începuți deja azi se scad din limită.
+- „Elocvență” înseamnă un item scris al unei competențe din domeniul `eloquence`, dintr-o lecție deja parcursă. Fără un astfel de conținut, pasul lipsește.
+- Planul zilei se salvează (`dailyPlan`), iar reluarea după întrerupere este exactă. Rezultatele nu se salvează în plan, ci se citesc din încercări.
+- Dacă nu există destul conținut pentru durata aleasă, sesiunea este mai scurtă, iar aplicația explică motivul. Nu se adaugă umplutură.
+- Estimările de timp sunt orientative: 1,5 min pentru un item automat, 5 min pentru un răspuns scris, 0,5 min pentru o fișă, durata declarată a lecției, 8 min pentru o simulare, 3 min pentru o misiune. Sunt separate de cronometrul de concentrare.
+
+**Diagnosticul (`diagnostic.js`).**
+- Folosește numai `diagnosticItemIds` ale modulului, aprobate și evaluate automat.
+- Itemii scriși sunt excluși, pentru că autoevaluarea ar arăta exemple, adică feedback.
+- Nu se afișează feedback până la raport.
+- Raportul separă competențele cu dovezi suficiente (≥ 2 întrebări) de cele fără și recomandă lecții de recuperare.
+- **Trecerea accelerată peste lecții (§4.4) nu este implementată:** un diagnostic scurt nu poate justifica saltul peste conținut. Răspunsurile de diagnostic contează doar ca dovezi cu pondere 1 și nu pot îndeplini singure retenția sau transferul.
+- Diagnosticele sunt pe modul și pe revizia modulului. Evaluarea de modul la ≥ 2 zile și recapitularea trimestrială nu sunt încă implementate.
+
+**Deblocarea modulelor (`mastery.js`).**
+- Un modul fără prerechizite este disponibil.
+- Prerechizitele unui modul sunt:
+  - competențele modulelor din `prerequisiteIds`;
+  - prerechizitele de competență ale propriilor competențe, dacă le predă alt modul instalat.
+- Toate trebuie să fie „Stăpânit” sau „Consolidat”.
+- Cazurile speciale:
+  - un modul prealabil lipsă blochează modulul și se explică;
+  - un ciclu (direct sau prin competențe) blochează modulele implicate și se explică;
+  - un prerechizit de competență pe care nu îl predă niciun modul instalat este marcat „neverificabil” și nu blochează.
+- O revizie nouă a conținutului invalidează dovezile vechi, așa că un modul poate redeveni blocat.
+- Lecțiile deja începute sau parcurse dintr-un modul blocat rămân deschise; munca anterioară nu se ascunde.
+
 ## 5. Modulul „Elocvență, retorică și comunicare executivă”
 
 Este un traseu continuu, exclusiv textual. Familiile de exerciții, rubricile și maparea pe tipurile de itemi sunt în `.claude/skills/articulation-training/references/drill-catalog.md`.

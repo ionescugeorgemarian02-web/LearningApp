@@ -1,13 +1,13 @@
 # Planul de implementare
 
-Fiecare etapă se livrează pe o ramură separată, cu un PR draft. Merge-ul în `main` îl face doar proprietarul. Fiecare etapă se încheie cu un raport de porți (`QUALITY_GATES.md`).
+Până la F3C, fiecare etapă s-a livrat pe o ramură separată, cu un PR draft. De la integrarea F3C, proprietarul a decis lucrul direct pe `main` (commit și push direct, fără PR). Fiecare etapă se încheie cu un raport de porți (`QUALITY_GATES.md`).
 
 | Etapa | Obiectiv | Livrabile | Criteriu de ieșire | Depinde de |
 |---|---|---|---|---|
 | **F1 (făcută, integrată: PR #11)** | Audit, arhitectură, standarde, skilluri | `docs/*`, `tools/*`, `.claude/skills/*`, teste | Documentație și teste trecute; PR draft | — |
-| **F2 (făcută; în revizuire)** | Fundația de date și siguranța progresului | `store.js`, `idb.js`, `backup.js`, `safety-ui.js` (IndexedDB atomic, carantină, recuperare, `persist()`, backup verificat), migrarea progresului din `localStorage`, corectarea D1–D3. **Rămase pentru etapele următoare:** D6–D8 și CSP | Testele din `TEST_STRATEGY.md` §3 (1, 2, 4) trec; date existente migrate fără pierderi (verificat în browser, de la versiunea veche) | F1 |
-| **F3** | Contract v2 în aplicație | Importator v2 atomic (mai multe pachete) — **făcut în F3B**; randarea tuturor tipurilor de itemi și persistența încercărilor — **rămân** (cu F4) | Fixture-ul v2 importat și parcurs complet în Playwright | F2 |
-| **F4** | Motorul pedagogic | `scheduler.js`, `mastery.js`, `session.js`, ecranul „Astăzi”, diagnostic, deblocare pe stăpânire | Testele unitare ale motorului; sesiune completă offline | F3 |
+| **F2 (făcută, integrată)** | Fundația de date și siguranța progresului | `store.js`, `idb.js`, `backup.js`, `safety-ui.js` (IndexedDB atomic, carantină, recuperare, `persist()`, backup verificat), migrarea progresului din `localStorage`, corectarea D1–D3. **Rămase pentru etapele următoare:** D6–D8 și CSP | Testele din `TEST_STRATEGY.md` §3 (1, 2, 4) trec; date existente migrate fără pierderi (verificat în browser, de la versiunea veche) | F1 |
+| **F3 (făcută, integrată: F3A, F3B, F3C)** | Contract v2 în aplicație | Validator comun (F3A); importator v2 atomic, mai multe pachete (F3B); randarea tuturor celor 8 tipuri de itemi, persistența încercărilor legate de revizii, simulări ramificate, misiuni, autoevaluare pe rubrică, progres v2 (F3C) | Fixture-ul v2 importat și parcurs complet în Playwright | F2 |
+| **F4 (implementată pe `main`; validare pe telefon real în așteptare)** | Motorul pedagogic | `scheduler.js`, `mastery.js`, `session.js`, `diagnostic.js`, `today-ui.js`; ecranul „Astăzi”, diagnostic pe module, deblocare pe stăpânire; progres v3 | Testele unitare ale motorului; sesiune completă offline (Playwright, telefon emulat) — trecute. Rămâne: verificare pe Android real și calibrarea pragurilor pe date reale | F3 |
 | **F5** | Elocvență și simulări | Exerciții de scriere cu rubrici și exemple, metrici de suprafață, motorul de simulări, vocabular | Teste pentru simulări și rubrici; verificare manuală pe telefon | F4 |
 | **F6** | Redesign UX | Navigarea nouă, accesibilitate (D9–D11), notițe și marcaje, căutare în text | A2–A5 trecute; axe fără încălcări serioase | F3 (paralel cu F4–F5) |
 | **F7** | Primul modul pilot de conținut | 1 modul complet (recomandat: „Învățare eficientă și metacogniție”, fiind transversal și verificabil), cercetat după `RESEARCH_PROTOCOL.md` | G1–G6 trecute; recenzie a proprietarului (uz privat) | F3, skilluri |

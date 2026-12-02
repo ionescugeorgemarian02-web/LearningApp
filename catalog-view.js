@@ -1,7 +1,8 @@
 // Read-only projection of stored content (v2 packs + optional legacy v1 catalog) into the shape the current UI renders.
 // The stored packs are never modified or reduced; this only decides what the existing screens can show today.
-// Item types the UI cannot render yet (rewrite, open-response, ordering, ...), simulations, missions and rubrics stay in
-// the stored pack untouched and are counted in `info.deferred` (they belong to the pedagogical engine, a later phase).
+// The legacy projection (`catalog`) only carries single-choice questions; every other item type, simulations, missions and
+// rubrics are rendered from `index` by the exercise engine (F3C) and the pedagogical engine (F4). `info.deferred` only counts
+// what the legacy projection itself does not carry; nothing is dropped from the stored pack.
 import { urlProblem } from './tools/content/integrity.mjs';
 
 const SEGMENT_LABEL = { text: 'Explicație', example: 'Exemplu', 'worked-example': 'Exemplu rezolvat', fiction: 'Exemplu fictiv', warning: 'Atenție', summary: 'Rezumat' };

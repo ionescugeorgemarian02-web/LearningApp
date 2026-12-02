@@ -88,7 +88,7 @@ Importatorul de migrare este planificat. Toate entitățile migrate intră cu `s
 
 ## 8. Progres și backup (implementat în F2)
 
-Acesta este formatul datelor utilizatorului. Este separat de pachetele de conținut (§1–§7). Starea din interior este modelul din `core.js` (`validateState`); de la F3C este **versiunea 2** (§11), iar versiunea 1 se ridică automat.
+Acesta este formatul datelor utilizatorului. Este separat de pachetele de conținut (§1–§7). Starea din interior este modelul din `core.js` (`validateState`); de la F3C a fost **versiunea 2** (§11); de la F4 este **versiunea 3** (§12). Versiunile 1 și 2 se ridică automat, aditiv.
 
 ### 8.1 Plicul de progres (IndexedDB `learningapp.progress.v1`)
 
@@ -232,3 +232,14 @@ Acea versiune ținea progresul în `learningapp.library.v1` / `packs` / `state` 
 6. **competență exersată** — număr de activități legate de competență (încercări, simulări încheiate, misiuni făcute); niciodată «dobândită».
 
 Încercările la revizii vechi se păstrează, dar nu contează la 3–5: promovarea nu se transferă automat unei lecții modificate. Pragurile sunt alegeri conservatoare ale aplicației, nu dovezi de stăpânire.
+
+## 12. Progres v3: diagnostice pe module și planul zilnic (F4)
+
+`data.version: 3`. Migrarea 2→3 (`migrateState2to3`) este **strict aditivă**: adaugă `diagnostics: []` și `dailyPlan: null`, nu modifică nicio încercare, revizie sau înregistrare și **nu acordă** stăpânire, deblocare sau rezultat de diagnostic (toate se calculează din încercările reale). Se aplică la fel ca 1→2: instantaneu `pre-migration`, scriere verificată prin recitire, recuperare la eșec (originalul rămâne neatins), la copia din `localStorage`, la datele versiunii publicate și la restaurarea backupurilor F2 (v1) și F3C (v2). Backupurile (`backupVersion` 1 și 2) acceptă date până la versiunea 3; o versiune mai nouă este refuzată cu „versiune mai nouă”.
+
+| Câmp | Conținut |
+|---|---|
+| `diagnostics[]` | `{id, moduleId, moduleRev, packId\|null, startedAt, finishedAt\|null, itemIds:[…], attemptIds:[…]}` — câte o înregistrare pentru fiecare diagnostic al unui modul, la o revizie anume a modulului. `attemptIds` trebuie să existe în `attempts` (validat). Încercarea și legătura ei se scriu în aceeași tranzacție. Booleanul vechi `diagnosticDone` rămâne neschimbat (din versiunea publicată) și nu se mai folosește pentru decizii. |
+| `dailyPlan` | `{day: AAAA-LL-ZZ, goal, createdAt, entries:[{kind, refId, lessonId\|null, minutes, reason}]}` sau `null`. `kind` ∈ `review`, `card`, `lesson`, `new`, `transfer`, `simulation`, `eloquence`, `mission`. Planul **nu conține rezultate**: progresul sesiunii se citește din încercările, recapitulările, lecțiile, simulările și misiunile înregistrate după `createdAt`, deci nimic nu se numără de două ori. |
+
+Nimic din programarea recapitulărilor sau din stăpânire nu se stochează: ambele se recalculează deterministic din `attempts` (vezi `CURRICULUM_ARCHITECTURE.md` §4.7).

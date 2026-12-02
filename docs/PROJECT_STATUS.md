@@ -1,10 +1,54 @@
 # Starea proiectului
 
-> **F2–F3C sunt prezente în `main`**. F3C este implementată; această documentație păstrează și secțiuni istorice din timpul dezvoltării.
+> **F2–F4 sunt în `main`.** F4 (motorul pedagogic) este implementată și testată automat. Nu este declarată terminată până la verificarea pe un telefon Android real și calibrarea pragurilor pe date reale. Secțiunile F3B și F3C de mai jos sunt istorice.
 
-Ultima actualizare: 2026-12-02 · Faza curentă: **F3C integrată în `main`; F4 neîncepută** · Ramura de referință: `main`
+Ultima actualizare: 2026-12-02 · Faza curentă: **F4 implementată pe `main` (verificare pe telefon real în așteptare)** · Ramura de lucru: `main` (decizia proprietarului: commit direct, fără PR)
 
-## Integrare curentă
+## F4 — motorul pedagogic (rezumat)
+
+Fluxul complet funcționează în aplicație:
+1. utilizatorul deschide **Astăzi**;
+2. primește o sesiune compusă din activitatea reală;
+3. rezolvă activitățile, iar încercările se salvează, legate de revizii;
+4. programarea recapitulărilor se recalculează din încercări;
+5. stăpânirea pe competențe se calculează din dovezi;
+6. modulele se deblochează după prerechizite;
+7. ecranul arată ce urmează și un rezumat la final.
+
+| Livrabil | Fișier | Ce face |
+|---|---|---|
+| Repetare spațiată | `scheduler.js` | Program recalculat din încercări (nestocat). Ease 2,3 (minim 1,3), eșec → 1 zi, reînvățare de la 4 eșecuri, plafon 180 de zile. Răspunsurile dinainte de scadență nu cresc intervalul. Maximum 20 de recapitulări pe zi, cele mai vechi primele, restul amânate. Competențele alternează. |
+| Stăpânire și deblocare | `mastery.js` | Ponderi 0,5 / 1,5 / 2 / 1, înjumătățire la 30 de zile, regula anti-umflare (o dovadă pe item pe zi, cel mult 3 zile pe item), autoevaluări plafonate la 25%. Stări: „Dovezi insuficiente”, „În curs”, „Stăpânit”, „Consolidat”, cu explicația calculului. Deblocare pe stăpânirea prerechizitelor; cicluri și module lipsă explicate. |
+| Sesiunea zilnică | `session.js` | Ordinea recapitulări → nou → aplicare → elocvență → misiune. Maximum 8 itemi noi pe zi. Planul salvat permite reluarea exactă; rezultatele se citesc din încercări. O sesiune mai scurtă decât durata aleasă este explicată, fără umplutură. |
+| Diagnostic pe module | `diagnostic.js` | Doar `diagnosticItemIds` aprobați și evaluați automat. Fără feedback până la raport. Raportul separă competențele cu și fără dovezi suficiente și recomandă lecții de recuperare. Diagnosticul nu deblochează module și nu sare peste conținut. |
+| Ecrane | `today-ui.js`, `app.js`, `exercise-ui.js` | „Astăzi” (următoarea activitate, motivul, competența, timpul estimat, progres, plan, rezumat), `#diagnostic/<modul>`, modulele blocate în Bibliotecă și Progres, stăpânirea în Progres. |
+| Date | `core.js`, `store.js`, `backup.js` | Progres **v3**: `diagnostics[]` și `dailyPlan` (migrare 2→3 strict aditivă, verificată prin recitire, cu instantaneu și recuperare la eșec). Backupurile F2 și F3C se restaurează fără pierderi. |
+| Offline | `sw.js` | Cache `v7` cu toate modulele F4; testat cu rețeaua oprită. |
+
+Formulele și diferențele față de arhitectura inițială: `CURRICULUM_ARCHITECTURE.md` §4.8. Formatul datelor: `DATA_CONTRACT.md` §12.
+
+**Executat (2026-12-02):**
+- `npm run check`: OK.
+- `npm test`: **328/328** (55 de teste noi F4).
+- `npm run test:py`: 23/23.
+- `npm run validate`: fără argument afișează utilizarea și iese cu codul 2. Pe fixture-ul F4 (mod catalog) și pe fixture-ul minim (mod authoring): VALID.
+- `npm run test:e2e`: D1 + F2 + F3B + F3C + **F4 (7/7)**, în Chromium cu ecran de telefon emulat (Pixel 7).
+- Pe codul de dinainte de F4, cele 7 scenarii F4 eșuează toate, deci testele detectează lipsa funcțiilor.
+- Verificare prin mutație (manuală): regulile principale ale motorului au fost stricate pe rând, iar testele au prins fiecare modificare.
+
+**Limitări F4 (rămase):**
+1. **Neverificat pe Android/iOS reale.** Testele de browser emulează telefonul.
+2. **Pragurile sunt euristici necalibrate** (ponderi, praguri, 24 h, 14 zile, 25%). Calibrarea cere date reale.
+3. **Încrederea înainte de răspuns nu este colectată.** Bonusul de ease pentru încredere mare nu există, iar aplicația nu inventează valori.
+4. **Trecerea accelerată pe baza diagnosticului, evaluarea de modul la ≥ 2 zile și recapitularea trimestrială nu sunt implementate.** Diagnosticul doar recomandă.
+5. **Stăpânirea cere conținut potrivit:** fără un item de transfer evaluat automat, o competență nu poate fi confirmată, iar aplicația explică asta. Biblioteca reală este încă goală (conținutul vine în F7).
+6. Lecțiile v1 (format vechi) și fișele intră în sesiune doar ca fișe scadente; lecțiile v1 nu au itemi cu revizii, deci nu produc dovezi de stăpânire.
+7. Recalculul are loc la fiecare afișare. Este testat rapid pe 2000–3000 de itemi și 20 000–30 000 de încercări (Node); pe telefon va fi mai lent.
+8. Backupurile noi (progres v3) sunt refuzate de versiunile mai vechi ale aplicației cu mesajul „versiune mai nouă”.
+
+**Nu am modificat** `gh-pages`, setările GitHub Pages sau datele utilizatorului. Migrarea 2→3 rulează local, pe dispozitiv, la prima deschidere, și doar adaugă câmpuri goale.
+
+## Integrare (istoric, după F3C)
 
 - Ramura `main` conține codul F2, F3A, F3B și F3C. Verificarea din repository confirmă modulele F3C în `app.js`, testele F3B/F3C în `package.json` și implementarea progresului v2.
 - Ramura `gh-pages` și setarea GitHub Pages nu au fost modificate de această integrare. Setarea reală de publicare nu a putut fi verificată prin API.
@@ -32,13 +76,13 @@ Ultima actualizare: 2026-12-02 · Faza curentă: **F3C integrată în `main`; F4
 - Acea ramură nu are `manifest.webmanifest` și nici iconițele PNG (instalarea ca aplicație diferă) și nu are CSP.
 - **Defect găsit:** acea versiune ține progresul în `learningapp.library.v1` / `packs` / cheile `state` și `learning` și șterge copia din localStorage după prima rulare. Codul F2 nu citea acea bază, deci după schimbarea sursei Pages către acest cod progresul ar fi fost **invizibil** (nu șters). În plus, obiectivul de 10 minute al acelei versiuni nu trece de `validateState` din F2.
 - **Remediere:** `published.js` citește (doar citire) acele înregistrări și le oferă ca sursă veche; obiectivul 10 devine 15; câmpurile fără ecran încă (note, semne de carte, misiuni, simulări, teme, fișe personale) rămân în înregistrările originale, nemodificate, și intră în backupul complet. Utilizatorul este anunțat.
-- **Nu am schimbat sursa Pages și nu am publicat nimic.** `main` și `gh-pages` rămân neintegrate; funcțiile din `gh-pages` (plan de studiu, simulări etc.) nu sunt preluate: decizia este a proprietarului.
+- **Nu am schimbat sursa Pages și nu am publicat nimic.** (Istoric: funcțiile din `gh-pages` — plan de studiu, simulări, note, marcaje, misiuni, fișe personale — au fost preluate ulterior în F3C.)
 
 ## Teste (executate pe starea livrată)
 
 Vezi `docs/TEST_STRATEGY.md`. `npm run check`, `npm test`, `npm run test:py`, `npm run test:e2e` (regresia D1 + F2 + F3B). **Verificare prin mutație (manuală):** reguli stricate pe rând; vezi raportul din PR. Browser: Chromium cu viewport emulat de telefon, nu dispozitive reale.
 
-## Limitări rămase (F3B)
+## Limitări rămase (F3B — istoric; 1, 2 și 7 au fost rezolvate în F3C)
 
 1. **Interfața afișează doar ce randa înainte:** segmente text, întrebări cu răspuns unic, fișe. Itemii de alte tipuri (rewrite, open-response, ordering…), simulările, misiunile și rubricile sunt **stocate și păstrate**, dar nu au ecrane (F4 sau un pas ulterior). Lecția cu zero întrebări randabile poate fi bifată fără întrebări.
 2. **Progresul nu înregistrează încercările pe itemi și nici `rev`-ul parcurs.** Migrarea `data.version` 1→2 pentru încercări nu s-a făcut: nu există încă consumator (motorul pedagogic). Rămâne la F4.
@@ -51,7 +95,7 @@ Vezi `docs/TEST_STRATEGY.md`. `npm run check`, `npm test`, `npm run test:py`, `n
 9. **Backup complet mare:** biblioteca se serializează în același fișier; limita rămâne 20 MB. Un backup peste limită este refuzat la restaurare (exportă doar progresul).
 10. **Concurență:** două file care importă simultan sunt protejate de `revision`; a doua este refuzată cu mesaj, nu reîncercată automat.
 
-## Punctul exact de reluare
+## Punctul de reluare după F3B (istoric)
 
 **F4 (motorul pedagogic) sau un pas intermediar „F3C”** (decide proprietarul): randarea tuturor tipurilor de itemi și persistența încercărilor (cu migrarea `data.version` 1→2), peste biblioteca v2 deja importabilă. Înainte de F4:
 
@@ -59,7 +103,7 @@ Vezi `docs/TEST_STRATEGY.md`. `npm run check`, `npm test`, `npm run test:py`, `n
 2. Decizia despre `gh-pages`: dacă site-ul rămâne pe acea linie, F2/F3A/F3B nu sunt publicate; dacă Pages trece pe acest cod, se aplică migrarea din `published.js` (testată cu date sintetice).
 3. Test pe telefon: reflecție, backup complet, restaurare, import de pachet de test, redeschidere, mod avion.
 
-## Ce așteaptă decizia proprietarului
+## Ce aștepta decizia proprietarului după F3B (istoric)
 
 - Revizuirea și integrarea PR-urilor #12, #13 și F3B, în ordine.
 - Care ramură este sursa reală Pages și dacă funcțiile din `gh-pages` (plan de studiu, simulări, note) se reiau peste noua bază.
@@ -90,6 +134,19 @@ Vezi `docs/TEST_STRATEGY.md`. `npm run check`, `npm test`, `npm run test:py`, `n
 8. Neverificat pe Android/iOS reale; testul pe telefon rămâne neconfirmat; mărimea stării crește cu încercările (limita 50 000 de încercări, 20 MB la backup).
 9. Navigarea exercițiilor: fiecare item are acțiunea „Următorul exercițiu” după salvarea încercării; ultimul item duce la starea lecției. După marcarea lecției ca parcursă, apare acțiunea către următoarea lecție sau către plan.
 
-## Punctul exact de reluare
+## Punctul de reluare după F3C (istoric)
 
-Codul F2–F3C este deja prezent în `main`. Următorul pas operațional este testul pe telefon (reflecție, import pachet de test, exerciții, simulare întreruptă și reluată, backup complet, restaurare, mod avion). După confirmarea acestuia: **F4 (motorul pedagogic)** — planificare, deblocare pe stăpânire și ecranul «Astăzi», pe baza stării v2 deja înregistrate. F4 **nu a fost început**.
+F3C a fost integrată în `main`; F4 a urmat (vezi rezumatul F4 de la început).
+
+## Punctul exact de reluare (actual)
+
+1. **Test pe telefon Android real**, cu un pachet sintetic de test. Pașii:
+   - importă pachetul;
+   - deschide Astăzi;
+   - parcurge lecția și exercițiile;
+   - fă diagnosticul unui modul;
+   - închide aplicația la jumătatea sesiunii și redeschide-o;
+   - activează modul avion;
+   - exportă un backup complet și restaurează-l.
+2. Apoi **F5** (elocvență și simulări) sau **F7** (primul modul pilot de conținut). Decide proprietarul. Fără conținut real, F4 nu poate fi calibrată.
+3. Opțional, înainte de calibrare: colectarea încrederii înainte de răspuns (o modificare de interfață, cu teste), dacă proprietarul o dorește.

@@ -18,7 +18,7 @@ Read `docs/ARCHITECTURE.md` and `docs/PROJECT_RULES.md` before structural change
 - **CSP is enforced** (`index.html` meta: `default-src 'self'`, no `unsafe-*`): no inline `<script>`/`<style>`/event-handler attributes, no external hosts. Set styles through the CSSOM (`el.style.x`) or classes in `styles.css`. `tests/import-security.test.js` and the phase-3B e2e fail if this regresses.
 - **Content library**: imported v2 packs live verbatim in IndexedDB (`library.js`); the UI shows a derived projection (`catalog-view.js`). Never rewrite progress because the catalog changed — map retired ids at read time (`progress-alias.js`). Every module the app imports (including `tools/content/*.mjs`) must be in `sw.js` ASSETS (a test checks this); bump the cache version when a shell file changes.
 - **Progress state v2** (`core.js`): attempts and simulation runs are recorded with the exact item/lesson/simulation revisions; `pedagogy.js` derives six distinct notions (read, attempted, correct, passed, retained, practised). Never grant passing, retention or competence for reading a lesson, never auto-grade `rewrite`/`open-response`, never carry a promotion over to a changed revision. Any state schema change needs a migration (`migrateState1to2` pattern) with tests, including write failure.
-- **Branches**: never commit to `main` directly; work on a feature branch and open a draft PR.
+- **Branches**: since December 2026 the owner works directly on `main` (commit and push to `main`, no PR). Never force-push, rewrite history or delete branches; do not touch `gh-pages` or the Pages settings unless the owner asks.
 
 ## Before you finish any change
 
