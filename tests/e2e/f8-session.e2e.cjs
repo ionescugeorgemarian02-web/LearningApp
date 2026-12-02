@@ -9,7 +9,9 @@ const { startServer } = require('./server.cjs');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const CUR_CACHE = 'learningapp-shell-' + /CACHE=PREFIX\+'(v\d+)'/.exec(fs.readFileSync(path.join(REPO, 'sw.js'), 'utf8'))[1];
-const BUNDLE = JSON.parse(fs.readFileSync(path.join(REPO, 'content/library/packs/index.json'), 'utf8'));
+const os = require('node:os');
+const { pathToFileURL } = require('node:url');
+let BUNDLE, BUNDLE_FILE;
 const results = []; let browser, server;
 const pass = n => { results.push([true, n]); console.log('PASS ' + n); };
 const fail = (n, e) => { results.push([false, n]); console.log('FAIL ' + n + '\n     ' + String(e?.message || e).split('\n').join('\n     ')); };
@@ -52,6 +54,12 @@ async function answer(ex) {
 }
 
 (async () => {
+  // the library file the owner keeps (private packs are not published with the app): built from sources, like the builder does
+  const BL = await import(pathToFileURL(path.join(REPO, 'tools/content/build-library.mjs')).href);
+  const packs = BL.buildAll({ write: false }).results.map(r => r.pack);
+  BUNDLE = { packs: packs.map(p => ({ title: p.pack.title })) };
+  BUNDLE_FILE = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'learningapp-f8-')), 'learningapp-biblioteca.json');
+  fs.writeFileSync(BUNDLE_FILE, JSON.stringify({ format: 'learningapp.library-bundle', packs }));
   server = await startServer(REPO); browser = await chromium.launch();
   const ctx = await browser.newContext({ ...devices['Pixel 7'] }), URL = server.url + 'index.html';
   let page = await open(ctx, URL);
@@ -59,17 +67,18 @@ async function answer(ex) {
   await test('instalare dintr-un pas: cardul spune onest ce instalezi, cere numele, instalează toate volumele și duce la Astăzi', async () => {
     await page.waitForSelector('.bundle-card', { timeout: 15000 });
     const card = page.locator('.bundle-card').first(), t = await card.innerText();
-    assert(new RegExp('Instalează biblioteca: ' + BUNDLE.packs.length + ' volume').test(t), 'titlul cardului: ' + t.slice(0, 120));
+    assert(/Instalează biblioteca/.test(t) && await page.evaluate(() => location.hash) === '', 'Astăzi nu e ecranul implicit sau cardul lipsește: ' + t.slice(0, 120));
     assert(/model AI/.test(t) && /fără recenzie academică independentă/.test(t) && /nu au fost citite integral/.test(t), 'cardul nu spune ce este materialul');
-    await card.locator('button:has-text("Instalează și începe")').click(); await page.waitForTimeout(500);
+    assert(/nu sunt publicate pe site/.test(t), 'cardul nu explică de ce biblioteca vine din fișier');
+    await card.locator('input[aria-label="Fișierul bibliotecii"]').setInputFiles(BUNDLE_FILE); await page.waitForTimeout(700);
     assert(await page.locator('.bundle-card').count() === 1, 'fără nume nu trebuie să instaleze');
     await card.locator('input[aria-label="Numele tău pentru instalare"]').fill('Proprietar Test');
-    await card.locator('button:has-text("Instalează și începe")').click();
+    await card.locator('input[aria-label="Fișierul bibliotecii"]').setInputFiles(BUNDLE_FILE);
     await page.waitForFunction(() => location.hash === '#today' && !document.querySelector('.bundle-card'), null, { timeout: 30000 });
     await page.waitForTimeout(1200);
     await go(page, 'library');
     const lt = await mainText(page);
-    for (const p of BUNDLE.packs) assert(lt.includes(p.title.split(' — ')[0]), 'volum lipsă în bibliotecă: ' + p.title);
+    for (const p of BUNDLE.packs) assert(lt.toLocaleUpperCase('ro').includes(p.title.split(' — ')[0].toLocaleUpperCase('ro')), 'volum lipsă în bibliotecă: ' + p.title);
     assert(!(await page.locator('.bundle-card').count()), 'cardul de instalare apare după instalare');
     await noOverflow(page, 'bibliotecă');
   });
@@ -80,6 +89,9 @@ async function answer(ex) {
     await page.locator('.today-next a:has-text("Deschide lecția")').click(); await page.waitForTimeout(700);
     assert(/\/sesiune$/.test(await page.evaluate(() => location.hash)), 'lecția nu e deschisă în modul sesiune');
     assert(/SESIUNEA DE AZI/.test(await mainText(page)), 'lipsește bannerul sesiunii');
+    await page.locator('a:has-text("Începe lecția")').click(); await page.waitForTimeout(600);
+    assert(/\/sesiune\/pas\/0$/.test(await page.evaluate(() => location.hash)), 'modul sesiune nu se păstrează în etape');
+    await go(page, (await page.evaluate(() => location.hash.slice(1))).replace(/pas\/0$/, 'pas/final'));
     await page.locator('button:has-text("Marchează ca parcursă și continuă sesiunea")').click(); await page.waitForTimeout(1200);
     assert(await page.evaluate(() => location.hash) === '#today', 'nu s-a întors la Astăzi');
     t = await mainText(page); assert(/Progres: 1 din/.test(t), 'progresul sesiunii nu a crescut');
@@ -101,7 +113,8 @@ async function answer(ex) {
     assert(/Sesiune pe secțiuni/.test(await mainText(page)), 'ecranul de alegere lipsește');
     await page.locator('details.volume-pick').nth(0).evaluate(d => { d.open = true; });
     await page.locator('details.volume-pick').nth(1).evaluate(d => { d.open = true; });
-    await page.locator('input[value="mod.v1-c2-mecanisme"]').check(); await page.locator('input[value="mod.v2-c2-mecanisme"]').check();
+    assert(await page.locator('input[value="mod.v1-c2-mecanisme"]').isDisabled(), 'un capitol blocat se poate bifa');
+    await page.locator('input[value="mod.v1-c1-fundamente"]').check(); await page.locator('input[value="mod.v2-c1-fundamente"]').check();
     await page.locator('select[aria-label="Numărul de exerciții"]').selectOption('10');
     await page.locator('button:has-text("Începe sesiunea")').click(); await page.waitForTimeout(900);
     let t = await mainText(page); assert(/EXERCIȚIUL 1 DIN 10/.test(t), 'seria nu a pornit: ' + t.slice(0, 200));
@@ -118,7 +131,7 @@ async function answer(ex) {
     await page.locator('button:has-text("Oprește și vezi rezultatul")').click(); await page.waitForTimeout(700);
     t = await mainText(page);
     assert(/SESIUNE ÎNCHEIATĂ/.test(t) && /Ai răspuns la 2 din 10 exerciții/.test(t), 'rezultatul nu numără corect: ' + t.slice(0, 300));
-    assert(/Pe secțiuni/.test(t) && /Capitolul 2 · Mecanisme/.test(t), 'rezultatul pe secțiuni lipsește');
+    assert(/Pe secțiuni/.test(t) && /Capitolul 1 · Fundamente/.test(t), 'rezultatul pe secțiuni lipsește');
     await noOverflow(page, 'rezultat serie');
   });
 
@@ -132,7 +145,7 @@ async function answer(ex) {
   await test('Progres: progres pe secțiuni din răspunsurile salvate; registrul complet de surse în bibliotecă', async () => {
     await go(page, 'progress');
     const t = await mainText(page); assert(/Progres pe secțiuni/.test(t) && /exerciții încercate/.test(t), 'progresul pe secțiuni lipsește');
-    await go(page, 'library');
+    await go(page, 'sources');
     await page.locator('details.registry').evaluate(d => { d.open = true; }); await page.waitForTimeout(1200);
     const r = await page.locator('details.registry').innerText();
     assert(/în pachet: consultat și folosit \(101\)/.test(r) && /inventariat din Drive, neconsultat \(34\)/.test(r), 'registrul nu arată toate sursele: ' + r.slice(0, 300));

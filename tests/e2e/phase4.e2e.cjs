@@ -63,7 +63,7 @@ async function answerNext(page, label) {
   await test('Astăzi cu biblioteca goală: explică lipsa conținutului, fără lecții fictive', async () => {
     const ctx = await newContext(), page = await open(ctx, server.url); await today(page);
     const t = await mainText(page);
-    assert(/Nu există conținut disponibil/.test(t) && /nu creează conținut demonstrativ/.test(t), 'mesaj lipsă: ' + t.slice(0, 300));
+    assert(/Instalează biblioteca/.test(t) && /Fișierul bibliotecii/.test(t), 'traseul de instalare lipsește: ' + t.slice(0, 300));
     assert(!(await page.locator('.exercise').count()), 'exerciții afișate fără bibliotecă');
     assert(((await progressOf(page))?.dailyPlan ?? null) === null, 'plan salvat pentru o bibliotecă goală');
     await noOverflow(page); assert(page.errors.length === 0, 'erori: ' + page.errors); await ctx.close();
@@ -73,18 +73,20 @@ async function answerNext(page, label) {
   await test('Astăzi: sesiune generată din catalogul real, salvată; motiv, competență și timp estimat afișate', async () => {
     ctxMain = await newContext(); page = await open(ctxMain, server.url);
     await importFile(page, file('engine.json', PACK)); await go(page, 'home');
-    assert(/Sesiunea zilnică/.test(await mainText(page)), 'Acasă nu trimite spre Astăzi');
+    assert(/Sesiunea de azi/.test(await mainText(page)) && await page.evaluate(() => location.hash) === '#today', 'ruta veche Acasă nu duce la Astăzi');
     await today(page);
     const p = await progressOf(page); assert(p.version === 3 && p.dailyPlan && p.dailyPlan.entries.length > 1, 'plan nesalvat: ' + JSON.stringify(p?.dailyPlan).slice(0, 200));
     assert(p.dailyPlan.entries[0].kind === 'lesson' && p.dailyPlan.entries[0].refId === 'les.test-lesson', 'prima activitate trebuie să fie lecția nouă');
     assert(!p.dailyPlan.entries.some(e => e.refId === 'les.test-advanced' || e.refId.startsWith('itm.adv')), 'conținutul modulului blocat a intrat în sesiune');
     const t = await mainText(page);
-    for (const re of [/URMEAZĂ · LECȚIE NOUĂ/, /De ce: Lecție nouă din modulul/, /Timp estimat ~10 min/, /Progres: 0 din/, /Planul de azi/, /Modul avansat de test: Exersează până la stăpânire: Competență de test \(Dovezi insuficiente\)/]) assert(re.test(t), 'lipsește ' + re);
+    for (const re of [/URMEAZĂ · LECȚIE NOUĂ/, /De ce: Lecție nouă din modulul/, /Timp estimat ~10 min/, /Progres: 0 din/, /Planul de azi/]) assert(re.test(t), 'lipsește ' + re);
+    await go(page, 'progress'); assert(/Modul avansat de test: Exersează până la stăpânire: Competență de test \(Dovezi insuficiente\)/.test(await mainText(page)), 'Progres nu explică blocarea'); await today(page);
     await noOverflow(page); assert(page.errors.length === 0, 'erori: ' + page.errors);
   });
 
   await test('începerea sesiunii: lecția, apoi răspuns la exercițiu; încercarea se salvează cu revizia; sesiunea continuă', async () => {
     await nextCard(page).locator('a:has-text("Deschide lecția")').click(); await page.waitForTimeout(500);
+    await go(page, (await page.evaluate(() => location.hash.slice(1))) + '/pas/final');
     await page.locator('button:has-text("Marchează ca parcursă")').click(); await page.waitForTimeout(500);
     await today(page);
     let t = await mainText(page); assert(/Progres: 1 din/.test(t) && /URMEAZĂ · EXERCIȚIU NOU/.test(t) && /Competență exersată: Competență de test/.test(t), 'după lecție: ' + t.slice(0, 400));
@@ -130,7 +132,7 @@ async function answerNext(page, label) {
   await test('deblocarea unui modul: blocat cu explicație; după dovezi de stăpânire (restaurate din backup) se deblochează', async () => {
     await go(page, 'lesson/les.test-advanced');
     assert(/Lecția nu este încă disponibilă/.test(await mainText(page)), 'lecția din modulul blocat se deschide');
-    await go(page, 'library'); assert(/🔒 Lecție avansată de test/.test(await mainText(page)), 'biblioteca nu arată blocarea');
+    await go(page, 'library/trk.test-track'); assert(/🔒 Lecție avansată de test/.test(await mainText(page)), 'biblioteca nu arată blocarea');
     // real evidence history: 6 valid auto-graded answers over two days (2 delayed retrievals, 1 transfer), all correct
     const at = d => new Date(Date.now() - d * 86400000).toISOString();
     const mk = (id, itemId, type, d, response) => ({ id, itemId, itemRev: 1, lessonId: 'les.test-lesson', lessonRev: 1, packId: PACK.pack.id, type, at: at(d), result: 'correct', score: 1, response });
@@ -141,10 +143,10 @@ async function answerNext(page, label) {
     await restore(page, file('evidence.json', await B.buildBackup(state)));
     await go(page, 'progress'); const pt = await mainText(page);
     assert(/Competență de test — Stăpânit/.test(pt) && /Competență avansată de test — Dovezi insuficiente/.test(pt), 'stăpânire: ' + pt.slice(0, 900));
-    await go(page, 'lesson/les.test-advanced'); assert(!/nu este încă disponibilă/.test(await mainText(page)) && await page.locator('.exercise').count() === 2, 'modulul nu s-a deblocat');
+    await go(page, 'lesson/les.test-advanced/integral'); assert(!/nu este încă disponibilă/.test(await mainText(page)) && await page.locator('.exercise').count() === 2, 'modulul nu s-a deblocat');
     await today(page); const p = await progressOf(page);
     assert(p.dailyPlan.entries.some(e => e.refId === 'les.test-advanced'), 'sesiunea nu include modulul deblocat');
-    assert(/🔓 Modul avansat de test: Deblocat/.test(await mainText(page)), 'explicația deblocării lipsește');
+    await go(page, 'progress'); assert(/🔓 Modul avansat de test: Deblocat/.test(await mainText(page)), 'explicația deblocării lipsește');
     assert(page.errors.length === 0, 'erori: ' + page.errors);
   });
 

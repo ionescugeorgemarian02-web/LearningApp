@@ -65,7 +65,7 @@ async function importFile(page, f) {
 const clickBtn = async (page, text) => { await page.locator(`button:has-text("${text}")`).first().click(); await page.waitForTimeout(500); };
 async function download(page, text) { const [dl] = await Promise.all([page.waitForEvent('download'), page.locator(`button:has-text("${text}")`).first().click()]); return fs.readFileSync(await dl.path(), 'utf8'); }
 async function completeLesson(page, id) {
-  await go(page, 'lesson/' + id);
+  await go(page, 'lesson/' + id + '/integral');
   await page.locator('button:has-text("Marchează ca parcursă")').click(); await page.waitForTimeout(500);
 }
 const progressOf = async page => (await idbDump(page)).state.current.data;
@@ -104,7 +104,7 @@ const settingsText = async page => { await go(page, 'settings'); return mainText
     await go(page, 'library'); assert((await mainText(page)).includes('Lecție de test'), 'lecția nu apare în bibliotecă');
     await completeLesson(page, 'les.test-lesson');
     assert((await progressOf(page)).completed.some(x => x.id === 'les.test-lesson'), 'progresul nu s-a salvat');
-    await page.close(); page = await open(ctx, server.url); await go(page, 'library');
+    await page.close(); page = await open(ctx, server.url); await go(page, 'library/trk.test-track');
     assert((await mainText(page)).includes('✓ Lecție de test'), 'după redeschidere lecția nu e bifată');
     assert(page.errors.length === 0, 'erori: ' + page.errors); await ctx.close();
   });
@@ -154,11 +154,11 @@ const settingsText = async page => { await go(page, 'settings'); return mainText
     await importFile(page, file('p2.json', P2));
     assert(/actualizate 1/.test(await mainText(page)), 'raport: ' + (await mainText(page)).slice(0, 300));
     assert(page.dialogs.at(-1).includes('înlocuiește 1.0.0'), 'confirmare: ' + page.dialogs.at(-1));
-    await go(page, 'lesson/les.test-lesson'); assert((await mainText(page)).includes('revizuit'), 'lecția nu e cea actualizată');
+    await go(page, 'lesson/les.test-lesson/integral'); assert((await mainText(page)).includes('revizuit'), 'lecția nu e cea actualizată');
     assert((await progressOf(page)).completed.length === 1, 'progresul s-a schimbat');
     await go(page, 'settings'); assert((await mainText(page)).includes('versiunea 1.1.0'), 'versiunea 1.1.0 lipsă');
     await clickBtn(page, 'Revino la copia anterioară'); await go(page, 'settings');
-    assert((await mainText(page)).includes('versiunea 1.0.0'), 'rollback eșuat'); await go(page, 'lesson/les.test-lesson'); assert(!(await mainText(page)).includes('revizuit'), 'conținutul nu a revenit');
+    assert((await mainText(page)).includes('versiunea 1.0.0'), 'rollback eșuat'); await go(page, 'lesson/les.test-lesson/integral'); assert(!(await mainText(page)).includes('revizuit'), 'conținutul nu a revenit');
     await go(page, 'settings'); await clickBtn(page, 'Revino la copia anterioară'); await go(page, 'settings'); assert((await mainText(page)).includes('versiunea 1.1.0'), 'anularea rollback-ului a eșuat');
     assert((await progressOf(page)).completed.length === 1, 'progresul s-a schimbat la rollback');
     assert(page.errors.length === 0, 'erori: ' + page.errors); await ctx.close();
@@ -170,11 +170,11 @@ const settingsText = async page => { await go(page, 'settings'); return mainText
     const rawBefore = JSON.stringify((await progressOf(page)).completed);
     await importFile(page, file('p3.json', P3));
     assert(/retrase 1/.test(await mainText(page)) && page.dialogs.at(-1).includes('se transferă'), 'raport: ' + page.dialogs.at(-1));
-    await go(page, 'library'); const t = await mainText(page);
+    await go(page, 'library/trk.test-track'); const t = await mainText(page);
     assert(t.includes('✓ Lecție de test, versiunea nouă'), 'progresul nu s-a transferat: ' + t.slice(0, 300));
     assert(JSON.stringify((await progressOf(page)).completed) === rawBefore, 'progresul stocat a fost rescris');
-    await go(page, 'lesson/les.test-lesson-2'); assert(await page.locator('button:has-text("Parcursă")').isDisabled(), 'lecția înlocuitoare nu apare ca parcursă');
-    await go(page, 'lesson/les.test-lesson'); assert(/indisponibilă/.test(await mainText(page)), 'lecția retrasă încă accesibilă');
+    await go(page, 'lesson/les.test-lesson-2/integral'); assert(await page.locator('button:has-text("Parcursă")').isDisabled(), 'lecția înlocuitoare nu apare ca parcursă');
+    await go(page, 'lesson/les.test-lesson/integral'); assert(/indisponibilă/.test(await mainText(page)), 'lecția retrasă încă accesibilă');
     await ctx.close();
   });
 
@@ -203,7 +203,7 @@ const settingsText = async page => { await go(page, 'settings'); return mainText
     const b = await newContext(), pb = await open(b, server.url); await go(pb, 'library'); assert(!(await mainText(pb)).includes('Lecție de test'), 'dispozitivul nou nu e gol');
     await go(pb, 'settings'); await pb.locator('input[aria-label="Restaurează dintr-un backup"]').setInputFiles(file('full.json', full)); await pb.waitForTimeout(1200);
     assert(pb.dialogs.at(-1).includes('Biblioteca din backup') && pb.dialogs.at(-1).includes('1 pachete v2'), 'confirmare: ' + pb.dialogs.at(-1));
-    await go(pb, 'library'); const t = await mainText(pb);
+    await go(pb, 'library/trk.test-track'); let t = await mainText(pb); await go(pb, 'library'); t += await mainText(pb);
     assert(t.includes('✓ Lecție de test') && t.includes('Lecție veche'), 'restaurare incompletă: ' + t.slice(0, 300));
     assert(JSON.stringify((await libDump(pb))['v2:library'].packs[0].pack) === JSON.stringify(P1), 'pachetul restaurat diferă');
     const c = await newContext(), pc = await open(c, server.url); await go(pc, 'settings');

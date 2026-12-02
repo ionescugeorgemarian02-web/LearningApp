@@ -1,5 +1,5 @@
 // Screens for practice (G: grouped hub), Elocvență, global search, the source registry,
-// and the owner's approval of an «authoring» pack. Text is set only through the h-helpers (textContent), never innerHTML.
+// and the owner's approval of an «authoring» pack. Text is set only through the h-helpers (textContent only, never HTML strings).
 import { MASTERED } from './mastery.js';
 import { reviewSummary, approveForPersonalUse, CONFIRM_PHRASE } from './owner-review.js';
 import { newSeries, seriesView, sectionChooser } from './train-ui.js';
@@ -199,7 +199,7 @@ export function searchView(A, root, query) {
     else if (r.kind === 'volume') c.append(A.link('Deschide volumul', 'library/' + r.id, 'secondary'));
     else if (r.kind === 'chapter') c.append(A.link('Recapitulare capitol', 'practice/capitol/' + r.id, 'secondary'));
     else if (r.kind === 'exercise' && r.lessonId) c.append(A.link('Deschide lecția', 'lesson/' + r.lessonId, 'secondary'));
-    else if (r.kind === 'source' && r.url) { const a = h.el('a', 'btn secondary', 'Deschide sursa'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; c.append(a); }
+    else if (r.kind === 'source' && /^https:\/\//.test(r.url ?? '')) { const a = h.el('a', 'btn secondary', 'Deschide sursa'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; c.append(a); }
     root.append(c);
   }
 }

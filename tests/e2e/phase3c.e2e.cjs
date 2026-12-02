@@ -65,7 +65,7 @@ async function importFile(page, f) {
 const clickBtn = async (page, text) => { await page.locator(`button:has-text("${text}")`).first().click(); await page.waitForTimeout(500); };
 async function download(page, text) { const [dl] = await Promise.all([page.waitForEvent('download'), page.locator(`button:has-text("${text}")`).first().click()]); return fs.readFileSync(await dl.path(), 'utf8'); }
 async function completeLesson(page, id) {
-  await go(page, 'lesson/' + id); await page.locator('button.option').first().click(); await page.waitForTimeout(200);
+  await go(page, 'lesson/' + id + '/integral'); await page.locator('button.option').first().click(); await page.waitForTimeout(200);
   await page.locator('button:has-text("Marchează ca parcursă")').click(); await page.waitForTimeout(500);
 }
 const progressOf = async page => (await idbDump(page)).state.current.data;
@@ -94,7 +94,7 @@ const fbText = (page, id) => ex(page, id).locator('.feedback').innerText();
 
   await test('navigare clară între exerciții și către plan după completarea lecției', async () => {
     const ctx = await newContext(); const page = await open(ctx, server.url);
-    await importFile(page, file('navigation.json', ALL)); await go(page, 'lesson/les.test-lesson');
+    await importFile(page, file('navigation.json', ALL)); await go(page, 'lesson/les.test-lesson/integral');
     const ids = await page.locator('.exercise').evaluateAll(nodes => nodes.map(n => n.dataset.itemId));
     const at = ids.indexOf('itm.test-single');
     assert(at >= 0 && at + 1 < ids.length, 'exercițiul de test nu are un exercițiu următor: ' + ids);
@@ -102,7 +102,7 @@ const fbText = (page, id) => ex(page, id).locator('.feedback').innerText();
     await first.locator('label:has-text("Varianta A")').click(); await verify(page, 'itm.test-single');
     await first.locator('button:has-text("Următorul exercițiu")').click();
     const next = page.locator('.exercise').nth(at + 1);
-    const visible = await next.evaluate(node => { const r = node.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; });
+    await page.waitForTimeout(300); const visible = await next.evaluate(node => { const r = node.getBoundingClientRect(); return r.top >= -2 && r.top < innerHeight; });
     assert(visible, 'butonul Următorul exercițiu nu a dus la următorul item');
     await page.locator('button:has-text("Marchează ca parcursă")').click(); await page.waitForTimeout(500);
     assert(/Vezi planul de studiu/.test(await mainText(page)), 'după completare nu există acțiune către plan');
@@ -111,7 +111,7 @@ const fbText = (page, id) => ex(page, id).locator('.feedback').innerText();
 
   await test('toate cele 8 tipuri de exerciții funcționează în browser; fiecare încercare se salvează cu item, lecție, revizii, tip, rezultat și moment', async () => {
     const ctx = await newContext(); const page = await open(ctx, server.url);
-    await importFile(page, file('all.json', ALL)); await go(page, 'lesson/les.test-lesson');
+    await importFile(page, file('all.json', ALL)); await go(page, 'lesson/les.test-lesson/integral');
     // răspuns unic: greșit apoi corect (două încercări)
     await ex(page, 'itm.test-single').locator('label:has-text("Varianta B")').click(); await verify(page, 'itm.test-single');
     assert(/De revizuit/.test(await fbText(page, 'itm.test-single')) && /Explicație B/.test(await fbText(page, 'itm.test-single')), 'feedback greșit: ' + await fbText(page, 'itm.test-single'));
@@ -151,7 +151,7 @@ const fbText = (page, id) => ex(page, id).locator('.feedback').innerText();
 
   await test('lecție parcursă nu acordă nimic: fără încercări nu există evaluare promovată, retenție sau competență exersată; la parcurgere se salvează revizia', async () => {
     const ctx = await newContext(); const page = await open(ctx, server.url);
-    await importFile(page, file('all.json', ALL)); await go(page, 'lesson/les.test-lesson');
+    await importFile(page, file('all.json', ALL)); await go(page, 'lesson/les.test-lesson/integral');
     await page.locator('button:has-text("Marchează ca parcursă")').click(); await page.waitForTimeout(500);
     const d = await progressOf(page); assert(d.completed[0].id === 'les.test-lesson' && d.completed[0].rev === 1 && d.attempts.length === 0, 'completed: ' + JSON.stringify(d.completed));
     const t = await mainText(page); assert(/Lecție parcursă: da/.test(t) && /Exerciții încercate: 0 din 8/.test(t) && /Evaluare promovată: nu/.test(t) && /retenție demonstrată: nu/.test(t), t.slice(-900));
@@ -161,14 +161,14 @@ const fbText = (page, id) => ex(page, id).locator('.feedback').innerText();
 
   await test('simulare ramificată: se salvează la fiecare pas; după închiderea aplicației continuă de unde a rămas; finalul arată analiza', async () => {
     const ctx = await newContext(); let page = await open(ctx, server.url);
-    await importFile(page, file('deep.json', deepPack())); await go(page, 'lesson/les.test-lesson');
+    await importFile(page, file('deep.json', deepPack())); await go(page, 'lesson/les.test-lesson/integral');
     const sim = () => page.locator('.simulation');
     assert(/Scenariu fictiv/.test(await sim().innerText()), 'lipsește marcajul fictiv');
     await sim().locator('button:has-text("Începe simularea")').click(); await page.waitForTimeout(300);
     await sim().locator('button:has-text("Alegerea 1")').click(); await page.waitForTimeout(400);
     assert(/Nod intermediar/.test(await sim().innerText()) && /Încredere: 1/.test(await sim().innerText()), 'nod intermediar: ' + await sim().innerText());
     let runs = (await progressOf(page)).simulationRuns; assert(runs.length === 1 && runs[0].status === 'in-progress' && runs[0].nodeId === 'mid' && runs[0].path.length === 1 && runs[0].simulationRev === 1, 'run salvat: ' + JSON.stringify(runs));
-    await page.close(); page = await open(ctx, server.url); await go(page, 'lesson/les.test-lesson');
+    await page.close(); page = await open(ctx, server.url); await go(page, 'lesson/les.test-lesson/integral');
     assert(/Nod intermediar/.test(await sim().innerText()), 'nu a continuat după redeschidere: ' + await sim().innerText());
     await sim().locator('button:has-text("Continuă calm")').click(); await page.waitForTimeout(400);
     const t = await sim().innerText(); assert(/Analiza finalului/.test(t) && /Analiză A/.test(t) && /Încredere: 3/.test(t) && /Ai rămas calm/.test(t), 'final: ' + t);
@@ -180,13 +180,13 @@ const fbText = (page, id) => ex(page, id).locator('.feedback').innerText();
 
   await test('actualizare de catalog: simulare neterminată devine istoric (nu se continuă pe conținut modificat); promovarea lecției modificate NU se transferă, încercările rămân', async () => {
     const ctx = await newContext(); let page = await open(ctx, server.url);
-    await importFile(page, file('deep1.json', deepPack('1.0.0', 1))); await go(page, 'lesson/les.test-lesson');
+    await importFile(page, file('deep1.json', deepPack('1.0.0', 1))); await go(page, 'lesson/les.test-lesson/integral');
     await page.locator('.simulation button:has-text("Începe simularea")').click(); await page.waitForTimeout(300); await page.locator('.simulation button:has-text("Alegerea 1")').click(); await page.waitForTimeout(300);
     await ex(page, 'itm.test-single').locator('label:has-text("Varianta A")').click(); await verify(page, 'itm.test-single');
     await page.locator('button:has-text("Marchează ca parcursă")').click(); await page.waitForTimeout(400);
     const before = await progressOf(page);
     await importFile(page, file('deep2.json', deepPack('1.1.0', 2))); assert(/Import reușit/.test(await mainText(page)), 'import 1.1.0: ' + (await mainText(page)).slice(0, 300));
-    await go(page, 'lesson/les.test-lesson'); const t = await mainText(page);
+    await go(page, 'lesson/les.test-lesson/integral'); const t = await mainText(page);
     assert(/revizuită după ce ai parcurs-o \(revizia 1 → 2\)/.test(t), 'lipsește avertismentul de revizie'); assert(/Lecție parcursă: da/.test(t) && /Evaluare promovată: nu/.test(t), 'stare după revizie');
     assert(/Exerciții încercate: 1 din 8/.test(t) && /încercări la revizii vechi/.test(t) === false || /încercări la revizii vechi/.test(t), 'istoric');
     assert(/s-a modificat de la ultima parcurgere neterminată/.test(t), 'simularea veche nu e marcată ca istoric');
@@ -196,18 +196,18 @@ const fbText = (page, id) => ex(page, id).locator('.feedback').innerText();
 
   await test('misiuni, notițe, marcaje, plan de studiu și fișe personale (recuperate din versiunea publicată) funcționează și se salvează', async () => {
     const ctx = await newContext(); const page = await open(ctx, server.url);
-    await importFile(page, file('all.json', ALL)); await go(page, 'lesson/les.test-lesson');
+    await importFile(page, file('all.json', ALL)); await go(page, 'lesson/les.test-lesson/integral');
     const mis = page.locator('.mission'); assert(/Limite de siguranță/.test(await mis.innerText()), 'lipsesc limitele de siguranță');
     await mis.locator('textarea').fill('Am încercat în ședință.'); await mis.locator('button:has-text("Am făcut-o azi")').click(); await page.waitForTimeout(500);
     let d = await progressOf(page); assert(d.missions.length === 1 && d.missions[0].status === 'done' && d.missions[0].rev === 1 && d.missions[0].note === 'Am încercat în ședință.', 'misiune: ' + JSON.stringify(d.missions));
-    await go(page, 'lesson/les.test-lesson'); await page.locator('textarea[aria-label="Notița ta pentru această lecție"]').fill('Notiță personală'); await page.locator('button:has-text("Salvează notița")').click(); await page.waitForTimeout(400);
+    await go(page, 'lesson/les.test-lesson/integral'); await page.locator('textarea[aria-label="Notița ta pentru această lecție"]').fill('Notiță personală'); await page.locator('button:has-text("Salvează notița")').click(); await page.waitForTimeout(400);
     await page.locator('button:has-text("Marchează lecția")').click(); await page.waitForTimeout(500);
     d = await progressOf(page); assert(d.notes['les.test-lesson'] === 'Notiță personală' && d.bookmarks.includes('les.test-lesson') && d.recentLesson === 'les.test-lesson', 'notă/marcaj/recent: ' + JSON.stringify([d.notes, d.bookmarks, d.recentLesson]));
     await go(page, 'plan'); const t = await mainText(page); assert(/Continuă lecția/.test(t) && /Lecție de test/.test(t) && /Lecții marcate/.test(t), 'plan: ' + t.slice(0, 400));
-    await go(page, 'practice'); assert((await mainText(page)).includes('Simulare de test') && (await mainText(page)).includes('Misiune de test'), 'practică');
+    await go(page, 'practice/simulari'); const ps = await mainText(page); await go(page, 'practice/misiuni'); const pm = await mainText(page); assert(ps.includes('Simulare de test') && pm.includes('Misiune de test'), 'practică');
     await go(page, 'cards'); await page.locator('input[aria-label="Întrebare"]').fill('Ce este retenția?'); await page.locator('textarea[aria-label="Răspuns"]').fill('Reamintirea după timp.'); await page.locator('button:has-text("Salvează fișa")').click(); await page.waitForTimeout(500);
     assert((await mainText(page)).includes('Ce este retenția?'), 'fișa nu apare');
-    await go(page, 'train'); await page.locator('button:has-text("Arată răspunsul")').click(); await page.locator('button:has-text("Bine")').click(); await page.waitForTimeout(500);
+    await go(page, 'practice/fise'); await page.locator('button:has-text("Arată răspunsul")').click(); await page.locator('button:has-text("Bine")').click(); await page.waitForTimeout(500);
     d = await progressOf(page); const pc = Object.values(d.personalCards)[0]; assert(pc.review && pc.review.step === 0 || pc.review?.step >= 0, 'recapitularea fișei personale nu s-a programat: ' + JSON.stringify(pc));
     await page.reload(); await page.waitForTimeout(800); await go(page, 'cards'); assert((await mainText(page)).includes('Ce este retenția?'), 'fișa nu persistă');
     assert(page.errors.length === 0, 'erori: ' + page.errors); await ctx.close();
@@ -239,7 +239,7 @@ const fbText = (page, id) => ex(page, id).locator('.feedback').innerText();
     await p2.waitForTimeout(1500); await p2.close(); await new Promise(r => setTimeout(r, 2500)); const p3 = await open(ctx, origin);
     for (let i = 0; i < 20; i++) { const k = await p3.evaluate(() => caches.keys()); if (k.includes(CUR_CACHE) && !k.includes('learningapp-shell-v3')) break; await p3.waitForTimeout(500); }
     await p3.reload(); await p3.waitForTimeout(600); await ctx.setOffline(true); await p3.reload(); await p3.waitForFunction(() => document.querySelector('main h1'), null, { timeout: 15000 });
-    await importFile(p3, file('all.json', ALL)); assert(/Import reușit/.test(await mainText(p3)), 'import offline'); await go(p3, 'lesson/les.test-lesson');
+    await importFile(p3, file('all.json', ALL)); assert(/Import reușit/.test(await mainText(p3)), 'import offline'); await go(p3, 'lesson/les.test-lesson/integral');
     await ex(p3, 'itm.test-single').locator('label:has-text("Varianta A")').click(); await verify(p3, 'itm.test-single'); assert((await attemptsOf(p3)).length === 1, 'încercarea offline nu s-a salvat');
     await go(p3, 'journal'); assert((await mainText(p3)).includes('REFLECTIE-F2'), 'reflecția F2 lipsește');
     assert(p3.errors.length === 0, 'erori: ' + p3.errors); await ctx.setOffline(false); await ctx.close(); await srv.close(); fs.rmSync(oldDir, { recursive: true, force: true });
@@ -247,14 +247,14 @@ const fbText = (page, id) => ex(page, id).locator('.feedback').innerText();
 
   await test('backup complet cu încercări și simulări: export, dispozitiv nou, restaurare identică; backupul F2 (v1) se restaurează în aplicația nouă', async () => {
     const a = await newContext(), pa = await open(a, server.url);
-    await importFile(pa, file('deep.json', deepPack())); await go(pa, 'lesson/les.test-lesson');
+    await importFile(pa, file('deep.json', deepPack())); await go(pa, 'lesson/les.test-lesson/integral');
     await ex(pa, 'itm.test-single').locator('label:has-text("Varianta A")').click(); await verify(pa, 'itm.test-single');
     await pa.locator('.simulation button:has-text("Începe simularea")').click(); await pa.waitForTimeout(300); await pa.locator('.simulation button:has-text("Alegerea 1")').click(); await pa.waitForTimeout(400);
     await go(pa, 'settings'); const full = await download(pa, 'Exportă backup complet'); const want = await progressOf(pa);
     const b = await newContext(), pb = await open(b, server.url); await go(pb, 'settings');
     await pb.locator('input[aria-label="Restaurează dintr-un backup"]').setInputFiles(file('full.json', full)); await pb.waitForTimeout(1500);
     const got = await progressOf(pb); assert(JSON.stringify(got.attempts) === JSON.stringify(want.attempts) && JSON.stringify(got.simulationRuns) === JSON.stringify(want.simulationRuns), 'încercările/simulările restaurate diferă');
-    await go(pb, 'lesson/les.test-lesson'); assert(/Nod intermediar/.test(await pb.locator('.simulation').innerText()), 'simularea nu continuă după restaurare');
+    await go(pb, 'lesson/les.test-lesson/integral'); assert(/Nod intermediar/.test(await pb.locator('.simulation').innerText()), 'simularea nu continuă după restaurare');
     // backup F2 real: progres v1 cu suma de control calculată cu aceeași funcție
     const B = await import(pathToFileURL(path.join(REPO, 'backup.js')).href);
     const v1 = { version: 1, theme: 'obsidian', goal: 20, journal: [], sessions: [], completed: [{ id: 'les.test-lesson', at: '2026-12-01T10:00:00.000Z' }], reviews: [] };

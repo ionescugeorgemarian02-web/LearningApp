@@ -53,10 +53,11 @@ export function todayView(A, root) {
 
   const list = h.el('details', 'plan-details'); list.append(h.el('summary', '', `Planul de azi (${P.total} activități)`));
   for (const e of P.entries) list.append(h.el('p', 'plan-row' + (e.done ? ' done' : ''), (e.done ? '✓ ' : skips.has(key(e)) && e.available ? '↷ ' : e.available ? '○ ' : '– ') + KIND_LABEL[e.kind] + ': ' + entryTitle(A, e) + ' · ~' + e.minutes + ' min'));
-  if (skipped.length) list.append(h.box('actions', h.el('small', '', `Sărite azi: ${skipped.length}.`), h.btn('Reia activitățile sărite', () => { A.todaySkip(plan.createdAt, null); A.render(); }, 'secondary')));
+  const skippedRow = skipped.length && next ? h.box('resume-row', h.el('span', '', `Sărite azi: ${skipped.length}.`), h.btn('Reia activitățile sărite', () => { A.todaySkip(plan.createdAt, null); A.render(); }, 'secondary small')) : null;
   list.append(...noteNodes);
   list.append(h.box('actions', h.btn('Recompune sesiunea', async () => { if (await A.commit(st => ({ ...st, dailyPlan: null }), 'plan zilnic')) A.render(); }, 'secondary')),
     h.el('small', '', 'Recompune după ce instalezi conținut nou. Răspunsurile date rămân salvate; nimic nu se numără de două ori.'));
+  if (skippedRow) root.append(skippedRow);
   root.append(list);
   // interrupted training series (device preference): one tap to resume
   const open = Object.values(A.prefs('series') ?? {}).filter(s => s && !s.finishedAt && s.pos < (s.itemIds ?? []).length).sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt))[0];

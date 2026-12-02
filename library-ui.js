@@ -78,8 +78,8 @@ export function volumeView(A, root, trackId) {
       const acc = lessonAccess(S, ix, av, l.id), st = lessonStatus(S, ix, l), li = h.el('li', 'lesson-row');
       const state = done.has(l.id) ? '✓ Parcursă' : st.items.attempted ? 'În curs' : acc.open ? 'Nouă' : 'Blocată';
       const body = h.box('lesson-row-body', h.el('span', 'lesson-row-title', l.title), h.el('small', '', `${l.minutes} min · ${state}` + (arr(l.objectives)[0] ? ' · ' + l.objectives[0] : '')));
-      if (acc.open) { const a = h.el('a', 'lesson-row-link'); a.href = '#' + lessonRoute(l.id); a.append(h.el('span', 'lesson-row-mark', done.has(l.id) ? '✓' : st.items.attempted ? '◐' : '○'), body); li.append(a); }
-      else { li.classList.add('locked'); li.append(h.el('span', 'lesson-row-mark', '🔒'), body); }
+      if (acc.open) { const a = h.el('a', 'lesson-row-link'); a.href = '#' + lessonRoute(l.id); a.append(h.el('span', 'lesson-row-mark', done.has(l.id) ? '✓ ' : st.items.attempted ? '◐ ' : '○ '), body); li.append(a); }
+      else { li.classList.add('locked'); li.append(h.el('span', 'lesson-row-mark', '🔒 '), body); }
       list.append(li);
     }
     c.append(list);
@@ -101,14 +101,14 @@ export function sourcesView(A, root) {
   for (const b of bk) {
     const row = h.box('source-row', h.el('p', 'source-title', b.source.title), h.el('small', '', arr(b.source.authors).join(', ') + ' · ' + (b.source.edition ?? '') + ' · ' + (b.readInFull ? 'citită integral' : ACCESS_LABEL[b.source.access] ?? b.source.access)));
     const acts = h.box('actions'); if (b.guide) acts.append(A.link('Ghidul cărții', lessonRoute(b.guide.id), 'secondary small'));
-    if (b.source.url) { const a = h.el('a', 'btn secondary small', 'Pagina cărții'); a.href = b.source.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; acts.append(a); }
+    if (/^https:\/\//.test(b.source.url ?? '')) { const a = h.el('a', 'btn secondary small', 'Pagina cărții'); a.href = b.source.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; acts.append(a); }
     row.append(acts); d1.append(row);
   }
   const papers = [...ix.sources.values()].filter(s => s.kind !== 'book').sort((a, b) => (a.title < b.title ? -1 : 1));
   const d2 = h.el('details', 'papers'); d2.append(h.el('summary', '', `Lucrări academice consultate (${papers.length})`));
   for (const s of papers) {
     const row = h.box('source-row', h.el('p', 'source-title', arr(s.authors).join(', ') + (s.year ? ` (${s.year})` : '') + ' — ' + s.title), h.el('small', '', (ACCESS_LABEL[s.access] ?? s.access) + ' · consultat: ' + arr(s.consulted).join('; ')));
-    if (s.url) { const a = h.el('a', '', 'Deschide sursa'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; row.append(a); }
+    if (/^https:\/\//.test(s.url ?? '')) { const a = h.el('a', '', 'Deschide sursa'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; row.append(a); }
     d2.append(row);
   }
   root.append(d1, d2, registryDetails(A));

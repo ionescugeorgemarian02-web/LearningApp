@@ -63,7 +63,7 @@ test('index.html: CSP strict în meta (default-src self, fără unsafe-*, fără
   assert.ok(!/\son\w+\s*=/.test(read('index.html')), 'handler inline în index.html');
 });
 test('cod: niciun innerHTML/eval/new Function/document.write; legăturile externe sunt https cu rel noopener noreferrer', () => {
-  for (const f of ['app.js', 'safety-ui.js', 'storage.js', 'library.js', 'catalog-view.js', 'full-backup.js', 'published.js']) {
+  for (const f of ['app.js', 'safety-ui.js', 'storage.js', 'library.js', 'catalog-view.js', 'full-backup.js', 'published.js', 'learn-ui.js', 'train-ui.js', 'today-ui.js', 'lesson-ui.js', 'library-ui.js', 'progress-ui.js', 'access.js', 'lesson-flow.js', 'exercise-ui.js']) {
     const src = read(f); assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function|importScripts/.test(src), f);
   }
   const app = read('app.js'); assert.match(app, /urlProblem\(s\.url\)/); assert.match(app, /noopener noreferrer/);

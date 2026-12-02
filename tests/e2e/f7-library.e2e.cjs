@@ -70,10 +70,10 @@ async function noOverflow(page, where) {
     await approve(page, 'Proprietar Test', 'APROB PENTRU UZ PERSONAL');
     assert(page.notes.some(n => /Pachet: Volumul I/.test(n)), 'confirmarea importului nu a apărut');
     await go(page, 'library');
-    const lib = await mainText(page);
-    assert(/Volumul I — Învățare, memorie și metacogniție/.test(lib), 'volumul nu apare în bibliotecă');
+    assert(/Învățare, memorie și metacogniție/.test(await mainText(page)), 'volumul nu apare în bibliotecă');
+    await go(page, 'library/trk.vol1'); const lib = await mainText(page);
     assert(/Capitolul 2 · Mecanisme/.test(lib) && /Ghiduri de carte · Volumul I/.test(lib), 'capitolele lipsesc');
-    assert(/Cărți \(7\) și lista de achiziție/.test(lib), 'lista de cărți lipsește');
+    await go(page, 'sources'); assert(/Cărți \(7\) și lista de achiziție/.test(await mainText(page)), 'lista de cărți lipsește');
     await noOverflow(page, 'bibliotecă');
   });
 
@@ -83,8 +83,9 @@ async function noOverflow(page, where) {
     assert(/GHID DE CARTE/.test(t) && /Make It Stick/.test(t), 'banner ghid lipsă');
     assert(/aprobat de tine pentru uz personal/.test(t), 'eticheta de aprobare lipsă');
     assert(/nu a fost citită integral/.test(t), 'avertismentul despre lectură lipsește');
-    await page.locator('button:has-text("Salvează ideea ca fișă")').nth(1).click(); await page.waitForTimeout(700);
-    await page.locator('button:has-text("Salvează ideea ca fișă")').nth(1).click(); await page.waitForTimeout(700);
+    await go(page, 'lesson/les.v1-guide-make-it-stick/pas/1');
+    await page.locator('button:has-text("Salvează ideea ca fișă")').click(); await page.waitForTimeout(700);
+    await page.locator('button:has-text("Salvează ideea ca fișă")').click(); await page.waitForTimeout(700);
     const p = await progressOf(page), ideas = Object.keys(p.personalCards).filter(k => k.startsWith('idea-'));
     assert(ideas.length === 1, 'ideea salvată de ' + ideas.length + ' ori');
     await noOverflow(page, 'ghid');
@@ -92,7 +93,9 @@ async function noOverflow(page, where) {
 
   await test('antrenament: transfer, recapitulare pe capitol, greșelile mele (încercarea se salvează cu lecția ei)', async () => {
     await go(page, 'practice/capitol/mod.v1-c2-mecanisme');
-    assert(/Recapitulare: Capitolul 2/.test(await mainText(page)), 'recapitularea capitolului lipsește');
+    assert(/nu este deblocat/.test(await mainText(page)) && !(await page.locator('.exercise').count()), 'capitolul blocat nu trebuie să ofere exerciții noi');
+    await go(page, 'practice/capitol/mod.v1-c1-fundamente');
+    assert(/Recapitulare: Capitolul 1/.test(await mainText(page)), 'recapitularea capitolului lipsește');
     const ex = page.locator('.exercise').first(), id = await ex.getAttribute('data-item-id');
     // answer with the first option (any result is recorded)
     const first = ex.locator('.choices label').first();
@@ -110,8 +113,8 @@ async function noOverflow(page, where) {
     await approve(page, 'Proprietar Test', 'APROB PENTRU UZ PERSONAL');
     await go(page, 'articulation');
     let t = await mainText(page);
-    assert(/Exercițiul zilei/.test(t) && /nu evaluează vocea, pronunția/.test(t), 'pagina nu se prezintă onest');
-    assert(/Articulation 1 · Claritate/.test(t), 'traseul nu apare');
+    assert(/EXERCIȚIUL ZILEI/i.test(t) && /nu evaluează vocea, pronunția/.test(t) && /Elocvență/.test(t), 'pagina nu se prezintă onest');
+    assert(/Traseul în cinci etape/.test(t) && /Claritate/.test(t) && !/Articulation Training/.test(await page.locator('h1').innerText()), 'traseul nu apare');
     const ex = page.locator('.exercise').first();
     await ex.locator('textarea[aria-label="Răspunsul tău"]').fill('Prima mea variantă: propun ideea principală la început.');
     await ex.locator('button:has-text("Compară cu exemplele")').click();
@@ -146,8 +149,8 @@ async function noOverflow(page, where) {
     assert(cached.every(Boolean), 'modulele noi nu sunt în cache: ' + cached);
     await ctx.setOffline(true);
     await page.reload(); await page.waitForTimeout(1500);
-    await go(page, 'library'); assert(/Volumul III/.test(await mainText(page)), 'biblioteca offline nu funcționează');
-    await go(page, 'articulation'); assert(/Exercițiul zilei/.test(await mainText(page)), 'Articulation offline nu funcționează');
+    await go(page, 'library'); assert(/VOLUMUL III/i.test(await mainText(page)), 'biblioteca offline nu funcționează');
+    await go(page, 'articulation'); assert(/EXERCIȚIUL ZILEI/i.test(await mainText(page)), 'Elocvența offline nu funcționează');
     await ctx.setOffline(false);
   });
 

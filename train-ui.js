@@ -1,6 +1,6 @@
 // Training screens (F8): choose sections (volumes/chapters) and run one exercise at a time, with a result at the end;
 // progress per section; one-step installation of the library published with the app.
-// Text is set only through the h-helpers (textContent), never innerHTML. `A` is the API passed by app.js.
+// Text is set only through the h-helpers (textContent only, never HTML strings). `A` is the API passed by app.js.
 import { sectionItems, seriesSummary, sectionProgress, itemPlaces, SECTION_KINDS } from './learn.js';
 
 const arr = x => (Array.isArray(x) ? x : []);

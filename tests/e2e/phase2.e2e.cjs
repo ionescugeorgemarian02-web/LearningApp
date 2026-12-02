@@ -135,7 +135,7 @@ async function backupModule() { return import(pathToFileURL(path.join(REPO, 'bac
     page.dialogPlan.push({ accept: false }); await page.click('button:has-text("Începe de la zero")'); await page.waitForTimeout(300);
     assert((await mainText(page)).includes('Datele tale sunt protejate'), 'resetare după refuz');
     page.dialogPlan.push({ accept: true, text: 'resetare' }); await page.click('button:has-text("Începe de la zero")'); await page.waitForTimeout(800);
-    assert((await mainText(page)).includes('Construiește-ți competențele'), 'aplicația nu a pornit după resetare: ' + (await mainText(page)).slice(0, 120));
+    assert((await mainText(page)).includes('Astăzi'), 'aplicația nu a pornit după resetare: ' + (await mainText(page)).slice(0, 120));
     assert(await page.evaluate(k => localStorage.getItem(k), LEGACY_KEY) === BAD, 'cheia veche a fost modificată');
     await go(page, 'settings'); await page.waitForTimeout(600);
     assert((await mainText(page)).includes('MARKER') === false && (await mainText(page)).includes('Date izolate'), 'secțiunea Date izolate lipsește');
