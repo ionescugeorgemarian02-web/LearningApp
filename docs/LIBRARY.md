@@ -42,7 +42,7 @@ Fiecare volum are cinci capitole editoriale (fundamente → mecanisme → dovezi
 - **Volumul IV**: Interese, alternative, valoare · Ancore, emoții, influență · Dovezi și mituri · Conversații dificile, încredere, manipulare · Integrare: negocierea cu furnizorul · 7 ghiduri.
 - **Volumul V**: Ce înseamnă să conduci · Siguranță psihologică și informație în grup · Dovezi și limite · Sisteme, strategie, putere · Integrare: incidentul de calitate · 8 ghiduri.
 
-Fiecare ghid de carte are aceleași secțiuni: identitatea cărții (ediție, ISBN), ce susține cartea după descrierea editorului, ce spune cercetarea despre temă (cu afirmații legate de lucrări verificate), limite, aplicare și exerciții. Ghidul spune explicit că rezumatul nu vine din citirea cărții.
+Ghidurile de carte au **3–6 secțiuni** (32 din 36 au patru secțiuni de text), plus exerciții: ce este ghidul (avertismentul că nu e rezumatul cărții), identitatea cărții (ediție, ISBN), ideea centrală prin cercetarea autorilor sau a domeniului, relația cu cercetarea și limitele, aplicarea profesională, legături în bibliotecă. **Nu au cele 10 secțiuni cerute inițial**: secțiunile care ar cere conținutul cărții (structura pe capitole, argumentele și exemplele autorului) nu pot fi scrise fără lectură, fără a inventa. Ele se adaugă după citirea cărților.
 
 ## 5. Cum ajung pachetele pe telefon (și de ce nu sunt în git)
 

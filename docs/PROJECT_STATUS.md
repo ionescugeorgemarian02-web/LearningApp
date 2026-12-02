@@ -33,7 +33,7 @@ Detalii complete, cifre și lista de achiziție: **`LIBRARY.md`**. Raportul de p
 - `npm run test:e2e`: D1 + F2 (14/14) + F3B (10/10) + F3C (9/9) + F4 (7/7) + **F7 (8/8)**, Chromium cu telefon emulat (Pixel 7).
 
 **Limitări F7:**
-1. **Nicio carte citită integral.** Ghidurile se bazează pe descrierea editorului și pe cercetarea din domeniu și spun asta explicit.
+1. **Nicio carte citită integral.** Ghidurile se bazează pe descrierea editorului și pe cercetarea din domeniu și spun asta explicit. Au 3–6 secțiuni, nu cele 10 cerute: secțiunile care cer conținutul cărții se adaugă doar după lectură.
 2. **64 de lucrări consultate doar prin rezumat**; un singur articol prin text integral (Weinstein și colab., 2018).
 3. **Auditul este făcut de un model AI** și nu este independent; pentru publicare e nevoie de un expert uman.
 4. **Materialele din Drive nu au fost prelucrate** (multe sunt video sau texte clasice inaccesibile din mediul de lucru).
