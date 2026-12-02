@@ -302,10 +302,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-book-tfs"
+    ],
+    "lessons": [
+     "les.v2-guide-thinking-fast-slow"
+    ]
+   }
   },
   {
    "id": "src.book-noise",
@@ -330,10 +342,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-book-noise"
+    ],
+    "lessons": [
+     "les.v2-guide-noise"
+    ]
+   }
   },
   {
    "id": "src.book-superforecasting",
@@ -357,10 +381,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-book-superforecasting"
+    ],
+    "lessons": [
+     "les.v2-guide-superforecasting"
+    ]
+   }
   },
   {
    "id": "src.book-scout-mindset",
@@ -383,10 +419,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-book-scout"
+    ],
+    "lessons": [
+     "les.v2-guide-scout-mindset"
+    ]
+   }
   },
   {
    "id": "src.book-thinking-deciding",
@@ -409,10 +457,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-book-baron"
+    ],
+    "lessons": [
+     "les.v2-guide-thinking-deciding"
+    ]
+   }
   },
   {
    "id": "src.book-intelligence-trap",
@@ -435,10 +495,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-book-intelligence-trap"
+    ],
+    "lessons": [
+     "les.v2-guide-intelligence-trap"
+    ]
+   }
   },
   {
    "id": "src.book-psychology-intelligence-analysis",
@@ -461,10 +533,22 @@
    },
    "bookAccess": "full-text-available",
    "note": "Text integral publicat gratuit de CIA (lucrare a guvernului SUA). Nu l-am putut descărca din container (rețea restricționată).",
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "open",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-book-heuer"
+    ],
+    "lessons": [
+     "les.v2-guide-psychology-intelligence-analysis"
+    ]
+   }
   },
   {
    "id": "src.book-pyramid-principle",
@@ -1972,10 +2056,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-three-heuristics"
+    ],
+    "lessons": [
+     "les.v2-heuristics",
+     "les.v2-guide-thinking-fast-slow"
+    ]
+   }
   },
   {
    "id": "src.kahneman-1979-prospect-theory",
@@ -1998,10 +2095,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-prospect-theory"
+    ],
+    "lessons": [
+     "les.v2-framing",
+     "les.v2-guide-thinking-fast-slow"
+    ]
+   }
   },
   {
    "id": "src.kahneman-2009-intuitive-expertise",
@@ -2024,10 +2134,22 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-intuition-conditions"
+    ],
+    "lessons": [
+     "les.v2-intuition"
+    ]
+   }
   },
   {
    "id": "src.mellers-2014-forecasting-tournament",
@@ -2052,10 +2174,25 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-forecasting-3t"
+    ],
+    "lessons": [
+     "les.v2-forecasting",
+     "les.v2-decision-hygiene",
+     "les.v2-guide-noise",
+     "les.v2-guide-superforecasting"
+    ]
+   }
   },
   {
    "id": "src.morewedge-2015-debiasing",
@@ -2082,10 +2219,24 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-debiasing-training",
+     "clm.v2-debiasing-early"
+    ],
+    "lessons": [
+     "les.v2-debiasing",
+     "les.v2-guide-psychology-intelligence-analysis"
+    ]
+   }
   },
   {
    "id": "src.abrami-2015-critical-thinking",
@@ -2112,10 +2263,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-critical-thinking-instruction",
+     "clm.v2-ct-definition"
+    ],
+    "lessons": [
+     "les.v2-debiasing"
+    ]
+   }
   },
   {
    "id": "src.osc-2015-reproducibility",
@@ -2137,15 +2301,29 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-replication",
+     "clm.v2-replication-predictor"
+    ],
+    "lessons": [
+     "les.v2-replication",
+     "les.v2-guide-thinking-fast-slow"
+    ]
+   }
   },
   {
    "id": "src.stanovich-2000-individual-differences",
    "type": "lucrare academică",
-   "paperKind": "review",
+   "paperKind": "primary",
    "volume": 2,
    "title": "Individual differences in reasoning: Implications for the rationality debate?",
    "authors": [
@@ -2163,10 +2341,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-rationality-debate"
+    ],
+    "lessons": [
+     "les.v2-two-views",
+     "les.v2-guide-thinking-deciding"
+    ]
+   }
   },
   {
    "id": "src.gigerenzer-2011-heuristic-decision",
@@ -2189,10 +2380,22 @@
     "at": "2026-12-02"
    },
    "note": "OpenAlex indică 2010 (online); volumul 62, 2011",
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-heuristics-adaptive"
+    ],
+    "lessons": [
+     "les.v2-two-views"
+    ]
+   }
   },
   {
    "id": "src.moore-2008-overconfidence",
@@ -2215,10 +2418,22 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-overconfidence-types"
+    ],
+    "lessons": [
+     "les.v2-overconfidence"
+    ]
+   }
   },
   {
    "id": "src.pennycook-2019-lazy-not-biased",
@@ -2268,10 +2483,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-debiasing-early",
+     "clm.v2-sources-of-belief"
+    ],
+    "lessons": [
+     "les.v2-debiasing"
+    ]
+   }
   },
   {
    "id": "src.mercier-2011-argumentative-theory",
@@ -2294,10 +2522,25 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-argumentative-theory"
+    ],
+    "lessons": [
+     "les.v2-confirmation",
+     "les.v2-decision-hygiene",
+     "les.v2-guide-scout-mindset",
+     "les.v2-guide-intelligence-trap"
+    ]
+   }
   },
   {
    "id": "src.nickerson-1998-confirmation-bias",
@@ -2319,10 +2562,24 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol2-gandire-critica"
+    ],
+    "claims": [
+     "clm.v2-confirmation-bias"
+    ],
+    "lessons": [
+     "les.v2-confirmation",
+     "les.v2-decision-hygiene",
+     "les.v2-guide-scout-mindset"
+    ]
+   }
   },
   {
    "id": "src.oppenheimer-2006-long-words",
