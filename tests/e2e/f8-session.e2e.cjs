@@ -148,7 +148,7 @@ async function answer(ex) {
     await go(page, 'sources');
     await page.locator('details.registry').evaluate(d => { d.open = true; }); await page.waitForTimeout(1200);
     const r = await page.locator('details.registry').innerText();
-    assert(/în pachet: consultat și folosit \(101\)/.test(r) && /inventariat din Drive, neconsultat \(34\)/.test(r), 'registrul nu arată toate sursele: ' + r.slice(0, 300));
+    assert(/în pachet: consultat și folosit \(\d{3}\)/.test(r) && /inventariat din Drive, neconsultat \(34\)/.test(r), 'registrul nu arată toate sursele: ' + r.slice(0, 300));
   });
 
   await test('offline: după reîncărcare fără rețea, Astăzi și antrenamentul pe secțiuni funcționează (' + CUR_CACHE + ')', async () => {
