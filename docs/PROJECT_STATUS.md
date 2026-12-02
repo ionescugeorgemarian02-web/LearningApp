@@ -1,6 +1,33 @@
 # Starea proiectului
 
-## Punct de reluare (2026-12-02, după F8)
+## Punct de reluare (2026-12-02, după etapa G — pe ramura `claude/wonderful-brown-4xhgtn`, NEINTEGRATĂ în `main`)
+
+1. **Decizia proprietarului:** etapa G este pe ramura de lucru și nu a fost publicată (GitHub Pages servește din `main`). După revizuire, proprietarul decide integrarea în `main`. **Atenție:** integrarea retrage pachetele private de pe site (`content/library/packs/`); biblioteca deja instalată pe telefon rămâne, iar o instalare nouă se face din fișierul bibliotecii (`learningapp-biblioteca.json`, trimis separat).
+2. **De verificat pe telefon (după integrare):** Astăzi ca ecran de pornire, cele cinci destinații, o lecție parcursă pas cu pas (înapoi, ieșire, reluare), antrenamentul pe capitole cu capitolele blocate dezactivate, Elocvența, Progres → Evaluări, Setările din iconița ⚙.
+3. **Următorii pași de conținut:** foaia de parcurs pentru volumele VII–IX (`CURRICULUM_ARCHITECTURE.md` §5c); citirea cărților; decizia despre un repository privat pentru sursele conținutului.
+
+## Etapa G — reorganizarea UX, lecții ghidate, acces unificat, Volumul VI (rezumat)
+
+Detalii: `UX_SPECIFICATION.md` §0 (audit, arhitectură, fluxuri, politica de acces), `LIBRARY.md` (Volumul VI, drepturi), `CURRICULUM_ARCHITECTURE.md` §5b–§5c.
+
+| Livrabil | Fișier | Ce face |
+|---|---|---|
+| Cinci destinații | `app.js`, `index.html` | Astăzi (implicit) · Bibliotecă · Antrenament · Elocvență · Progres; Setări din bara de sus (⚙); logo → Astăzi; rutele vechi (`home`, `train`, `articulation`) sunt aliasuri; fiecare rută secundară evidențiază destinația ei |
+| Politica unică de acces | `access.js` (+ `tests/access.test.js`) | Conținutul nou dintr-un capitol blocat nu poate fi început (lecție, exercițiu nou, diagnostic, selector); ce ai început rămâne accesibil. Corectează ocolirea prin selectorul de capitole, transfer, competență și diagnostic |
+| Lecția ghidată | `lesson-flow.js`, `lesson-ui.js` (+ `tests/lesson-flow.test.js`) | Ecran de deschidere (volum, capitol, durată, obiective, progres, Începe/Continuă) → o etapă pe ecran (segmente, înțelegere, aplicare, simulare, misiune, idei esențiale) → final cu marcare explicită și acțiuni (sesiunea de azi, lecția următoare, repetă greșelile, bibliotecă). Înapoi fără pierderi; reluare la etapa reținută; `/integral` păstrează vederea completă |
+| Bibliotecă | `library-ui.js` | Volume → volum → capitole (obiectiv, competențe, stare de deblocare, lecții cu stare, recapitulare, diagnostic) → lecție; „Surse și bibliografie” (`#sources`), „Salvate” (`#saved`), căutare |
+| Antrenament | `learn-ui.js`, `train-ui.js` | Patru grupuri fără duplicări: pe capitole · personalizat · practică profesională (simulări, misiuni) · recapitulare (fișe scadente); serii un exercițiu pe ecran, cu rezultat; cronometrul este unealtă secundară (`#focus`) |
+| Elocvență | `learn-ui.js` | Destinație proprie (denumire în română), traseul în cinci etape, exercițiul zilei, istoric, vocabular (`#elocventa/vocabular`) |
+| Progres | `progress-ui.js` | File: Rezumat (cele șase noțiuni separate, volume și capitole, competențe, deblocare) · Evaluări (diagnostice) · Istoric (exerciții, serii, timp de concentrare) · Jurnal; fără serii gamificate |
+| Design | `styles.css` (strat G) | Tipografie, spațiere, liste în loc de carduri imbricate, bară mobilă cu etichete de 12 px și ținte ≥ 44 px, text de lecție 17 px, pași fixați jos, focus vizibil, „mișcare redusă”, zone sigure |
+| Drepturi | `build-library.mjs`, `train-ui.js` | Pachetele `private` nu mai sunt servite public: constructorul scrie `content/build/learningapp-biblioteca.json` (neversionat), aplicația îl instalează dintr-un fișier; de pe site se pot instala doar pachete `public` (niciunul acum). Test G7 în `learn.test.js` |
+| Volumul VI | `content/library/src/vol6/` | 6 capitole × 3 lecții + 3 ghiduri, 104 exerciții (44% alegere unică, toate cele 8 tipuri), 2 simulări, 3 misiuni, 28 de fișe, 30 de afirmații, 24 de surse verificate |
+
+**Executat (2026-12-02, pe ramură):** `npm run build:library` 6/6 valide; validatorul în mod „catalog” pe Volumul VI aprobat: valid; `ro_lint` Volumul VI: 0 erori; `npm run check` OK; `npm test` 362/362; `npm run test:py` 23/23; `npm run test:e2e`: D1, F2 14/14, F3B 10/10, F3C 9/9, F4 7/7, F7 8/8, F8 8/8, **G 8/8** (Chromium; Pixel 7 emulat și desktop 1280 px). Rezultatele finale sunt în raportul etapei.
+
+**Limitări G:** neverificat pe telefon real; lecțiile încep cu explicația (nu cu o problemă); modelul de date nu leagă segmentele de exerciții, deci exercițiile vin după explicații; volumele nu au descriere proprie (se afișează competențele); textul conținutului rămâne vizibil în repository-ul public prin `content/library/src/` (vezi `LIBRARY.md` §5); FMEA, mentenanța predictivă și RCM nu au surse academice citite dincolo de rezumat sau descriere publică; nu este „gata pentru producție”.
+
+## Punct de reluare anterior (2026-12-02, după F8 — istoric)
 
 1. **Proprietarul:** deschide aplicația publicată, apasă „Instalează și începe” (cardul de pe Acasă), apoi lucrează din „Astăzi” sau din Training → „Alege secțiunile”. Verifică pe telefonul real și spune ce nu merge.
 2. **Publicare:** proprietarul a confirmat (2026-12-02) că GitHub Pages servește din `main` / `(root)`; orice push pe `main` ajunge pe site. `gh-pages` nu a fost modificată. Site-ul nu a putut fi deschis din sesiune (rețea blocată), deci verificarea live o face proprietarul.
@@ -63,7 +90,7 @@ Detalii complete, cifre și lista de achiziție: **`LIBRARY.md`**. Raportul de p
 
 > **F2–F4 și F7 sunt în `main`.** F4 (motorul pedagogic) este implementată și testată automat. Nu este declarată terminată până la verificarea pe un telefon Android real și calibrarea pragurilor pe date reale. Secțiunile F3B și F3C de mai jos sunt istorice.
 
-Ultima actualizare: 2026-12-02 · Faza curentă: **F8 (instalare din aplicație, sesiuni continue, antrenament pe secțiuni) pe `main`, publicată prin GitHub Pages din `main`; verificarea pe telefon real în așteptare** · Ramura de lucru: `main` (decizia proprietarului: commit direct, fără PR)
+Ultima actualizare: 2026-12-02 · Faza curentă: **G (reorganizare UX, lecții ghidate, acces unificat, Volumul VI) pe ramura `claude/wonderful-brown-4xhgtn`, în așteptarea revizuirii proprietarului; `main` = F8** · Ramura de lucru: `main` (decizia proprietarului: commit direct, fără PR)
 
 ## F4 — motorul pedagogic (rezumat)
 

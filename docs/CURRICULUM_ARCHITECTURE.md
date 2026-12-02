@@ -220,6 +220,25 @@ Principii de învățare aplicate (skillul `learning-science`): un diagnostic î
 
 Diferență față de estimarea din §3: biblioteca actuală are 35 de module, 97 de lecții (din care 36 ghiduri) și 317 exerciții, dar a fost construită pe cinci domenii mari, nu pe cele ~24 de module ale planului anual. Planul anual rămâne ținta; maparea modulelor actuale pe fazele lui nu a fost încă făcută.
 
+## 5c. Etapa G: lecția ghidată, Volumul VI și volumele următoare
+
+**Lecția ghidată.** Fiecare lecție se parcurge o etapă pe ecran, într-o ordine derivată din date (`lesson-flow.js`): segmentele autorului (explicație, exemplu, exemplu rezolvat, avertisment), apoi exercițiile de înțelegere (scop retenție/practică), apoi cele de aplicare (transfer), simulările și misiunea, ideile esențiale (segmentele „summary”) și încheierea. Modelul de date nu leagă un segment de un exercițiu anume, deci aplicația nu pretinde această legătură. Exercițiile folosesc aceeași componentă ca în Antrenament (feedback după fiecare răspuns, explicația variantelor); diagnosticele rămân fără feedback până la final.
+
+**Volumul VI** (6 capitole, 18 lecții + 3 ghiduri): enunțul problemei, cinci de ce și Ishikawa cu limitele lor, A3 și acțiuni puternice; variație comună și specială, diagrame de control, Cp/Cpk, FMEA, CAPA, costul calității; risipă, harta fluxului, takt, timp de ciclu, timp total, WIP, legea lui Little, constrângeri, OEE; strategii de mentenanță, RCM, MTBF, MTTR, disponibilitate, backlog; near-miss, eroare și încălcare, bariere, climat de siguranță, oprirea activității nesigure; indicatori de rezultat și anticipativi, calitatea datelor, benchmarking, planul de îmbunătățire și evaluarea lui. Formulele sunt definiții de lucru; exemplele numerice sunt fictive și marcate. Lecțiile de siguranță spun explicit că nu înlocuiesc procedurile și obligațiile legale.
+
+**Foaia de parcurs pentru volumele următoare** (evaluare, fără conținut construit):
+
+| Direcție | Relevanță pentru utilizator | Suprapuneri | Surse disponibile (de verificat la construire) | Decizie |
+|---|---|---|---|---|
+| Statistică aplicată și analiza datelor | Mare: continuă Vol. VI cap. 2 și 6 | Vol. II (incertitudine), Vol. VI | Manualul NIST/SEMATECH (domeniu public, deja verificat ca existență) — drepturi simple | **Vol. VII (recomandat primul)** |
+| Management de proiect și execuție | Mare pentru un rol de conducere tehnică | Vol. V (strategie), Vol. II (prognoză) | Cercetare despre estimare și eroarea de planificare; standardele de proiect sunt adesea protejate → doar cercetare și surse deschise | **Vol. VIII** |
+| Managementul riscului și decizii sub incertitudine | Mare | Puternică: Vol. II și Vol. VI cap. 2, 4, 5 | Ghiduri instituționale publice, cercetare despre judecată | **Vol. IX**, construit ca integrare (nu repetiție) |
+| Supply chain și stocuri | Medie–mare în producție | Vol. VI cap. 3 (flux, WIP) | Literatură operațională clasică | Ulterior |
+| Management financiar pentru manageri și ingineri | Medie | Puțină | Manuale (protejate) → greu de susținut fără lectură | Ulterior |
+| Managementul schimbării | Medie | Vol. V | Literatură mixtă, multă practică nevalidată | Ulterior, cu prudență |
+| AI și utilizare responsabilă | În creștere | Vol. II (verificarea surselor) | Ghiduri publice ale autorităților; se schimbă rapid | Modul scurt, actualizat des |
+| Digitalizare industrială | Medie | Vol. VI | Mult marketing, puține dovezi | Ulterior |
+
 ## 6. Ce nu face motorul
 
 - Nu evaluează semantic textul liber.

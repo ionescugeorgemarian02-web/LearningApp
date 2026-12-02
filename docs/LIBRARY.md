@@ -1,8 +1,15 @@
-# Biblioteca LearningApp (F7): baza de surse, volumele și starea lor
+# Biblioteca LearningApp: baza de surse, volumele și starea lor
 
 Actualizat: 2026-12-02. Documentul descrie ce există, de unde vine fiecare afirmație și ce **nu** s-a făcut. Cifrele de mai jos sunt numărate de scripturi din pachetele construite, nu estimate.
 
-## 1. Pe scurt
+## 0. Actualizare G (2026-12-02): Volumul VI și separarea drepturilor
+
+- **Volumul VI — Excelență operațională, calitate, fiabilitate și rezolvarea problemelor:** 6 capitole × 3 lecții (rezolvarea problemelor și cauzele; calitate și variație; lean și flux; fiabilitate și mentenanță; siguranță și factor uman; date, indicatori și decizii) + 3 ghiduri de carte. 104 exerciții (alegere unică 44%; și alegere multiplă, identificarea erorii, ordonare, potrivire, completare, rescriere, răspuns deschis cu rubrică), 2 simulări ramificate, 3 misiuni, 28 de fișe, 30 de afirmații.
+- **Surse Volumul VI (24):** 15 lucrări cu DOI verificat în OpenAlex (rezumat citit; Peerally și colab. 2017 citit integral prin PubMed Central); 6 documente instituționale (NIST/SEMATECH capitolele 6 și 8, HSE HSG245 și HSG48, OSHA 3885, raportul Nowlan și Heap — existența, anul și URL-ul verificate prin căutare web; documentele nu au fost deschise); 3 cărți (Learning to See, Managing to Learn, The Goal — doar date de catalog). Lucrări verificate dar fără rezumat (Liu 2013 despre FMEA, Jardine 2006 despre mentenanța bazată pe condiție, Reason 2000) sunt în registru și **nu susțin afirmații**.
+- **Total bibliotecă:** 6 volume, 118 lecții (39 ghiduri), 421 de exerciții, 157 de afirmații, 125 de surse distincte în pachete; registrul are 179 de surse.
+- **Drepturi (audit G):** pachetele sunt marcate `distribution: private`, `channel: authoring`, iar justificările de audit conțin citate scurte din rezumate. În F8 ele fuseseră publicate pe site; pe ramura G nu mai sunt servite public. Constructorul scrie fișierul `content/build/learningapp-biblioteca.json` (neversionat), pe care proprietarul îl păstrează și îl instalează pe fiecare dispozitiv (Astăzi sau Setări → „Fișierul bibliotecii”). Etichetele nu au fost schimbate. **Rămâne de decis:** textul lecțiilor este vizibil în repository-ul public prin `content/library/src/`; o separare completă cere mutarea surselor într-un repository privat (decizia proprietarului).
+
+## 1. Pe scurt (F7)
 
 - **Registrul de surse** (`content/library/sources-master.json`, generat): **152 de surse** — 36 de cărți, 82 de lucrări științifice, 34 de lucrări din inventarul Google Drive (KnowledgeBase-v2).
 - **În pachetele de învățare**: **101 surse distincte** folosite efectiv (36 de cărți + 65 de lucrări).
