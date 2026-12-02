@@ -1,8 +1,8 @@
 # Starea proiectului
 
-## Punct de reluare (2026-12-02, după etapa G — pe ramura `claude/wonderful-brown-4xhgtn`, NEINTEGRATĂ în `main`)
+## Punct de reluare (2026-12-02, după etapa G — integrată în `main` și publicată la cererea proprietarului)
 
-1. **Decizia proprietarului:** etapa G este pe ramura de lucru și nu a fost publicată (GitHub Pages servește din `main`). După revizuire, proprietarul decide integrarea în `main`. **Atenție:** integrarea retrage pachetele private de pe site (`content/library/packs/`); biblioteca deja instalată pe telefon rămâne, iar o instalare nouă se face din fișierul bibliotecii (`learningapp-biblioteca.json`, trimis separat).
+1. **Publicat:** proprietarul a cerut publicarea; ramura a fost integrată în `main` (fast-forward, commit `bf0e2c4`). **Atenție:** integrarea retrage pachetele private de pe site (`content/library/packs/`); biblioteca deja instalată pe telefon rămâne, iar o instalare nouă se face din fișierul bibliotecii (`learningapp-biblioteca.json`, trimis separat).
 2. **De verificat pe telefon (după integrare):** Astăzi ca ecran de pornire, cele cinci destinații, o lecție parcursă pas cu pas (înapoi, ieșire, reluare), antrenamentul pe capitole cu capitolele blocate dezactivate, Elocvența, Progres → Evaluări, Setările din iconița ⚙.
 3. **Următorii pași de conținut:** foaia de parcurs pentru volumele VII–IX (`CURRICULUM_ARCHITECTURE.md` §5c); citirea cărților; decizia despre un repository privat pentru sursele conținutului.
 
@@ -90,7 +90,7 @@ Detalii complete, cifre și lista de achiziție: **`LIBRARY.md`**. Raportul de p
 
 > **F2–F4 și F7 sunt în `main`.** F4 (motorul pedagogic) este implementată și testată automat. Nu este declarată terminată până la verificarea pe un telefon Android real și calibrarea pragurilor pe date reale. Secțiunile F3B și F3C de mai jos sunt istorice.
 
-Ultima actualizare: 2026-12-02 · Faza curentă: **G (reorganizare UX, lecții ghidate, acces unificat, Volumul VI) pe ramura `claude/wonderful-brown-4xhgtn`, în așteptarea revizuirii proprietarului; `main` = F8** · Ramura de lucru: `main` (decizia proprietarului: commit direct, fără PR)
+Ultima actualizare: 2026-12-02 · Faza curentă: **G (reorganizare UX, lecții ghidate, acces unificat, Volumul VI) integrată în `main` și publicată; verificarea pe telefon real în așteptare** · Ramura de lucru: `main` (decizia proprietarului: commit direct, fără PR)
 
 ## F4 — motorul pedagogic (rezumat)
 
