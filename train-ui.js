@@ -51,7 +51,7 @@ function seriesResult(A, root, s, ids) {
 
 // ---------------------------------------------------------------- choose the sections to train
 export function sectionChooser(A, root) {
-  const { h } = A, ix = A.index(), S = A.engine().S, prog = sectionProgress(S, ix), avail = A.engine().avail;
+  const { h } = A, ix = A.index(), S = A.engine().S, prog = sectionProgress(S, ix);
   root.append(h.el('h2', '', 'Sesiune pe secțiuni'), h.el('p', '', 'Bifează volumele sau capitolele pe care vrei să le exersezi, alege tipul și numărul de exerciții. Exercițiile vin pe rând, amestecate între secțiuni: întâi cele neîncercate, apoi cele greșite.'));
   if (!prog.length) { root.append(A.empty('Biblioteca nu este instalată', 'Instalează biblioteca din Acasă sau din Setări.', A.link('Acasă', 'home'))); return; }
   const last = A.prefs('sections') ?? {}, chosen = new Set(arr(last.moduleIds)), boxes = [];
@@ -64,12 +64,16 @@ export function sectionChooser(A, root) {
     const mine = [];
     for (const c of v.chapters) {
       if (!c.items) continue;
-      const cb = h.el('input'); cb.type = 'checkbox'; cb.value = c.id; cb.checked = chosen.has(c.id);
-      const row = h.el('label', 'pick-chapter'); row.append(cb, h.el('span', '', c.title + (avail.get(c.id)?.available === false ? ' 🔒' : '')), h.el('small', '', ` ${c.tried}/${c.items}`));
-      cb.addEventListener('change', () => { all.checked = mine.every(x => x.checked); });
-      mine.push(cb); boxes.push(cb); d.append(row);
+      const acc = A.chapterAccess(c.id), cb = h.el('input'); cb.type = 'checkbox'; cb.value = c.id; cb.checked = chosen.has(c.id) && acc.selectable; cb.disabled = !acc.selectable;
+      const row = h.el('label', 'pick-chapter' + (acc.selectable ? '' : ' locked'));
+      const name = h.box('pick-name', h.el('span', '', (acc.selectable ? '' : '🔒 ') + c.title));
+      if (!acc.selectable) name.append(h.el('small', '', 'Blocat: ' + acc.reason));
+      else if (acc.partial) name.append(h.el('small', '', 'Capitol încă blocat: doar exercițiile pe care le-ai început deja.'));
+      row.append(cb, name, h.el('small', '', ` ${c.tried}/${c.items}`));
+      cb.addEventListener('change', () => { all.checked = mine.length > 0 && mine.every(x => x.checked); });
+      if (acc.selectable) mine.push(cb); boxes.push(cb); d.append(row);
     }
-    all.checked = mine.length > 0 && mine.every(x => x.checked);
+    all.checked = mine.length > 0 && mine.every(x => x.checked); all.disabled = !mine.length;
     all.addEventListener('change', () => { for (const x of mine) x.checked = all.checked; d.open = true; });
     all.addEventListener('click', e => e.stopPropagation());
     form.append(d);
@@ -80,15 +84,15 @@ export function sectionChooser(A, root) {
   for (const n of COUNTS) { const o = h.el('option', '', n + ' exerciții'); o.value = String(n); o.selected = (last.limit ?? 20) === n; count.append(o); }
   form.append(h.box('field', h.el('span', '', 'Ce exersezi'), kind), h.box('field', h.el('span', '', 'Câte exerciții'), count));
   form.append(h.box('actions', h.btn('Începe sesiunea', () => {
-    const moduleIds = boxes.filter(b => b.checked).map(b => b.value);
+    const moduleIds = boxes.filter(b => b.checked && !b.disabled).map(b => b.value);
     if (!moduleIds.length) { h.notify('Bifează cel puțin un capitol sau un volum.'); return; }
     const opts = { moduleIds, kind: kind.value, limit: Number(count.value) };
     A.prefs('sections', opts);
-    const items = sectionItems(A.engine().S, ix, opts);
+    const items = A.openItems(sectionItems(A.engine().S, ix, { ...opts, limit: 500 })).slice(0, opts.limit);
     if (!items.length) { h.notify('Nu există exerciții pentru alegerea făcută (de exemplu, nu ai greșeli în aceste capitole). Alege „Toate exercițiile”.'); return; }
     A.seriesSave(newSeries('sectiuni', 'Antrenament: ' + (moduleIds.length === 1 ? ix.modules.get(moduleIds[0]).title : moduleIds.length + ' capitole'), items, 'practice/sesiune'));
     location.hash = 'practice/serie/sectiuni';
-  }), h.btn('Bifează tot', () => { for (const b of boxes) b.checked = true; for (const x of form.querySelectorAll('.pick-volume input')) x.checked = true; }, 'secondary')));
+  }), h.btn('Bifează tot ce e deschis', () => { for (const b of boxes) b.checked = !b.disabled; for (const x of form.querySelectorAll('.pick-volume input')) x.checked = true; }, 'secondary')));
   root.append(form);
 }
 
@@ -108,27 +112,29 @@ export function sectionProgressCard(A) {
   return c;
 }
 
-// ---------------------------------------------------------------- the library published with the app
-export function bundleCard(A, status, install) {
+// ---------------------------------------------------------------- installing the library (G)
+// Two sources, never mixed up:
+//  • a library FILE kept by the owner (packs labelled «private»: personal use, not for public distribution) — the default;
+//  • packs served with the app, installed from the site ONLY when they are labelled «public» (none at the moment).
+// Either way the owner's approval for personal use is applied on the device, the pack is re-validated and installed through
+// the existing importer; progress is never touched.
+export function installCard(A, { status, installFromSite, installFromFile, compact = false }) {
   const { h } = A;
-  if (!status || !status.needed.length) return null;
-  const update = status.needed.every(p => p.installed);
-  const c = h.card(h.el('span', 'eyebrow', update ? 'ACTUALIZARE DISPONIBILĂ' : 'BIBLIOTECA LEARNINGAPP'),
-    h.el('h2', '', update ? `Versiuni noi pentru ${status.needed.length} volume` : `Instalează biblioteca: ${status.packs.length} volume`));
+  const update = status?.needed?.length && status.needed.every(p => p.installed);
+  const c = h.card(h.el('span', 'eyebrow', update ? 'ACTUALIZARE DISPONIBILĂ' : 'BIBLIOTECA LEARNINGAPP'), h.el('h2', '', update ? `Versiuni noi pentru ${status.needed.length} volume` : 'Instalează biblioteca'));
   c.classList.add('bundle-card');
-  const lessons = status.needed.reduce((n, p) => n + p.entry.lessons, 0), items = status.needed.reduce((n, p) => n + p.entry.items, 0);
-  for (const p of status.needed) c.append(h.el('p', '', '• ' + p.entry.title + (p.installed ? ` (${p.installed} → ${p.entry.version})` : '')));
-  c.append(h.el('p', '', `${lessons} lecții și ${items} exerciții. După instalare, începi direct din „Astăzi” sau din „Antrenament”.`),
-    h.el('p', 'notice', 'Ce instalezi: materiale scrise cu ajutorul unui model AI, cu surse academice verificate (rezumate și date de catalog), fără recenzie academică independentă. Cărțile nu au fost citite integral; ghidurile o spun explicit. Instalând, le aprobi pentru studiul tău personal. Progresul tău nu se modifică.'));
+  if (!compact) c.append(h.el('p', '', 'Biblioteca are șase volume: învățare, gândire critică, comunicare (cu Elocvența), negociere, leadership și excelență operațională. După instalare începi direct din „Astăzi”.'));
+  c.append(h.el('p', 'notice', 'Ce instalezi: materiale scrise cu ajutorul unui model AI, cu surse academice verificate (rezumate și date de catalog), fără recenzie academică independentă. Cărțile nu au fost citite integral; ghidurile o spun explicit. Instalând, le aprobi pentru studiul tău personal. Progresul tău nu se modifică.'));
   const name = h.el('input'); name.maxLength = 120; name.autocomplete = 'name'; name.value = A.prefs('ownerName') ?? ''; name.setAttribute('aria-label', 'Numele tău pentru instalare');
   c.append(h.box('field', h.el('span', '', 'Numele tău (apare în aprobarea înregistrată pe acest telefon)'), name));
-  const go = h.btn(update ? 'Actualizează' : 'Instalează și începe', async () => {
-    if (!name.value.trim()) { h.notify('Scrie-ți numele: aprobarea pentru uz personal se înregistrează pe numele tău.'); name.focus(); return; }
-    go.disabled = true; go.textContent = 'Se instalează…';
-    A.prefs('ownerName', name.value.trim());
-    const ok = await install(name.value.trim());
-    if (!ok) { go.disabled = false; go.textContent = 'Încearcă din nou'; }
-  });
-  c.append(h.box('actions', go));
+  const needName = () => { if (!name.value.trim()) { h.notify('Scrie-ți numele: aprobarea pentru uz personal se înregistrează pe numele tău.'); name.focus(); return null; } A.prefs('ownerName', name.value.trim()); return name.value.trim(); };
+  if (status?.needed?.length) {
+    const go = h.btn(update ? 'Actualizează' : 'Instalează și începe', async () => { const n = needName(); if (!n) return; go.disabled = true; go.textContent = 'Se instalează…'; if (!(await installFromSite(n))) { go.disabled = false; go.textContent = 'Încearcă din nou'; } });
+    c.append(h.box('actions', go));
+  }
+  const file = h.el('input'); file.type = 'file'; file.accept = '.json,application/json'; file.setAttribute('aria-label', 'Fișierul bibliotecii');
+  file.addEventListener('change', async () => { const f = file.files?.[0]; if (!f) return; const n = needName(); if (!n) { file.value = ''; return; } file.disabled = true; try { await installFromFile(f, n); } finally { file.value = ''; file.disabled = false; } });
+  c.append(h.box('field', h.el('span', '', 'Fișierul bibliotecii (learningapp-biblioteca.json sau un volum)'), file),
+    h.el('small', '', 'Volumele sunt marcate pentru uz personal, de aceea nu sunt publicate pe site: fișierul îl primești separat și îl păstrezi tu (de exemplu, în Google Drive). Se instalează o singură dată pe fiecare dispozitiv.'));
   return c;
 }

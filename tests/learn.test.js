@@ -131,16 +131,21 @@ test('progresul pe secțiuni: din încercări și lecții parcurse; totalurile s
   assert.equal(v1.tried, 1); assert.equal(v1.right, 1); assert.ok(v1.lessonsDone >= 1);
 });
 
-test('pachetele publicate cu aplicația sunt identice cu sursele și valide (altfel: npm run build:library)', async () => {
-  const fs = await import('node:fs'), { validatePack } = await import('../tools/content/contract.mjs');
-  const idx = JSON.parse(fs.readFileSync(new URL('../content/library/packs/index.json', import.meta.url), 'utf8'));
-  const built = buildAll({ write: false }).results.map(r => r.pack);
-  assert.equal(idx.packs.length, built.length);
-  for (const b of built) {
-    const e = idx.packs.find(p => p.id === b.pack.id); assert.ok(e, 'lipsește ' + b.pack.id);
-    const body = fs.readFileSync(new URL('../content/library/packs/' + e.file, import.meta.url), 'utf8').trim();
-    assert.equal(body, JSON.stringify(b), 'pachetul publicat ' + e.file + ' nu corespunde surselor; rulează npm run build:library');
-    assert.equal(e.version, b.pack.version);
-    assert.ok(validatePack(JSON.parse(body), { mode: 'authoring' }).ok);
+test('G7: niciun pachet «private» nu este publicat cu aplicația; fișierul bibliotecii conține exact volumele construite', async () => {
+  const fs = await import('node:fs'), path = await import('node:path');
+  const pub = new URL('../content/library/packs/', import.meta.url);
+  if (fs.existsSync(pub)) for (const f of fs.readdirSync(pub).filter(f => f.endsWith('.json') && f !== 'index.json')) {
+    const pk = JSON.parse(fs.readFileSync(new URL(f, pub), 'utf8'));
+    assert.equal(pk.pack.distribution, 'public', 'pachet nepublic în content/library/packs: ' + f);
   }
+  const { execSync } = await import('node:child_process');
+  const tracked = execSync('git ls-files content', { cwd: path.dirname(new URL(import.meta.url).pathname) + '/..' }).toString().split('\n').filter(Boolean);
+  for (const f of tracked.filter(f => f.endsWith('.json'))) {
+    const j = JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
+    assert.ok(!(j.format === 'learningapp.pack' && j.pack?.distribution === 'private'), 'pachet privat versionat în git: ' + f);
+    assert.notEqual(j.format, 'learningapp.library-bundle', 'fișierul bibliotecii nu se versionează: ' + f);
+  }
+  const built = buildAll({ write: false });
+  assert.equal(built.manifest.bundle.packs.length, built.results.length);
+  assert.ok(built.manifest.published.packs.every(p => p.distribution === 'public'));
 });

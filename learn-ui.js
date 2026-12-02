@@ -1,4 +1,4 @@
-// Screens for the content library (F7): volumes and chapters, book guides, practice, Articulation Training, global search,
+// Screens for practice (G: grouped hub), Elocvență, global search, the source registry,
 // and the owner's approval of an «authoring» pack. Text is set only through the h-helpers (textContent), never innerHTML.
 import { MASTERED } from './mastery.js';
 import { reviewSummary, approveForPersonalUse, CONFIRM_PHRASE } from './owner-review.js';
@@ -10,58 +10,9 @@ const ACCESS_LABEL = { open: 'acces liber', 'abstract-only': 'consultat doar rez
 
 const sourceLine = s => arr(s.authors).join(', ') + (s.year ? ` (${s.year})` : '') + ' — ' + s.title;
 
-// ---------------------------------------------------------------- Library: volumes → chapters → lessons; books; sources
-export function libraryVolumes(A, root) {
-  const { h } = A, index = A.index(), vols = volumes(index);
-  if (!vols.length) return false;
-  const eng = A.engine(), S = eng.S;
-  const search = h.el('input'); search.type = 'search'; search.placeholder = 'Caută în toată biblioteca (concepte, cărți, lecții, exerciții)'; search.setAttribute('aria-label', 'Căutare globală');
-  search.addEventListener('keydown', e => { if (e.key === 'Enter' && search.value.trim()) location.hash = 'search/' + encodeURIComponent(search.value.trim()); });
-  root.append(h.card(search, h.box('actions', A.link('Caută', 'search', 'secondary'), A.link('Antrenament', 'practice', 'secondary'), A.link('Articulation Training', 'articulation', 'secondary'))));
-  for (const v of vols) {
-    const sec = h.el('details', 'volume'); sec.open = vols.length === 1;
-    const sum = h.el('summary', '', v.track.title); sec.append(sum);
-    if (A.ownerOnly(v.track.packId)) sec.append(h.el('p', 'notice', 'Conținut scris cu ajutorul unui model AI, verificat automat și aprobat de tine pentru uz personal. Nu are recenzie academică independentă.'));
-    for (const { module: m, lessons } of v.modules) {
-      const done = lessons.filter(l => S.completed.some(c => c.id === l.id)).length, av = eng.avail.get(m.id);
-      const c = h.card(h.el('h3', '', m.title), h.el('p', '', m.description), h.el('small', '', done + ' / ' + lessons.length + ' lecții parcurse'), A.progressBar(lessons.length ? done / lessons.length * 100 : 0));
-      if (av && !av.available) c.append(h.el('p', 'notice', '🔒 ' + av.explanation));
-      for (const l of lessons) { const mark = S.completed.some(x => x.id === l.id) ? '✓ ' : A.lessonLock(l.id) ? '🔒 ' : ''; c.append(A.link(mark + l.title, 'lesson/' + l.id, 'lesson-link')); }
-      const acts = h.box('actions', A.link('Recapitulare capitol', 'practice/capitol/' + m.id, 'secondary'));
-      if (arr(m.diagnosticItemIds).length) acts.append(A.link('Diagnostic', 'diagnostic/' + m.id, 'secondary'));
-      c.append(acts); sec.append(c);
-    }
-    root.append(sec);
-  }
-  const bk = books(index);
-  if (bk.length) {
-    const d = h.el('details', 'books'); d.append(h.el('summary', '', `Cărți (${bk.length}) și lista de achiziție`));
-    d.append(h.el('p', '', 'Edițiile au fost verificate în cataloage. „De procurat” înseamnă că a fost consultată doar descrierea editorială: ghidul explică ideile prin cercetarea verificată, nu înlocuiește cartea.'));
-    for (const b of bk) {
-      const row = h.card(h.el('h3', '', b.source.title), h.el('small', '', arr(b.source.authors).join(', ') + ' · ' + (b.source.edition ?? '') + ' · ' + (b.readInFull ? 'citită integral' : ACCESS_LABEL[b.source.access] ?? b.source.access)));
-      const acts = h.box('actions'); if (b.guide) acts.append(A.link('Ghidul cărții', 'lesson/' + b.guide.id, 'secondary'));
-      if (b.source.url) { const a = h.el('a', 'btn secondary', 'Pagina cărții'); a.href = b.source.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; acts.append(a); }
-      row.append(acts); d.append(row);
-    }
-    root.append(d);
-  }
-  const papers = [...index.sources.values()].filter(s => s.kind !== 'book');
-  if (papers.length) {
-    const d = h.el('details', 'papers'); d.append(h.el('summary', '', `Lucrări academice consultate (${papers.length})`));
-    for (const s of papers.sort((a, b) => (a.title < b.title ? -1 : 1))) {
-      const row = h.box('source-row', h.el('p', '', sourceLine(s)), h.el('small', '', (ACCESS_LABEL[s.access] ?? s.access) + ' · consultat: ' + arr(s.consulted).join('; ')));
-      if (s.url) { const a = h.el('a', '', 'Deschide sursa'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; row.append(a); }
-      d.append(row);
-    }
-    root.append(d);
-  }
-  root.append(registryDetails(A));
-  return true;
-}
-
 // The complete bibliographic registry (152 sources), including the ones not yet used in lessons. Loaded on demand.
-const VOL = ['', 'I', 'II', 'III', 'IV', 'V'];
-function registryDetails(A) {
+const VOL = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
+export function registryDetails(A) {
   const { h } = A, d = h.el('details', 'registry'); d.append(h.el('summary', '', 'Registrul complet de surse (toate sursele adunate)'));
   const body = h.box(''); d.append(h.el('p', '', 'Toate sursele inventariate: cele folosite în lecții, cele verificate bibliografic dar încă nefolosite și materialele din Google Drive încă neprelucrate. Statutul fiecăreia este spus deschis.'), body);
   let loaded = false;
@@ -90,88 +41,143 @@ function registryDetails(A) {
 
 // A practice mode runs as a series: one exercise per screen, automatic move to the next, a result at the end.
 // An unfinished series resumes where it stopped; a finished one shows its result until «Încă o serie».
+// Every list passes through the access policy (access.js): no new exercise from a locked chapter.
 function runMode(A, root, key, title, build, emptyText) {
   let s = A.seriesGet(key);
-  if (!s) { const items = build(); if (!items.length) { root.append(A.h.card(A.h.el('h2', '', title), A.h.el('p', '', emptyText))); return; } s = newSeries(key, title, items, 'practice'); A.seriesSave(s); }
+  if (!s) { const items = A.openItems(build()); if (!items.length) { root.append(A.h.card(A.h.el('h2', '', title), A.h.el('p', '', emptyText), A.link('Înapoi la Antrenament', 'practice', 'secondary'))); return; } s = newSeries(key, title, items, 'practice'); A.seriesSave(s); }
   seriesView(A, root, s);
 }
 
 // ---------------------------------------------------------------- Practice hub (#practice, #practice/<mode>[/<id>])
-const MODES = [['sesiune', 'Pe secțiuni (alegi tu)', 'Bifezi volumele și capitolele, alegi tipul și numărul de exerciții; vin pe rând, cu rezultat la final.'], ['greseli', 'Greșelile mele', 'Exerciții la care ultimul răspuns a fost greșit.'], ['transfer', 'Transfer', 'Aplicarea în situații noi, diferite de lecție.'], ['mixt', 'Recapitulare mixtă', 'Exerciții deja încercate, amestecate între capitole.'], ['vocabular', 'Vocabular activ', 'Termeni precisi pentru comunicarea profesională.'], ['competenta', 'O competență anume', 'Alegi competența și exersezi doar pe ea.']];
-export function practiceHub(A, root, mode, arg) {
-  const { h } = A, index = A.index(), S = A.engine().S;
-  // While a series runs, the screen shows only the exercise (no menu above it); the full menu stays on the other screens.
-  const running = mode && !['sesiune', 'vocabular'].includes(mode) && !(mode === 'competenta' && !arg);
-  if (running) root.append(h.box('actions', A.link('← Antrenament', 'practice', 'secondary'), A.link('Alege secțiunile', 'practice/sesiune', 'secondary')));
-  else {
-    root.append(h.heading('Antrenament', 'Practică personalizată', 'Exerciții alese din progresul tău real. Răspunsurile se salvează și intră în recapitulările din „Astăzi”.'));
-    const nav = h.box('actions'); for (const [m, label] of MODES) nav.append(A.link(label, 'practice/' + m, m === mode ? '' : 'secondary')); root.append(h.card(nav));
-  }
-  if (!index.items.size) { root.append(A.empty('Nicio lecție instalată', 'Antrenamentul folosește exercițiile din pachetele instalate.', A.link('Setări', 'settings'))); return false; }
-  if (!mode) { for (const [m, label, d] of MODES) root.append(h.card(h.el('h3', '', label), h.el('p', '', d), A.link('Începe', 'practice/' + m, ''))); return true; }
-  if (mode === 'sesiune') { sectionChooser(A, root); return true; }
-  if (mode === 'serie') { const s = A.seriesGet(arg); if (s) seriesView(A, root, s); else root.append(A.empty('Nicio sesiune în desfășurare', 'Alege secțiunile și pornește o sesiune nouă.', A.link('Alege secțiunile', 'practice/sesiune', ''))); return true; }
-  if (mode === 'greseli') { runMode(A, root, 'greseli', 'Greșelile mele', () => mistakeItems(S, index, { limit: 20 }), 'Nu ai greșeli recente la revizia curentă a exercițiilor. Bravo — continuă cu „Transfer” sau „Recapitulare mixtă”.'); return true; }
-  if (mode === 'transfer') { runMode(A, root, 'transfer', 'Exerciții de transfer', () => transferItems(S, index), 'Nu există exerciții de transfer.'); return true; }
-  if (mode === 'mixt') { runMode(A, root, 'mixt', 'Recapitulare mixtă', () => mixedItems(S, index), 'Recapitularea mixtă folosește exerciții deja încercate. Începe cu o lecție sau cu o sesiune pe secțiuni.'); return true; }
-  if (mode === 'capitol') {
-    const m = index.modules.get(arg);
-    runMode(A, root, 'capitol/' + arg, 'Recapitulare: ' + (m?.title ?? 'capitol necunoscut'), () => (m ? chapterItems(S, index, arg) : []), 'Capitolul nu există sau nu are exerciții.'); return true;
-  }
-  if (mode === 'vocabular') {
-    root.append(h.el('h2', '', 'Vocabular activ'));
-    const terms = [...index.terms.values()];
-    if (!terms.length) { root.append(h.card(h.el('p', '', 'Nu există vocabular în pachetele instalate.'))); return true; }
-    for (const t of terms) {
-      const c = h.card(h.el('h3', '', t.term), h.el('p', '', t.definition));
-      for (const ex of arr(t.examples)) c.append(h.el('p', 'lesson-text', 'Exemplu: ' + ex));
-      if (arr(t.avoid).length) c.append(h.el('small', '', 'De evitat: ' + t.avoid.join('; ')));
-      c.append(h.btn('Adaugă la fișele mele', () => A.saveIdea({ id: 'vocab-' + t.id.replace(/[^a-z0-9]/gi, '-'), front: 'Ce înseamnă „' + t.term + '” și cum îl folosești?', back: t.definition + (arr(t.examples).length ? ' Exemplu: ' + t.examples[0] : ''), review: null }), 'secondary'));
-      root.append(c);
+// Four groups, each function listed once (docs/UX_SPECIFICATION.md §0.2).
+const GROUPS = [
+  ['Pe capitole', 'Alegi volumele și capitolele deschise; exercițiile vin pe rând, cu rezultat la final.', [['sesiune', 'Alege capitolele', 'Toate, neîncercate, greșite, transfer sau scrise; 10–50 de exerciții.']]],
+  ['Personalizat', 'Exerciții alese din răspunsurile tale.', [['greseli', 'Greșelile mele', 'Exercițiile la care ultimul răspuns a fost greșit.'], ['mixt', 'Recapitulare mixtă', 'Exerciții deja încercate, amestecate între capitole.'], ['competenta', 'O competență anume', 'Alegi competența și exersezi doar pe ea.'], ['transfer', 'Aplicare și transfer', 'Situații noi, diferite de cele din lecții.']]],
+  ['Practică profesională', 'Scenarii ramificate și misiuni de aplicat la locul de muncă.', [['simulari', 'Simulări', 'Decizii într-un scenariu fictiv, cu urmări și debriefing.'], ['misiuni', 'Misiuni practice', 'O acțiune reală de făcut și de notat.']]],
+  ['Recapitulare', 'Repetarea spațiată a fișelor.', [['fise', 'Fișe scadente', 'Fișele din bibliotecă și fișele tale, la intervale crescătoare.']]],
+];
+function practiceHome(A, root) {
+  const { h } = A, index = A.index();
+  root.append(h.heading('Antrenament', 'Practică', 'Exersezi ce ai învățat: un exercițiu pe ecran, feedback după fiecare răspuns, rezultat la final. Răspunsurile intră în recapitulările din „Astăzi”.'));
+  const open = Object.values(A.prefs('series') ?? {}).filter(s => s && !s.finishedAt && s.pos < arr(s.itemIds).length).sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt))[0];
+  if (open) { const c = h.card(h.el('span', 'eyebrow', 'SERIE ÎNTRERUPTĂ'), h.el('h2', '', open.title), h.el('p', '', `Exercițiul ${open.pos + 1} din ${open.itemIds.length}.`), A.link('Continuă seria', 'practice/serie/' + encodeURIComponent(open.key), '')); c.classList.add('resume-card'); root.append(c); }
+  if (!index.items.size) { root.append(A.empty('Biblioteca nu este instalată', 'Antrenamentul folosește exercițiile din biblioteca instalată.', A.link('Instalează biblioteca', 'today', ''))); return; }
+  const counts = { simulari: index.simulations.size, misiuni: index.missions.size, fise: A.dueCards().length };
+  GROUPS.forEach(([title, desc, modes], gi) => {
+    const sec = h.el('section', 'hub-group'); sec.append(h.el('span', 'eyebrow', String.fromCharCode(65 + gi) + ' · ' + title.toUpperCase()), h.el('p', 'group-desc', desc));
+    const list = h.el('div', 'hub-list');
+    for (const [m, label, d] of modes) {
+      const a = h.el('a', 'hub-row'); a.href = '#practice/' + m;
+      a.append(h.box('hub-row-body', h.el('strong', '', label + (m in counts ? ` (${counts[m]})` : '')), h.el('small', '', d)), h.el('span', 'chev', '›'));
+      list.append(a);
     }
-    return true;
-  }
-  if (mode === 'competenta') {
-    const comps = [...index.competencies.values()].sort((a, b) => (a.name < b.name ? -1 : 1));
-    if (!arg) { root.append(h.el('h2', '', 'Alege competența')); const mastery = A.engine().mastery; for (const c of comps) { const m = mastery.get(c.id); root.append(h.card(h.el('h3', '', c.name), h.el('small', '', m ? m.label : ''), A.link('Exersează', 'practice/competenta/' + c.id, 'secondary'))); } return true; }
-    const c = index.competencies.get(arg);
-    runMode(A, root, 'competenta/' + arg, c ? c.name : 'Competență necunoscută', () => (c ? competencyItems(S, index, arg) : []), 'Nu există exerciții pentru această competență.'); return true;
-  }
-  root.append(h.card(h.el('p', '', 'Mod de antrenament necunoscut.'))); return true;
+    sec.append(list); root.append(sec);
+  });
+  root.append(h.box('quick-links', A.link('Fișele mele', 'cards', 'secondary'), A.link('Cronometru de concentrare', 'focus', 'secondary'), A.link('Jurnal', 'journal', 'secondary')));
 }
 
-// ---------------------------------------------------------------- Articulation Training (#articulation)
-export function articulationView(A, root) {
+export function practiceHub(A, root, mode, arg) {
+  const { h } = A, index = A.index(), S = A.engine().S;
+  if (!mode) { practiceHome(A, root); return true; }
+  root.append(h.box('crumbs', A.link('Antrenament', 'practice', 'crumb')));
+  if (!index.items.size && !['fise'].includes(mode)) { root.append(A.empty('Biblioteca nu este instalată', 'Antrenamentul folosește exercițiile din biblioteca instalată.', A.link('Instalează biblioteca', 'today', ''))); return false; }
+  if (mode === 'sesiune') { sectionChooser(A, root); return true; }
+  if (mode === 'serie') { const s = A.seriesGet(arg); if (s) seriesView(A, root, s); else root.append(A.empty('Nicio sesiune în desfășurare', 'Alege capitolele și pornește o sesiune nouă.', A.link('Alege capitolele', 'practice/sesiune', ''))); return true; }
+  if (mode === 'greseli') { runMode(A, root, 'greseli', 'Greșelile mele', () => mistakeItems(S, index, { limit: 20 }), 'Nu ai greșeli recente la revizia curentă a exercițiilor. Continuă cu „Aplicare și transfer” sau cu „Recapitulare mixtă”.'); return true; }
+  if (mode === 'transfer') { runMode(A, root, 'transfer', 'Aplicare și transfer', () => transferItems(S, index, { limit: 200 }).slice(0, 200), 'Nu există exerciții de transfer în capitolele deschise.'); return true; }
+  if (mode === 'mixt') { runMode(A, root, 'mixt', 'Recapitulare mixtă', () => mixedItems(S, index), 'Recapitularea mixtă folosește exerciții deja încercate. Începe cu o lecție sau cu o sesiune pe capitole.'); return true; }
+  if (mode === 'capitol') {
+    const m = index.modules.get(arg);
+    runMode(A, root, 'capitol/' + arg, 'Recapitulare: ' + (m?.title ?? 'capitol necunoscut'), () => (m ? chapterItems(S, index, arg) : []), 'Capitolul nu există, nu are exerciții sau nu este deblocat încă.'); return true;
+  }
+  if (mode === 'vocabular') { location.hash = 'elocventa/vocabular'; return true; }
+  if (mode === 'competenta') {
+    const comps = [...index.competencies.values()].sort((a, b) => (a.name < b.name ? -1 : 1));
+    if (!arg) { root.append(h.heading('Antrenament', 'O competență anume', 'Alege competența; primești exercițiile ei din capitolele deschise.')); const mastery = A.engine().mastery; const list = h.el('div', 'hub-list'); for (const c of comps) { const a = h.el('a', 'hub-row'); a.href = '#practice/competenta/' + encodeURIComponent(c.id); a.append(h.box('hub-row-body', h.el('strong', '', c.name), h.el('small', '', mastery.get(c.id)?.label ?? '')), h.el('span', 'chev', '›')); list.append(a); } root.append(list); return true; }
+    const c = index.competencies.get(arg);
+    runMode(A, root, 'competenta/' + arg, c ? c.name : 'Competență necunoscută', () => (c ? competencyItems(S, index, arg, { limit: 20 }) : []), 'Nu există exerciții pentru această competență în capitolele deschise.'); return true;
+  }
+  if (mode === 'simulari' || mode === 'misiuni') {
+    const sims = mode === 'simulari', list = sims ? [...index.simulations.values()] : [...index.missions.values()];
+    root.append(h.heading('Practică profesională', sims ? 'Simulări' : 'Misiuni practice', sims ? 'Scenarii fictive ramificate: alegi, vezi urmările, citești debriefingul. Progresul se salvează la fiecare pas.' : 'Acțiuni de aplicat în viața reală; notezi ce ai făcut și ce ai observat.'));
+    if (!list.length) root.append(A.empty(sims ? 'Nicio simulare' : 'Nicio misiune', 'Apar după instalarea bibliotecii.', A.link('Astăzi', 'today', '')));
+    for (const x of list) root.append(sims ? A.simCard(x) : A.missionCard(x));
+    return true;
+  }
+  if (mode === 'fise') { cardsReview(A, root); return true; }
+  root.append(h.card(h.el('p', '', 'Mod de antrenament necunoscut.'), A.link('Antrenament', 'practice', 'secondary'))); return true;
+}
+
+// Spaced review of due cards (library cards and personal cards), one card per screen.
+let revealId = null;
+function cardsReview(A, root) {
+  const { h } = A, due = A.dueCards();
+  root.append(h.heading('Recapitulare', 'Fișe scadente', 'Încearcă să-ți amintești răspunsul înainte să-l vezi; apoi alege cât de ușor a fost. Intervalul următor se calculează din răspunsul tău.'));
+  if (!due.length) { root.append(A.empty('Nicio fișă scadentă', 'Fișele devin scadente după lecțiile parcurse și după ideile salvate. Revino mâine.', A.link('Fișele mele', 'cards', 'secondary'))); return; }
+  const c0 = due[0], own = A.raw().personalCards[c0.id], cat = A.catalog().cards.find(x => x.id === c0.id), front = own?.front ?? cat?.front ?? 'Fișă', back = own?.back ?? cat?.back ?? '';
+  const c = h.card(h.el('span', 'eyebrow', `FIȘA 1 DIN ${due.length}`), h.el('h2', '', front));
+  c.classList.add('flashcard');
+  if (revealId === c0.id) {
+    c.append(h.el('p', 'lesson-text', back), h.box('actions', ...[['again', 'Repetă'], ['good', 'Bine'], ['easy', 'Ușor']].map(([r, n]) => h.btn(n, async () => { if (await A.rateCard(c0.id, own ? 'personal' : 'catalog', r)) { revealId = null; A.render(); } }, r === 'good' ? '' : 'secondary'))));
+  } else c.append(h.btn('Arată răspunsul', () => { revealId = c0.id; A.render(); }));
+  root.append(c);
+}
+
+// ---------------------------------------------------------------- Elocvență (#elocventa, #elocventa/vocabular)
+// Written expression only: clarity, structure, concision, argument, executive communication. No voice, no pronunciation,
+// no automatic semantic grading — texts are self-assessed on rubrics after commented good and weak examples.
+export function articulationView(A, root, sub) {
   const { h } = A, index = A.index(), eng = A.engine(), S = eng.S;
-  root.append(h.heading('Articulation Training', 'Exprimarea ideilor, zilnic', 'Antrenament exclusiv în scris: claritate, structură, concizie, argumentare, comunicare executivă. Aplicația nu evaluează vocea, pronunția sau fluența vorbirii; textele tale se autoevaluează pe rubrici, după exemple comentate.'));
+  if (sub === 'vocabular') return vocabularyView(A, root);
+  root.append(h.heading('Elocvență', 'Exprimarea ideilor în scris', 'Claritate, structură, concizie, argumentare și comunicare executivă. Aplicația lucrează doar cu textul scris: nu evaluează vocea, pronunția sau fluența vorbirii, iar textele tale se autoevaluează pe rubrici, după exemple comentate.'));
   const items = articulationItems(index);
-  if (!items.length) { root.append(A.empty('Traseul nu este instalat', 'Importă pachetul Volumului III (Comunicare) din Setări.', A.link('Setări', 'settings'))); return; }
-  const drill = dailyDrill(S, index);
-  root.append(h.el('h2', '', 'Exercițiul zilei'));
-  if (drill) { const l = lessonOfItems(index).get(drill.id); root.append(A.exCard(drill, l ? { id: l.id, rev: l.rev, packId: l.packId } : null, A.exCtx({ continueLabel: 'Gata pentru azi' }))); }
+  if (!items.length) { root.append(A.empty('Traseul nu este instalat', 'Elocvența folosește Volumul III al bibliotecii.', A.link('Instalează biblioteca', 'today', ''))); return; }
+  const drill = A.openItems([dailyDrill(S, index)].filter(Boolean))[0] ?? A.openItems(items.filter(isOpenItem))[0];
+  const daily = h.el('section', 'elo-daily'); daily.append(h.el('span', 'eyebrow', 'EXERCIȚIUL ZILEI'));
+  if (drill) { const l = lessonOfItems(index).get(drill.id); daily.append(A.exCard(drill, l ? { id: l.id, rev: l.rev, packId: l.packId } : null, A.exCtx({ continueLabel: 'Gata pentru azi' }))); }
+  else daily.append(h.el('p', '', 'Exercițiile scrise se deschid pe măsură ce parcurgi etapele traseului.'));
+  root.append(daily);
   const track = [...index.tracks.values()].find(t => t.id === 'trk.articulation');
   if (track) {
-    root.append(h.el('h2', '', 'Traseul'));
+    const sec = h.el('section', 'elo-track'); sec.append(h.el('h2', '', 'Traseul în cinci etape'));
+    const list = h.el('ol', 'stage-list');
     for (const mid of arr(track.moduleIds)) {
       const m = index.modules.get(mid); if (!m) continue;
-      const av = eng.avail.get(m.id), c = h.card(h.el('h3', '', m.title), h.el('p', '', m.description));
-      if (av && !av.available) c.append(h.el('p', 'notice', '🔒 ' + av.explanation));
-      for (const lid of arr(m.lessonIds)) { const l = index.lessons.get(lid); if (l) c.append(A.link((S.completed.some(x => x.id === l.id) ? '✓ ' : A.lessonLock(l.id) ? '🔒 ' : '') + l.title, 'lesson/' + l.id, 'lesson-link')); }
-      for (const cid of arr(m.competencyIds)) { const ms = eng.mastery.get(cid), comp = index.competencies.get(cid); if (ms && comp) c.append(h.el('small', '', comp.name + ': ' + ms.label + (MASTERED.has(ms.status) ? ' ✓' : ''))); }
-      root.append(c);
+      const av = eng.avail.get(m.id), li = h.el('li', 'stage' + (av && !av.available ? ' locked' : ''));
+      li.append(h.el('strong', '', m.title.replace(/^Articulation \d · /, '')), h.el('small', '', m.description));
+      if (av && !av.available) li.append(h.el('small', 'notice', '🔒 ' + av.explanation));
+      for (const lid of arr(m.lessonIds)) { const l = index.lessons.get(lid); if (!l) continue; const acc = A.lessonAccess(l.id); if (acc.open) li.append(A.link((S.completed.some(x => x.id === l.id) ? '✓ ' : '') + l.title, 'lesson/' + l.id, 'list-link')); else li.append(h.el('span', 'locked-lesson', '🔒 ' + l.title)); }
+      for (const cid of arr(m.competencyIds)) { const ms = eng.mastery.get(cid), comp = index.competencies.get(cid); if (ms && comp) li.append(h.el('small', '', comp.name + ': ' + ms.label + (MASTERED.has(ms.status) ? ' ✓' : ''))); }
+      list.append(li);
     }
+    sec.append(list); root.append(sec);
   }
   const hist = writingHistory(S, index).filter(r => items.some(i => i.id === r.item.id));
-  root.append(h.el('h2', '', 'Istoricul tău: prima variantă și cea mai nouă'));
-  if (!hist.length) root.append(h.card(h.el('p', '', 'După primul exercițiu scris, aici apar variantele tale, ca să vezi cum se schimbă formularea.')));
+  const hs = h.el('section', 'elo-history'); hs.append(h.el('h2', '', 'Istoricul tău: prima variantă și cea mai nouă'));
+  if (!hist.length) hs.append(h.el('p', '', 'După primul exercițiu scris, aici apar variantele tale, ca să vezi cum se schimbă formularea.'));
   for (const r of hist) {
     const score = a => a.score == null ? '' : ' · autoevaluare ' + Math.round(a.score * 100) + '%';
     const c = h.card(h.el('h3', '', r.item.prompt.slice(0, 140) + (r.item.prompt.length > 140 ? '…' : '')), h.el('small', '', r.count + (r.count === 1 ? ' variantă' : ' variante')));
     c.append(h.el('p', 'lesson-text', 'Prima (' + new Date(r.first.at).toLocaleDateString('ro-RO') + score(r.first) + '): ' + r.first.response.text));
     if (r.count > 1) c.append(h.el('p', 'lesson-text', 'Cea mai nouă (' + new Date(r.latest.at).toLocaleDateString('ro-RO') + score(r.latest) + '): ' + r.latest.response.text));
+    hs.append(c);
+  }
+  root.append(hs, h.box('quick-links', A.link('Vocabular activ (' + index.terms.size + ')', 'elocventa/vocabular', 'secondary'), A.link('Exerciții de comunicare pe competențe', 'practice/competenta', 'secondary')));
+}
+const isOpenItem = it => it && ['rewrite', 'open-response'].includes(it.type);
+
+function vocabularyView(A, root) {
+  const { h } = A, terms = [...A.index().terms.values()];
+  root.append(h.box('crumbs', A.link('Elocvență', 'elocventa', 'crumb'), h.el('span', 'crumb-current', 'Vocabular activ')),
+    h.heading('Elocvență', 'Vocabular activ', 'Termeni precisi pentru comunicarea profesională: definiția, un exemplu de folosire și formulările de evitat.'));
+  if (!terms.length) { root.append(h.card(h.el('p', '', 'Nu există vocabular în biblioteca instalată.'))); return; }
+  for (const t of terms) {
+    const c = h.card(h.el('h3', '', t.term), h.el('p', '', t.definition));
+    for (const ex of arr(t.examples)) c.append(h.el('p', 'lesson-text', 'Exemplu: ' + ex));
+    if (arr(t.avoid).length) c.append(h.el('small', '', 'De evitat: ' + t.avoid.join('; ')));
+    c.append(h.btn('Adaugă la fișele mele', () => A.saveIdea({ id: 'vocab-' + t.id.replace(/[^a-z0-9]/gi, '-'), front: 'Ce înseamnă „' + t.term + '” și cum îl folosești?', back: t.definition + (arr(t.examples).length ? ' Exemplu: ' + t.examples[0] : ''), review: null }), 'secondary small'));
     root.append(c);
   }
-  root.append(h.box('actions', A.link('Vocabular activ', 'practice/vocabular', 'secondary'), A.link('Toate exercițiile de comunicare', 'practice/competenta', 'secondary')));
 }
 
 // ---------------------------------------------------------------- Global search (#search/<query>)
@@ -190,6 +196,7 @@ export function searchView(A, root, query) {
     const c = h.card(h.el('small', 'eyebrow', KIND[r.kind] ?? r.kind), h.el('h3', '', r.title));
     if (r.snippet) c.append(h.el('p', '', r.snippet));
     if (r.kind === 'lesson' || r.kind === 'guide') c.append(A.link('Deschide', 'lesson/' + r.id, 'secondary'));
+    else if (r.kind === 'volume') c.append(A.link('Deschide volumul', 'library/' + r.id, 'secondary'));
     else if (r.kind === 'chapter') c.append(A.link('Recapitulare capitol', 'practice/capitol/' + r.id, 'secondary'));
     else if (r.kind === 'exercise' && r.lessonId) c.append(A.link('Deschide lecția', 'lesson/' + r.lessonId, 'secondary'));
     else if (r.kind === 'source' && r.url) { const a = h.el('a', 'btn secondary', 'Deschide sursa'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; c.append(a); }

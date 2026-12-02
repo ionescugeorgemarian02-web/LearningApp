@@ -23,7 +23,7 @@ function entryTitle(A, e) {
 // ---------------------------------------------------------------- Astăzi
 export function todayView(A, root) {
   const { h } = A, E = A.engine(), goal = A.raw().goal;
-  root.append(h.heading('Astăzi', 'Sesiunea de azi', 'Compusă din activitatea ta reală: recapitulări scadente, conținut nou, aplicare.'));
+  root.append(h.heading('Astăzi', 'Sesiunea de azi', 'Compusă din activitatea ta reală: recapitulări scadente, o lecție nouă, aplicare și elocvență.'));
   let plan = A.raw().dailyPlan;
   if (!planIsCurrent(plan, E.now, goal)) {
     const s = composeSession({ state: E.S, index: A.index(), now: E.now, goal, availability: E.avail, cards: A.dueCards(), ctx: E.ctx });
@@ -38,10 +38,10 @@ export function todayView(A, root) {
     h.el('p', '', `Progres: ${P.done} din ${P.total} activități · aproximativ ${P.summary.minutesDone} din ${P.summary.minutesTotal} minute estimate.`),
     A.progressBar(P.total ? P.done / P.total * 100 : 0),
     h.el('small', '', `Recapitulări scadente incluse: ${reviews} (maximum ${SESSION.reviewCap} pe zi). Timpul estimat este orientativ și diferă de cronometrul de concentrare.`));
-  head.classList.add('today-head'); root.append(head);
+  head.classList.add('today-head');
   const notes = lastNotes?.createdAt === plan.createdAt ? lastNotes.notes : (P.summary.minutesTotal < goal * SESSION.shortRatio ? [`Sesiunea durează aproximativ ${Math.round(P.summary.minutesTotal)} din ${goal} minute: azi nu există mai mult conținut potrivit (recapitulări scadente, elemente noi în limita zilnică, module deblocate). Nu adăugăm activități fără valoare.`] : []);
-  for (const n of notes) root.append(h.el('p', 'notice', n));
-  if (P.unavailable) root.append(h.el('p', 'notice', `${P.unavailable} activități din plan nu mai există în biblioteca activă și au fost sărite.`));
+  const noteNodes = notes.map(n => h.el('small', 'plan-note', n));
+  if (P.unavailable) noteNodes.push(h.el('small', 'plan-note', `${P.unavailable} activități din plan nu mai există în biblioteca activă și au fost sărite.`));
 
   // Activities the learner chose to skip today (kept on this device only); the session moves on to the next one.
   const skips = A.todaySkips(plan.createdAt), key = e => e.kind + ':' + e.refId;
@@ -49,13 +49,19 @@ export function todayView(A, root) {
   const skipped = P.entries.filter(e => e.available && !e.done && skips.has(key(e)));
   if (!next) root.append(summaryCard(A, P, skipped.length, plan));
   else root.append(nextCard(A, next, plan));
+  root.append(head);
 
-  const list = h.card(h.el('h2', '', 'Planul de azi'));
+  const list = h.el('details', 'plan-details'); list.append(h.el('summary', '', `Planul de azi (${P.total} activități)`));
   for (const e of P.entries) list.append(h.el('p', 'plan-row' + (e.done ? ' done' : ''), (e.done ? '✓ ' : skips.has(key(e)) && e.available ? '↷ ' : e.available ? '○ ' : '– ') + KIND_LABEL[e.kind] + ': ' + entryTitle(A, e) + ' · ~' + e.minutes + ' min'));
   if (skipped.length) list.append(h.box('actions', h.el('small', '', `Sărite azi: ${skipped.length}.`), h.btn('Reia activitățile sărite', () => { A.todaySkip(plan.createdAt, null); A.render(); }, 'secondary')));
+  list.append(...noteNodes);
   list.append(h.box('actions', h.btn('Recompune sesiunea', async () => { if (await A.commit(st => ({ ...st, dailyPlan: null }), 'plan zilnic')) A.render(); }, 'secondary')),
-    h.el('small', '', 'Recompune după ce imporți conținut nou. Răspunsurile date rămân salvate; nimic nu se numără de două ori.'));
-  root.append(list, diagnosticsCard(A, E), modulesCard(A, E));
+    h.el('small', '', 'Recompune după ce instalezi conținut nou. Răspunsurile date rămân salvate; nimic nu se numără de două ori.'));
+  root.append(list);
+  // interrupted training series (device preference): one tap to resume
+  const open = Object.values(A.prefs('series') ?? {}).filter(s => s && !s.finishedAt && s.pos < (s.itemIds ?? []).length).sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt))[0];
+  if (open) root.append(h.box('resume-row', h.el('span', '', `Serie întreruptă: ${open.title} (${open.pos + 1}/${open.itemIds.length})`), A.link('Continuă', 'practice/serie/' + encodeURIComponent(open.key), 'secondary small')));
+  root.append(h.box('quick-links', A.link('Antrenament', 'practice', 'secondary'), A.link('Cronometru de concentrare', 'focus', 'secondary')));
 }
 
 function nextCard(A, e, plan) {
@@ -102,18 +108,6 @@ function summaryCard(A, P, skipped = 0, plan = null) {
   return c;
 }
 
-function diagnosticsCard(A, E) {
-  const { h } = A, c = h.card(h.el('h2', '', 'Diagnostic pe module'));
-  let n = 0;
-  for (const m of A.index().modules.values()) {
-    const st = diagnosticStatus(E.S, A.index(), m); if (!st.available) continue; n++;
-    const label = st.finished ? 'Raport disponibil' : st.record ? `În desfășurare (${st.answered.size} din ${st.record.itemIds.length})` : `${st.items.length} întrebări, fără feedback până la final`;
-    c.append(h.box('actions', h.el('span', '', m.title + ' — ' + label), A.link(st.finished ? 'Vezi raportul' : st.record ? 'Continuă diagnosticul' : 'Începe diagnosticul', 'diagnostic/' + m.id)));
-  }
-  if (!n) c.append(h.el('p', '', 'Modulele instalate nu au itemi de diagnostic validați.'));
-  return c;
-}
-
 export function modulesCard(A, E) {
   const { h } = A, c = h.card(h.el('h2', '', 'Module'), h.el('small', '', 'Un modul se deblochează când competențele prealabile sunt stăpânite (dovezi din încercări, nu lecții citite).'));
   if (!A.index().modules.size) c.append(h.el('p', '', 'Nu există module instalate.'));
@@ -125,9 +119,11 @@ export function modulesCard(A, E) {
 export function diagnosticView(A, root, moduleId) {
   const { h } = A, ix = A.index(), m = ix.modules.get(moduleId);
   if (!m) { root.append(A.empty('Modul indisponibil', 'Modulul nu există în biblioteca activă.', A.link('Astăzi', 'today'))); return; }
-  root.append(h.heading('Diagnostic', m.title, 'Răspunzi fără să vezi dacă ai greșit; rezultatele apar la final.'), A.link('Înapoi la Astăzi', 'today'));
+  root.append(h.box('crumbs', A.link('Bibliotecă', 'library', 'crumb'), A.link('Evaluări', 'progress/evaluari', 'crumb')), h.heading('Diagnostic', m.title, 'Răspunzi fără să vezi dacă ai greșit; rezultatele apar la final și rămân în Progres → Evaluări.'));
   const E = A.engine(), st = diagnosticStatus(E.S, ix, m);
   if (!st.available) { root.append(A.empty('Fără diagnostic', 'Modulul nu are itemi de diagnostic validați. Nu inventăm întrebări.')); return; }
+  const acc = A.diagnosticAccess(m);
+  if (!acc.open) { root.append(h.card(h.el('h2', '', 'Diagnosticul nu este disponibil încă'), h.el('p', '', '🔒 ' + acc.reason), h.el('small', '', 'Diagnosticul unui capitol se poate face după ce capitolul se deschide; capitolele se deschid pe baza dovezilor din exerciții.'))); return; }
   const begin = async () => { const rec = startDiagnostic(m, st.items, Date.now()); if (await A.commit(s => ({ ...s, diagnostics: [...s.diagnostics, rec] }), 'diagnostic')) A.render(); };
   if (!st.record) {
     root.append(h.card(h.el('p', '', `${st.items.length} întrebări evaluate automat. Nu primești feedback până la final.`),
