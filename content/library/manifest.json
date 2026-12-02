@@ -2,9 +2,9 @@
  "generatedAt": "2026-12-02",
  "builder": "tools/content/build-library.mjs",
  "registry": {
-  "total": 151,
+  "total": 152,
   "books": 36,
-  "papers": 81,
+  "papers": 82,
   "drive": 34,
   "driveRecords": 75,
   "driveRejected": [
@@ -14,11 +14,11 @@
    "src-04-protocol-operational",
    "src-02-ghid-curs-influenta"
   ],
-  "inPacks": 49,
+  "inPacks": 65,
   "byVolume": {
    "1": 45,
    "2": 21,
-   "3": 19,
+   "3": 20,
    "4": 36,
    "5": 30
   }
@@ -140,6 +140,90 @@
     "ok": true,
     "errors": 0,
     "warnings": 0
+   }
+  },
+  {
+   "id": "pack.vol3-comunicare",
+   "title": "Volumul III — Comunicare, elocvență, scriere și argumentare (cu traseul Articulation Training)",
+   "version": "1.0.0",
+   "file": "content/build/pack.vol3-comunicare.json",
+   "counts": {
+    "sources": 16,
+    "claims": 18,
+    "concepts": 11,
+    "competencies": 8,
+    "tracks": 2,
+    "modules": 11,
+    "lessons": 24,
+    "items": 81,
+    "cards": 8,
+    "simulations": 1,
+    "missions": 1,
+    "rubrics": 7,
+    "terms": 15
+   },
+   "modules": [
+    {
+     "id": "mod.v3-c1-fundamente",
+     "title": "Capitolul 1 · Fundamente: claritatea din perspectiva cititorului",
+     "lessons": 2
+    },
+    {
+     "id": "mod.v3-c2-mecanisme",
+     "title": "Capitolul 2 · Mecanisme: persuasiunea etică",
+     "lessons": 2
+    },
+    {
+     "id": "mod.v3-c3-dovezi",
+     "title": "Capitolul 3 · Dovezi: cum se învață scrisul",
+     "lessons": 1
+    },
+    {
+     "id": "mod.v3-c4-aplicatii",
+     "title": "Capitolul 4 · Aplicații: e-mailuri, rapoarte, prezentări",
+     "lessons": 2
+    },
+    {
+     "id": "mod.v3-c5-integrare",
+     "title": "Capitolul 5 · Integrare și recapitulare",
+     "lessons": 1
+    },
+    {
+     "id": "mod.v3-ghiduri",
+     "title": "Ghiduri de carte · Volumul III",
+     "lessons": 7
+    },
+    {
+     "id": "mod.ar-1-claritate",
+     "title": "Articulation 1 · Claritate",
+     "lessons": 2
+    },
+    {
+     "id": "mod.ar-2-structura",
+     "title": "Articulation 2 · Structură",
+     "lessons": 2
+    },
+    {
+     "id": "mod.ar-3-concizie",
+     "title": "Articulation 3 · Concizie",
+     "lessons": 1
+    },
+    {
+     "id": "mod.ar-4-argumentare",
+     "title": "Articulation 4 · Argumentare",
+     "lessons": 2
+    },
+    {
+     "id": "mod.ar-5-executiv",
+     "title": "Articulation 5 · Comunicare executivă",
+     "lessons": 2
+    }
+   ],
+   "validation": {
+    "mode": "authoring",
+    "ok": true,
+    "errors": 0,
+    "warnings": 1
    }
   }
  ]

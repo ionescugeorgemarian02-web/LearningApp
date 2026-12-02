@@ -16,11 +16,13 @@ export const mod = (id, title, description, o) => ({ id, title, description, com
 
 // Segments. T = explanation bound to claims (or an explicit reason why it carries no factual claim).
 export const T = (heading, body, claims) => (Array.isArray(claims) ? { type: 'text', heading, body, claimIds: claims } : { type: 'text', heading, body, claimIds: [], claimFreeReason: claims });
-export const EX = (heading, body, claims = []) => ({ type: 'example', heading, body, claimIds: claims });
-export const WE = (heading, body, claims = []) => ({ type: 'worked-example', heading, body, claimIds: claims });
+// Non-'text' segments may carry claims; a string argument (a reason) means the segment carries none.
+const ids = c => (Array.isArray(c) ? c : []);
+export const EX = (heading, body, claims) => ({ type: 'example', heading, body, claimIds: ids(claims) });
+export const WE = (heading, body, claims) => ({ type: 'worked-example', heading, body, claimIds: ids(claims) });
 export const FIC = (heading, body) => ({ type: 'fiction', heading, body, claimIds: [] });
-export const WARN = (heading, body, claims = []) => ({ type: 'warning', heading, body, claimIds: claims });
-export const SUM = (heading, body, claims = []) => ({ type: 'summary', heading, body, claimIds: claims });
+export const WARN = (heading, body, claims) => ({ type: 'warning', heading, body, claimIds: ids(claims) });
+export const SUM = (heading, body, claims) => ({ type: 'summary', heading, body, claimIds: ids(claims) });
 
 export const lesson = (id, moduleId, title, minutes, objectives, segments, o = {}) => ({ id, moduleId, title, minutes, objectives, conceptIds: o.concepts ?? [], segments, itemIds: o.items ?? [], cardIds: o.cards ?? [], simulationIds: o.sims ?? [], ...(o.mission ? { missionId: o.mission } : {}), ...(o.guideFor ? { guideFor: o.guideFor } : {}), ...(o.kind ? { kind: o.kind } : {}) });
 
@@ -34,7 +36,7 @@ export const ord = (id, prompt, sequence, explanation, o) => ({ ...base(id, 'ord
 export const match = (id, prompt, pairs, explanation, o) => ({ ...base(id, 'matching', prompt, o), pairs: pairs.map(([left, right]) => ({ left, right })), explanation });
 export const cloze = (id, prompt, blanks, explanation, o) => ({ ...base(id, 'cloze', prompt, o), blanks, explanation });
 // Written answers: never auto-graded; strong and weak exemplars with commentary + a rubric for honest self-assessment.
-export const rw = (id, prompt, rubricId, strong, weak, o) => ({ ...base(id, o.open ? 'open-response' : 'rewrite', prompt, o), rubricId, exemplars: [{ quality: 'strong', text: strong[0], commentary: strong[1] }, { quality: 'weak', text: weak[0], commentary: weak[1] }], ...(o.source ? { sourceText: o.source } : {}) });
+export const rw = (id, prompt, rubricId, strong, weak, o) => ({ ...base(id, o.open ? 'open-response' : 'rewrite', o.source ? `${prompt} Textul de rescris: „${o.source}”` : prompt, o), rubricId, exemplars: [{ quality: 'strong', text: strong[0], commentary: strong[1] }, { quality: 'weak', text: weak[0], commentary: weak[1] }], ...(o.source ? { sourceText: o.source } : {}) });
 
 export const card = (id, front, back, conceptId, claims = []) => ({ id, front, back, conceptId, claimIds: claims });
 export const rubric = (id, title, criteria) => ({ id, title, criteria: criteria.map(([label, levels]) => ({ label, levels: levels.map(([score, descriptor]) => ({ score, descriptor })) })) });

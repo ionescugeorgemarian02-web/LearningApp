@@ -571,10 +571,23 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-book-pyramid"
+    ],
+    "lessons": [
+     "les.v3-guide-pyramid-principle",
+     "les.ar-answer-first"
+    ]
+   }
   },
   {
    "id": "src.book-made-to-stick",
@@ -598,10 +611,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-book-made-to-stick"
+    ],
+    "lessons": [
+     "les.v3-guide-made-to-stick"
+    ]
+   }
   },
   {
    "id": "src.book-thank-you-for-arguing",
@@ -624,10 +649,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-book-thank-you-arguing"
+    ],
+    "lessons": [
+     "les.v3-guide-thank-you-for-arguing"
+    ]
+   }
   },
   {
    "id": "src.book-sense-of-style",
@@ -650,10 +687,23 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-book-sense-of-style"
+    ],
+    "lessons": [
+     "les.v3-curse",
+     "les.v3-guide-sense-of-style"
+    ]
+   }
   },
   {
    "id": "src.book-on-writing-well",
@@ -676,10 +726,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-book-on-writing-well"
+    ],
+    "lessons": [
+     "les.v3-guide-on-writing-well"
+    ]
+   }
   },
   {
    "id": "src.book-craft-of-research",
@@ -706,10 +768,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-book-craft-research"
+    ],
+    "lessons": [
+     "les.v3-guide-craft-of-research"
+    ]
+   }
   },
   {
    "id": "src.book-elements-of-eloquence",
@@ -732,10 +806,22 @@
    },
    "bookAccess": "metadata",
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-book-eloquence"
+    ],
+    "lessons": [
+     "les.v3-guide-elements-of-eloquence"
+    ]
+   }
   },
   {
    "id": "src.book-getting-to-yes",
@@ -2601,10 +2687,28 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-long-words",
+     "clm.v3-fluency"
+    ],
+    "lessons": [
+     "les.v3-clarity-science",
+     "les.v3-guide-pyramid-principle",
+     "les.v3-guide-on-writing-well",
+     "les.v3-guide-elements-of-eloquence",
+     "les.ar-main-idea",
+     "les.ar-brief"
+    ]
+   }
   },
   {
    "id": "src.okeefe-1999-two-sided-messages",
@@ -2626,10 +2730,26 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-two-sided",
+     "clm.v3-two-sided-moderators"
+    ],
+    "lessons": [
+     "les.v3-two-sided",
+     "les.v3-presentation-prep",
+     "les.v3-guide-thank-you-for-arguing",
+     "les.ar-premises"
+    ]
+   }
   },
   {
    "id": "src.braddock-2016-narratives",
@@ -2652,10 +2772,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-narratives"
+    ],
+    "lessons": [
+     "les.v3-stories",
+     "les.v3-guide-made-to-stick"
+    ]
+   }
   },
   {
    "id": "src.graham-2007-writing-instruction",
@@ -2678,10 +2811,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-writing-instruction"
+    ],
+    "lessons": [
+     "les.v3-writing-evidence",
+     "les.v3-guide-craft-of-research"
+    ]
+   }
   },
   {
    "id": "src.alter-2009-fluency",
@@ -2704,10 +2850,24 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-fluency"
+    ],
+    "lessons": [
+     "les.v3-clarity-science",
+     "les.v3-guide-pyramid-principle",
+     "les.ar-main-idea"
+    ]
+   }
   },
   {
    "id": "src.hornikx-2005-evidence-types",
@@ -2756,10 +2916,24 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-curse-knowledge"
+    ],
+    "lessons": [
+     "les.v3-curse",
+     "les.v3-guide-sense-of-style",
+     "les.ar-complex"
+    ]
+   }
   },
   {
    "id": "src.petty-1986-elm",
@@ -2810,10 +2984,23 @@
     "at": "2026-12-02"
    },
    "note": null,
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-email-egocentrism"
+    ],
+    "lessons": [
+     "les.v3-email-tone",
+     "les.ar-hard-questions"
+    ]
+   }
   },
   {
    "id": "src.reber-1999-fluency-truth",
@@ -2861,10 +3048,22 @@
     "at": "2026-12-02"
    },
    "note": "OpenAlex: 2009 (online)",
-   "status": "verificat bibliografic, nefolosit încă",
-   "consulted": [],
-   "access": null,
-   "usedBy": null
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-speaking-anxiety"
+    ],
+    "lessons": [
+     "les.v3-presentation-prep"
+    ]
+   }
   },
   {
    "id": "src.toulmin-2003-uses-of-argument",
@@ -3798,6 +3997,47 @@
    "consulted": [],
    "access": null,
    "usedBy": null
+  },
+  {
+   "id": "src.scherer-2024-writing-feedback",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 3,
+   "title": "How effective is feedback for L1, L2, and FL learners' writing? A meta-analysis",
+   "authors": [
+    "Sina Scherer",
+    "Steve Graham",
+    "Vera Busse"
+   ],
+   "year": 2024,
+   "venue": "Learning and Instruction",
+   "doi": "10.1016/j.learninstruc.2024.101961",
+   "url": "https://doi.org/10.1016/j.learninstruc.2024.101961",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W4399992966",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol3-comunicare"
+    ],
+    "claims": [
+     "clm.v3-writing-feedback",
+     "clm.v3-peer-feedback"
+    ],
+    "lessons": [
+     "les.v3-writing-evidence",
+     "les.v3-guide-craft-of-research"
+    ]
+   }
   },
   {
    "id": "drive.aristotle-rhetoric",
