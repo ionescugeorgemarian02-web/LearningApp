@@ -344,5 +344,66 @@
     "warnings": 1
    }
   }
- ]
+ ],
+ "published": {
+  "dir": "content/library/packs",
+  "packs": [
+   {
+    "id": "pack.vol1-invatare",
+    "title": "Volumul I — Știința învățării, memorie și metacogniție",
+    "version": "1.0.0",
+    "hash": "773688a52525fc926dbb256dfd9fa6c9",
+    "file": "pack.vol1-invatare.json",
+    "bytes": 263806,
+    "lessons": 21,
+    "items": 75,
+    "sources": 29
+   },
+   {
+    "id": "pack.vol2-gandire-critica",
+    "title": "Volumul II — Gândire critică, psihologie cognitivă și decizii",
+    "version": "1.0.0",
+    "hash": "c2e2f54a8b0aece2d46eb05fc0998eae",
+    "file": "pack.vol2-gandire-critica.json",
+    "bytes": 156368,
+    "lessons": 18,
+    "items": 56,
+    "sources": 20
+   },
+   {
+    "id": "pack.vol3-comunicare",
+    "title": "Volumul III — Comunicare, elocvență, scriere și argumentare (cu traseul Articulation Training)",
+    "version": "1.0.0",
+    "hash": "d2f95555af555a50442ceec9fcadcf46",
+    "file": "pack.vol3-comunicare.json",
+    "bytes": 198374,
+    "lessons": 24,
+    "items": 81,
+    "sources": 16
+   },
+   {
+    "id": "pack.vol4-negociere",
+    "title": "Volumul IV — Negociere, influență și gestionarea conflictelor",
+    "version": "1.0.0",
+    "hash": "20fea7ead4eed69a8b6c45f09b35ffd8",
+    "file": "pack.vol4-negociere.json",
+    "bytes": 140601,
+    "lessons": 17,
+    "items": 54,
+    "sources": 18
+   },
+   {
+    "id": "pack.vol5-leadership",
+    "title": "Volumul V — Leadership, management, organizații și strategie",
+    "version": "1.0.0",
+    "hash": "a1ee8eada3b95e1bab9d3c39d3492533",
+    "file": "pack.vol5-leadership.json",
+    "bytes": 135007,
+    "lessons": 17,
+    "items": 51,
+    "sources": 18
+   }
+  ]
+ },
+ "versionProblems": []
 }

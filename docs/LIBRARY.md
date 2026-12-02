@@ -44,13 +44,15 @@ Fiecare volum are cinci capitole editoriale (fundamente → mecanisme → dovezi
 
 Ghidurile de carte au **3–6 secțiuni** (32 din 36 au patru secțiuni de text), plus exerciții: ce este ghidul (avertismentul că nu e rezumatul cărții), identitatea cărții (ediție, ISBN), ideea centrală prin cercetarea autorilor sau a domeniului, relația cu cercetarea și limitele, aplicarea profesională, legături în bibliotecă. **Nu au cele 10 secțiuni cerute inițial**: secțiunile care ar cere conținutul cărții (structura pe capitole, argumentele și exemplele autorului) nu pot fi scrise fără lectură, fără a inventa. Ele se adaugă după citirea cărților.
 
-## 5. Cum ajung pachetele pe telefon (și de ce nu sunt în git)
+## 5. Cum ajung pachetele pe telefon
 
-1. `npm run build:library` scrie cele cinci pachete în `content/build/` (dosar exclus din git, conform porții G7: pachetele cu surse „toate drepturile rezervate” sunt private și nu se publică în repository-ul public).
-2. În aplicație: **Setări → Import pachet** → alegi fișierul. Pachetul „în lucru” nu intră direct în bibliotecă: apare un card care arată ce a scris modelul AI, ce cărți nu au fost citite și ce surse au fost consultate doar prin rezumat.
-3. Scrii numele și fraza exactă **APROB PENTRU UZ PERSONAL**. Aplicația adaugă recenzia ta (rol: proprietar) la fiecare element, marchează pachetul „aprobat”, îl verifică din nou cu validatorul complet și abia apoi îl importă prin importatorul existent. O frază greșită nu importă nimic.
+**Din 2026-12-02 (F8), la cererea proprietarului, volumele sunt publicate împreună cu aplicația** (`content/library/packs/`). La prima deschidere, aplicația arată cardul „Instalează biblioteca: 5 volume”, cu explicația a ce instalezi (material scris cu ajutorul unui model AI, cu surse verificate, fără recenzie academică independentă, cărți necitite integral). Scrii numele și apeși „Instalează și începe”: aplicația aplică aprobarea ta pentru uz personal fiecărui volum (aceeași funcție `approveForPersonalUse`), îl revalidează complet și îl instalează prin importatorul existent. Când apare o versiune nouă a unui volum, cardul devine „Actualizare disponibilă”.
 
-Aprobarea ta este valabilă **doar pentru uz personal**. Pentru o versiune publică sau comercială, validatorul cere o recenzie de expert și o verificare a drepturilor.
+Calea manuală rămâne: `npm run build:library` scrie și o copie de lucru în `content/build/` (exclusă din git), care se poate importa din Setări → Import pachet, cu fraza `APROB PENTRU UZ PERSONAL`.
+
+Reguli: pachetele publicate trebuie să fie identice cu sursele (verificat de `tests/learn.test.js`), iar orice schimbare de conținut cere creșterea versiunii volumului; altfel constructorul se oprește, pentru că importatorul ar refuza actualizarea.
+
+Aprobarea este valabilă **doar pentru uz personal**. Pentru o versiune declarată publică sau comercială, validatorul cere o recenzie de expert și o verificare a drepturilor.
 
 ## 6. Cărțile (36) și lista de achiziție
 

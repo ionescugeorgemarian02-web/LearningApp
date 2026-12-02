@@ -97,3 +97,50 @@ test('ideea salvată ca fișă respectă limitele fișelor personale și are id 
 test('latestAttempts ignoră itemii necunoscuți', () => {
   assert.equal(latestAttempts(S([{ ...attempt('itm.v1-rp-best', 'correct', NOW), itemId: 'itm.necunoscut' }]), index).size, 0);
 });
+
+// ---- F8: training by sections
+import { sectionItems, seriesSummary, sectionProgress, itemPlaces } from '../learn.js';
+test('secțiuni: doar capitolele alese, fără diagnostice, amestecate între capitole; filtrul „greșite” și limita', () => {
+  const mods = ['mod.v1-c2-mecanisme', 'mod.v2-c2-mecanisme'], places = itemPlaces(index);
+  const s = sectionItems(S([]), index, { moduleIds: mods, limit: 12, now: NOW });
+  assert.equal(s.length, 12);
+  assert.ok(s.every(i => mods.includes(places.get(i.id).module.id) && i.purpose !== 'diagnostic'));
+  for (let i = 1; i < s.length; i++) assert.ok(places.get(s[i].id).module.id !== places.get(s[i - 1].id).module.id || i > 2 * Math.min(...mods.map(m => s.filter(x => places.get(x.id).module.id === m).length)) - 1, 'alternează cât timp există din ambele');
+  assert.deepEqual(sectionItems(S([]), index, { moduleIds: mods, kind: 'greseli' }), [], 'fără greșeli, nimic');
+  const wrong = s[0].id;
+  assert.deepEqual(sectionItems(S([attempt(wrong, 'incorrect', NOW - 1)]), index, { moduleIds: mods, kind: 'greseli' }).map(i => i.id), [wrong]);
+  assert.ok(!sectionItems(S([attempt(wrong, 'correct', NOW - 1)]), index, { moduleIds: mods, kind: 'noi', limit: 500 }).some(i => i.id === wrong));
+  assert.deepEqual(sectionItems(S([]), index, { moduleIds: [] }), []);
+});
+
+test('rezultatul seriei: numără prima încercare de după start, o singură dată; sărite; pe secțiuni', () => {
+  const ids = sectionItems(S([]), index, { moduleIds: ['mod.v1-c2-mecanisme'], limit: 4, now: NOW }).map(i => i.id);
+  const start = new Date(NOW - 60000).toISOString();
+  const r = seriesSummary(S([attempt(ids[0], 'correct', NOW - 120000), attempt(ids[0], 'incorrect', NOW - 30000), attempt(ids[0], 'correct', NOW - 20000), attempt(ids[1], 'correct', NOW - 10000)]), index, { itemIds: ids, startedAt: start, skipped: [ids[2]] });
+  assert.equal(r.answered, 2); assert.equal(r.correct, 1); assert.equal(r.incorrect, 1); assert.equal(r.skipped, 1);
+  assert.equal(r.accuracy, 0.5); assert.deepEqual(r.wrongIds, [ids[0]]);
+  assert.equal(r.bySection.length, 1); assert.equal(r.bySection[0].answered, 2);
+});
+
+test('progresul pe secțiuni: din încercări și lecții parcurse; totalurile se potrivesc cu biblioteca', () => {
+  const empty = sectionProgress(S([]), index);
+  assert.equal(empty.length, 6);
+  assert.ok(empty.every(v => v.tried === 0 && v.lessonsDone === 0 && v.items > 0));
+  const id = 'itm.v1-rp-best', st = { ...S([attempt(id, 'correct', NOW)]), completed: [{ id: 'les.v1-retrieval', at: new Date(NOW).toISOString(), rev: 1 }] };
+  const v1 = sectionProgress(st, index).find(v => v.chapters.some(c => c.id === 'mod.v1-c2-mecanisme'));
+  assert.equal(v1.tried, 1); assert.equal(v1.right, 1); assert.ok(v1.lessonsDone >= 1);
+});
+
+test('pachetele publicate cu aplicația sunt identice cu sursele și valide (altfel: npm run build:library)', async () => {
+  const fs = await import('node:fs'), { validatePack } = await import('../tools/content/contract.mjs');
+  const idx = JSON.parse(fs.readFileSync(new URL('../content/library/packs/index.json', import.meta.url), 'utf8'));
+  const built = buildAll({ write: false }).results.map(r => r.pack);
+  assert.equal(idx.packs.length, built.length);
+  for (const b of built) {
+    const e = idx.packs.find(p => p.id === b.pack.id); assert.ok(e, 'lipsește ' + b.pack.id);
+    const body = fs.readFileSync(new URL('../content/library/packs/' + e.file, import.meta.url), 'utf8').trim();
+    assert.equal(body, JSON.stringify(b), 'pachetul publicat ' + e.file + ' nu corespunde surselor; rulează npm run build:library');
+    assert.equal(e.version, b.pack.version);
+    assert.ok(validatePack(JSON.parse(body), { mode: 'authoring' }).ok);
+  }
+});

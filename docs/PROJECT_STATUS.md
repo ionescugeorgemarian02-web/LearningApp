@@ -1,11 +1,30 @@
 # Starea proiectului
 
-## Punct de reluare (2026-12-02, după F7)
+## Punct de reluare (2026-12-02, după F8)
 
-1. **Proprietarul:** primește cele cinci pachete (`content/build/*.json`, trimise în conversație; nu sunt în git). În aplicație: Setări → Import pachet → card de aprobare → nume + `APROB PENTRU UZ PERSONAL`. Apoi verifică pe telefonul real: Bibliotecă, un ghid, Antrenament, Articulation, Căutare, offline.
-2. **Sesiunea următoare de conținut:** citirea efectivă a cărților cumpărate (lista de achiziție în `LIBRARY.md` §6) și înlocuirea afirmațiilor „descriere editorială” cu afirmații din text (cu locator de capitol); prelucrarea materialelor din Drive (34 de lucrări inventariate, neconsultate); diagnostic pentru cele 19 module care nu au; maparea volumelor pe planul anual (`CURRICULUM_ARCHITECTURE.md` §3).
-3. **Validatorul nu a fost modificat.** O încercare a mea (modelul) de a schimba regulile de recenzie din validator a fost oprită automat de sistemul de siguranță; nu am ocolit-o. Aprobarea pentru uz personal folosește regulile existente. Orice schimbare a regulilor rămâne o decizie explicită a proprietarului.
+1. **Proprietarul:** deschide aplicația publicată, apasă „Instalează și începe” (cardul de pe Acasă), apoi lucrează din „Astăzi” sau din Training → „Alege secțiunile”. Verifică pe telefonul real și spune ce nu merge.
+2. **Publicare:** codul din `main` a fost copiat ca un commit nou pe `gh-pages` (fără force push; revenirea se face cu `git revert` pe `gh-pages`). Setarea GitHub Pages nu a putut fi citită din sesiune; dacă site-ul e servit din `main`, push-ul pe `main` ajunge oricum.
+3. **Conținut, sesiunea următoare:** citirea cărților cumpărate și ghiduri cu trimitere la capitole; materialele din Drive; diagnostic pentru modulele care nu au; maparea pe planul anual. La orice schimbare de conținut se crește versiunea volumului.
 4. Comenzi: `npm run build:library`, `npm run check`, `npm test`, `npm run test:py`, `npm run test:e2e`.
+
+## F8 — instalare dintr-un pas, sesiuni continue, antrenament pe secțiuni (rezumat)
+
+| Livrabil | Fișier | Ce face |
+|---|---|---|
+| Biblioteca publicată cu aplicația | `content/library/packs/` (generat de `build-library.mjs`) | Cele 5 volume + `index.json` (versiune, amprentă). Constructorul se oprește dacă conținutul se schimbă fără creșterea versiunii |
+| Instalare dintr-un pas | `train-ui.js` (`bundleCard`), `app.js` (`installBundle`) | Card pe Acasă, Astăzi, Bibliotecă și Setări: spune ce instalezi, cere numele, aplică aprobarea pentru uz personal, revalidează și instalează prin importatorul existent; apoi deschide „Astăzi”. Detectează versiuni noi |
+| Sesiunea de azi continuă | `today-ui.js`, `app.js` (`lesson/<id>/sesiune`) | Lecția se deschide în modul sesiune; „Marchează ca parcursă și continuă sesiunea” te întoarce automat la următoarea activitate. Orice activitate se poate sări și relua. Rezumatul final: activități, corecte, acuratețe, pe volume, progres total (lecții, exerciții, competențe stăpânite) |
+| Antrenament pe secțiuni | `train-ui.js`, `learn.js` (`sectionItems`, `seriesSummary`) | Bifezi volume/capitole, alegi tipul (toate, neîncercate, greșite, transfer, scrise) și numărul (10–50). Un exercițiu pe ecran, trecere la următorul după feedback, „Sari peste”, „Oprește”; rezultat pe secțiuni; „Repetă greșelile”. Se reia după închiderea aplicației |
+| Modurile vechi de antrenament | `learn-ui.js` | Greșeli, transfer, mixt, capitol, competență rulează la fel, pe rând, cu rezultat la final |
+| Progres pe secțiuni | `learn.js` (`sectionProgress`), ecranul Progres | Pe volum și capitol: lecții parcurse, exerciții încercate, corecte; calculat din răspunsurile salvate |
+| Registrul complet de surse | `learn-ui.js` (Bibliotecă) | Toate cele 152 de surse, grupate după statut (folosite, verificate dar nefolosite, din Drive neprelucrate) |
+| Offline | `sw.js` | Cache `v9` (inclusiv `train-ui.js` și registrul de surse) |
+
+Preferințele de dispozitiv (seria în curs, activitățile sărite azi, ultima alegere de secțiuni, numele) stau în `localStorage` (`learningapp.prefs.v1`). Pierderea lor nu pierde progres: răspunsurile sunt în baza de progres și în backup.
+
+**Executat (2026-12-02):** `npm run check` OK; `npm test` 350/350; `npm run test:py` 23/23; `npm run test:e2e` complet (D1, F2 14/14, F3B 10/10, F3C 9/9, F4 7/7, F7 8/8, **F8 8/8**), Chromium cu telefon emulat (Pixel 7).
+
+**Limitări F8:** trecerea la exercițiul următor se face cu butonul de după feedback (nu automat, ca să poți citi explicația); preferințele de dispozitiv nu intră în backup; aprobarea instalează toate volumele odată (nu pe rând); neverificat pe telefon real; nu este „gata pentru producție”.
 
 ## F7 — biblioteca de conținut (rezumat)
 
@@ -44,7 +63,7 @@ Detalii complete, cifre și lista de achiziție: **`LIBRARY.md`**. Raportul de p
 
 > **F2–F4 și F7 sunt în `main`.** F4 (motorul pedagogic) este implementată și testată automat. Nu este declarată terminată până la verificarea pe un telefon Android real și calibrarea pragurilor pe date reale. Secțiunile F3B și F3C de mai jos sunt istorice.
 
-Ultima actualizare: 2026-12-02 · Faza curentă: **F7 (biblioteca) implementată pe `main`; aprobarea proprietarului și verificarea pe telefon real în așteptare** · Ramura de lucru: `main` (decizia proprietarului: commit direct, fără PR)
+Ultima actualizare: 2026-12-02 · Faza curentă: **F8 (instalare din aplicație, sesiuni continue, antrenament pe secțiuni) pe `main` și publicată; verificarea pe telefon real în așteptare** · Ramura de lucru: `main` (decizia proprietarului: commit direct, fără PR)
 
 ## F4 — motorul pedagogic (rezumat)
 

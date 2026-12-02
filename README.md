@@ -7,7 +7,7 @@ Astăzi (sesiune zilnică cu repetare spațiată și stăpânire pe competențe)
 ## Integrare
 content/catalog.json este intenționat gol. Contractul pachetelor: docs/DATA_CONTRACT.md. Nu adăuga texte fără drept de publicare în repo-ul public. Pachetele personale se pot importa local.
 ## Biblioteca
-Registrul de surse (152: cărți, lucrări, inventarul Drive) și sursele celor cinci volume sunt în content/library/. `npm run build:library` construiește pachetele în content/build/ (exclus din git, pentru că sunt private). Pe telefon: Setări → Import pachet → aprobare cu fraza „APROB PENTRU UZ PERSONAL”. Conținutul este scris de un model AI, cu surse verificate, dar fără recenzie independentă; cărțile nu au fost citite integral. Detalii: docs/LIBRARY.md.
+Registrul de surse (152: cărți, lucrări, inventarul Drive) și sursele celor cinci volume sunt în content/library/. `npm run build:library` construiește pachetele în content/library/packs/ (publicate cu aplicația) și o copie de lucru în content/build/. Pe telefon: cardul „Instalează biblioteca” de pe Acasă (numele + un buton), apoi „Astăzi” sau Training → „Alege secțiunile”. Conținutul este scris de un model AI, cu surse verificate, dar fără recenzie independentă; cărțile nu au fost citite integral. Detalii: docs/LIBRARY.md.
 ## Verificare
 Node: `npm run check`, `npm test`, `npm run test:py`; teste de browser: `npm run test:e2e` (necesită Playwright). Nu necesită npm install. Verificarea manuală pe Android/iOS, offline și accesibilitatea rămân necesare. Pentru modificări ale shell-ului, actualizează versiunea cache din sw.js. Timerul funcționează în timpul sesiunii deschise și nu promite notificări în fundal.
 ## Publicare ulterioară

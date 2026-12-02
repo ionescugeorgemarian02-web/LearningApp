@@ -25,3 +25,12 @@ body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}button,inpu
 
 /* F4: Astăzi, diagnostic, stăpânire */
 .plan-row{color:var(--ink);overflow-wrap:anywhere}.plan-row.done{color:var(--muted)}.locked-lesson{color:var(--muted);padding:6px 0;overflow-wrap:anywhere}.competency-row{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--line)}.competency-row small{overflow-wrap:anywhere}.today-next .exercise{border:0;padding:0;background:transparent}.today-head p,.today-next p{overflow-wrap:anywhere}
+/* F8: section picker, series, results */
+.volume-pick{border:1px solid var(--line);border-radius:12px;padding:6px 10px;display:grid;gap:4px}.volume-pick summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style-position:outside}.volume-pick summary::marker{color:var(--muted)}
+.pick-volume{display:flex;align-items:center;gap:10px;font-weight:650;color:var(--ink);flex:1;min-width:0}.pick-volume span{overflow-wrap:anywhere}
+.pick-chapter{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:44px;padding:4px 0 4px 10px;border-top:1px solid var(--line);color:var(--ink)}.pick-chapter span{overflow-wrap:anywhere}
+.volume-pick input[type=checkbox],.pick-chapter input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;margin:0;accent-color:var(--accent)}
+.section-row{display:grid;gap:4px;padding:8px 0;border-top:1px solid var(--line)}.section-row span{color:var(--ink);overflow-wrap:anywhere}
+.series-head{position:sticky;top:0;z-index:5;box-shadow:var(--shadow)}.series-result .bar,.today-summary .bar{height:10px}
+.volume-progress summary{cursor:pointer;color:var(--ink);font-weight:650;min-height:44px;padding:8px 0}.registry summary,.registry-group summary,.books summary,.papers summary,.volume summary{cursor:pointer;min-height:44px;padding:8px 0}
+.session-banner{border-color:var(--accent)}.btn.small{min-height:44px;font-size:.85rem}

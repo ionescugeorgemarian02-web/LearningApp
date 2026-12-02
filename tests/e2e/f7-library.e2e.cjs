@@ -101,7 +101,7 @@ async function noOverflow(page, where) {
     assert(a, 'încercarea nu s-a salvat'); assert(a.lessonId && a.lessonRev === 1, 'încercarea nu e legată de lecție');
     if (a.result === 'incorrect') { await go(page, 'practice/greseli'); assert((await page.locator(`.exercise[data-item-id="${id}"]`).count()) === 1, 'greșeala nu apare în „Greșelile mele”'); }
     await go(page, 'practice/transfer');
-    assert((await page.locator('.exercise').count()) >= 5, 'prea puține exerciții de transfer');
+    const m = /EXERCIȚIUL 1 DIN (\d+)/.exec(await mainText(page)); assert(m && Number(m[1]) >= 5, 'prea puține exerciții de transfer');
     await noOverflow(page, 'antrenament');
   });
 

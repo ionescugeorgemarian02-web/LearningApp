@@ -2,11 +2,15 @@
 // Builds the library from the compact authoring files in content/library/src/:
 //   content/library/sources-master.json  — the full bibliographic registry (books, papers, Drive inventory) with verification state
 //   content/library/manifest.json        — counts, volume structure, validation results
-//   content/build/<pack>.json            — importable v2 packs, channel «authoring», distribution «private» (NOT committed, G7)
+//   content/build/<pack>.json            — importable v2 packs, channel «authoring», distribution «private» (working copy, not committed)
+//   content/library/packs/<pack>.json    — the same packs, published with the app (owner's decision of 2026-12-02) so the app can
+//                                          install the whole library in one step; index.json lists id, version and content hash.
+//                                          A content change without a version bump stops the build (the importer would refuse it).
 // Every pack is validated with the same validator the app uses (tools/content/contract.mjs). Any error stops the build.
 // AI evidence-audit records (reviewer «model», never independent) are attached to claims with the exact fingerprint; an
 // independent human approval is still required before anything can enter the active catalog (done by the owner in the app).
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validatePack, fingerprintEntity, COLLECTIONS } from './contract.mjs';
@@ -96,7 +100,23 @@ export function buildAll({ write = true } = {}) {
     registry: { total: reg.length, books: BOOKS.length, papers: PAPERS.length, drive: DRIVE.length, driveRecords: DRIVE_RECORD_COUNT, driveRejected: DRIVE_REJECTED, inPacks: inPack.size, byVolume: Object.fromEntries([1, 2, 3, 4, 5].map(v => [v, reg.filter(r => r.volume === v).length])) },
     packs: results.map(({ pack, res }) => ({ id: pack.pack.id, title: pack.pack.title, version: pack.pack.version, file: `content/build/${pack.pack.id}.json`, counts: Object.fromEntries(COLLECTIONS.map(c => [c, pack[c].length])), modules: pack.modules.map(m => ({ id: m.id, title: m.title, lessons: m.lessonIds.length })), validation: { mode: 'authoring', ok: res.ok, errors: res.errors.length, warnings: res.warnings.length } })),
   };
+  // Published copies: same content, compact JSON. The hash covers the pack content (not formatting).
+  const PUB = join(ROOT, 'content', 'library', 'packs');
+  const prevIndex = existsSync(join(PUB, 'index.json')) ? JSON.parse(readFileSync(join(PUB, 'index.json'), 'utf8')) : { packs: [] };
+  const published = results.map(({ pack }) => {
+    const body = JSON.stringify(pack), hash = createHash('sha256').update(body).digest('hex').slice(0, 32);
+    const prev = prevIndex.packs.find(x => x.id === pack.pack.id);
+    const versionProblem = prev && prev.version === pack.pack.version && prev.hash !== hash ? `${pack.pack.id}: conținutul s-a schimbat, dar versiunea a rămas ${pack.pack.version}. Crește versiunea (semver) în content/library/src/<volum>/index.mjs; altfel aplicația nu poate actualiza pachetul.` : null;
+    return { pack, body, entry: { id: pack.pack.id, title: pack.pack.title, version: pack.pack.version, hash, file: `${pack.pack.id}.json`, bytes: Buffer.byteLength(body), lessons: pack.lessons.length, items: pack.items.length, sources: pack.sources.length }, versionProblem };
+  });
+  manifest.published = { dir: 'content/library/packs', packs: published.map(p => p.entry) };
+  manifest.versionProblems = published.map(p => p.versionProblem).filter(Boolean);
   if (write) {
+    if (!manifest.versionProblems.length) {
+      mkdirSync(PUB, { recursive: true });
+      for (const p of published) writeFileSync(join(PUB, p.entry.file), p.body + '\n');
+      writeFileSync(join(PUB, 'index.json'), JSON.stringify({ format: 'learningapp.bundled-library', generatedAt: BUILD_DATE, note: 'Pachete scrise cu ajutorul unui model AI, cu surse verificate, fără recenzie academică independentă. Se instalează în aplicație cu aprobarea utilizatorului pentru uz personal.', packs: published.map(p => p.entry) }, null, 1) + '\n');
+    }
     mkdirSync(join(ROOT, 'content', 'build'), { recursive: true });
     for (const { pack } of results) writeFileSync(join(ROOT, 'content', 'build', pack.pack.id + '.json'), JSON.stringify(pack, null, 1) + '\n');
     writeFileSync(join(ROOT, 'content', 'library', 'sources-master.json'), JSON.stringify({ format: 'learningapp.sources-registry', generatedAt: BUILD_DATE, note: 'Registru bibliografic. «consulted» = ce s-a citit efectiv; o carte «metadata» NU a fost citită integral. Nu conține text din lucrări.', sources: reg }, null, 1) + '\n');
@@ -114,6 +134,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (process.argv.includes('--warnings')) for (const w of res.warnings) console.log('  WARN', w.path, '—', w.msg);
     if (!res.ok) bad++;
   }
+  for (const m of manifest.versionProblems) { console.log('  ERR ', m); bad++; }
   console.log(`Registru: ${manifest.registry.total} surse (${manifest.registry.books} cărți, ${manifest.registry.papers} lucrări, ${manifest.registry.drive} din Drive); în pachete: ${manifest.registry.inPacks}`);
   process.exit(bad ? 1 : 0);
 }

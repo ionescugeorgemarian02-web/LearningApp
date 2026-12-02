@@ -2,19 +2,12 @@
 // and the owner's approval of an «authoring» pack. Text is set only through the h-helpers (textContent), never innerHTML.
 import { MASTERED } from './mastery.js';
 import { reviewSummary, approveForPersonalUse, CONFIRM_PHRASE } from './owner-review.js';
+import { newSeries, seriesView, sectionChooser } from './train-ui.js';
 import { volumes, books, mistakeItems, competencyItems, transferItems, chapterItems, mixedItems, lessonOfItems, dailyDrill, writingHistory, articulationItems, searchLibrary, ideaCard } from './learn.js';
 
 const arr = x => (Array.isArray(x) ? x : []);
 const ACCESS_LABEL = { open: 'acces liber', 'abstract-only': 'consultat doar rezumatul', paywalled: 'acces plătit — de procurat', physical: 'exemplar fizic', unavailable: 'indisponibil' };
 
-function exerciseList(A, root, items, emptyText) {
-  const { h } = A, lessonOf = lessonOfItems(A.index());
-  if (!items.length) { root.append(h.card(h.el('p', '', emptyText))); return; }
-  items.forEach((it, i) => {
-    const l = lessonOf.get(it.id), lesson = l ? { id: l.id, rev: l.rev, packId: l.packId } : null;
-    root.append(A.exCard(it, lesson, A.exCtx({ continueLabel: i + 1 < items.length ? 'Următorul exercițiu' : 'Ai terminat seria' })));
-  });
-}
 const sourceLine = s => arr(s.authors).join(', ') + (s.year ? ` (${s.year})` : '') + ' — ' + s.title;
 
 // ---------------------------------------------------------------- Library: volumes → chapters → lessons; books; sources
@@ -62,24 +55,68 @@ export function libraryVolumes(A, root) {
     }
     root.append(d);
   }
+  root.append(registryDetails(A));
   return true;
 }
 
+// The complete bibliographic registry (152 sources), including the ones not yet used in lessons. Loaded on demand.
+const VOL = ['', 'I', 'II', 'III', 'IV', 'V'];
+function registryDetails(A) {
+  const { h } = A, d = h.el('details', 'registry'); d.append(h.el('summary', '', 'Registrul complet de surse (toate sursele adunate)'));
+  const body = h.box(''); d.append(h.el('p', '', 'Toate sursele inventariate: cele folosite în lecții, cele verificate bibliografic dar încă nefolosite și materialele din Google Drive încă neprelucrate. Statutul fiecăreia este spus deschis.'), body);
+  let loaded = false;
+  d.addEventListener('toggle', async () => {
+    if (!d.open || loaded) return; loaded = true; body.replaceChildren(h.el('p', '', 'Se încarcă registrul…'));
+    try {
+      const r = await fetch('./content/library/sources-master.json'); if (!r.ok) throw Error();
+      const reg = await r.json(), groups = new Map();
+      for (const s of arr(reg.sources)) { const g = groups.get(s.status) ?? []; g.push(s); groups.set(s.status, g); }
+      body.replaceChildren();
+      for (const [status, list] of groups) {
+        const g = h.el('details', 'registry-group'); g.append(h.el('summary', '', `${status} (${list.length})`));
+        for (const s of list.sort((a, b) => (a.volume - b.volume) || (a.title < b.title ? -1 : 1))) {
+          const row = h.box('source-row', h.el('p', '', `Vol. ${VOL[s.volume] ?? '?'} · ${s.type ?? ''} · ${arr(s.authors).join(', ')}${s.year ? ' (' + s.year + ')' : ''} — ${s.title}`));
+          const meta = [s.edition, s.isbn ? 'ISBN ' + s.isbn : null, s.doi ? 'DOI ' + s.doi : null, arr(s.consulted).length ? 'consultat: ' + arr(s.consulted).join('; ') : null].filter(Boolean).join(' · ');
+          if (meta) row.append(h.el('small', '', meta));
+          if (s.url && /^https:\/\//.test(s.url)) { const a = h.el('a', '', 'Deschide'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; row.append(a); }
+          g.append(row);
+        }
+        body.append(g);
+      }
+    } catch { loaded = false; body.replaceChildren(h.el('p', 'notice', 'Registrul nu a putut fi încărcat (ești offline?). Încearcă din nou cu internet.')); }
+  });
+  return d;
+}
+
+// A practice mode runs as a series: one exercise per screen, automatic move to the next, a result at the end.
+// An unfinished series resumes where it stopped; a finished one shows its result until «Încă o serie».
+function runMode(A, root, key, title, build, emptyText) {
+  let s = A.seriesGet(key);
+  if (!s) { const items = build(); if (!items.length) { root.append(A.h.card(A.h.el('h2', '', title), A.h.el('p', '', emptyText))); return; } s = newSeries(key, title, items, 'practice'); A.seriesSave(s); }
+  seriesView(A, root, s);
+}
+
 // ---------------------------------------------------------------- Practice hub (#practice, #practice/<mode>[/<id>])
-const MODES = [['greseli', 'Greșelile mele', 'Exerciții la care ultimul răspuns a fost greșit.'], ['transfer', 'Transfer', 'Aplicarea în situații noi, diferite de lecție.'], ['mixt', 'Recapitulare mixtă', 'Exerciții deja încercate, amestecate între capitole.'], ['vocabular', 'Vocabular activ', 'Termeni precisi pentru comunicarea profesională.'], ['competenta', 'O competență anume', 'Alegi competența și exersezi doar pe ea.']];
+const MODES = [['sesiune', 'Pe secțiuni (alegi tu)', 'Bifezi volumele și capitolele, alegi tipul și numărul de exerciții; vin pe rând, cu rezultat la final.'], ['greseli', 'Greșelile mele', 'Exerciții la care ultimul răspuns a fost greșit.'], ['transfer', 'Transfer', 'Aplicarea în situații noi, diferite de lecție.'], ['mixt', 'Recapitulare mixtă', 'Exerciții deja încercate, amestecate între capitole.'], ['vocabular', 'Vocabular activ', 'Termeni precisi pentru comunicarea profesională.'], ['competenta', 'O competență anume', 'Alegi competența și exersezi doar pe ea.']];
 export function practiceHub(A, root, mode, arg) {
   const { h } = A, index = A.index(), S = A.engine().S;
-  root.append(h.heading('Antrenament', 'Practică personalizată', 'Exerciții alese din progresul tău real. Răspunsurile se salvează și intră în recapitulările din „Astăzi”.'));
-  const nav = h.box('actions'); for (const [m, label] of MODES) nav.append(A.link(label, 'practice/' + m, m === mode ? '' : 'secondary')); root.append(h.card(nav));
+  // While a series runs, the screen shows only the exercise (no menu above it); the full menu stays on the other screens.
+  const running = mode && !['sesiune', 'vocabular'].includes(mode) && !(mode === 'competenta' && !arg);
+  if (running) root.append(h.box('actions', A.link('← Antrenament', 'practice', 'secondary'), A.link('Alege secțiunile', 'practice/sesiune', 'secondary')));
+  else {
+    root.append(h.heading('Antrenament', 'Practică personalizată', 'Exerciții alese din progresul tău real. Răspunsurile se salvează și intră în recapitulările din „Astăzi”.'));
+    const nav = h.box('actions'); for (const [m, label] of MODES) nav.append(A.link(label, 'practice/' + m, m === mode ? '' : 'secondary')); root.append(h.card(nav));
+  }
   if (!index.items.size) { root.append(A.empty('Nicio lecție instalată', 'Antrenamentul folosește exercițiile din pachetele instalate.', A.link('Setări', 'settings'))); return false; }
   if (!mode) { for (const [m, label, d] of MODES) root.append(h.card(h.el('h3', '', label), h.el('p', '', d), A.link('Începe', 'practice/' + m, ''))); return true; }
-  if (mode === 'greseli') { root.append(h.el('h2', '', 'Greșelile mele')); exerciseList(A, root, mistakeItems(S, index), 'Nu ai greșeli recente la revizia curentă a exercițiilor. Bravo — continuă cu „Transfer” sau „Recapitulare mixtă”.'); return true; }
-  if (mode === 'transfer') { root.append(h.el('h2', '', 'Exerciții de transfer')); exerciseList(A, root, transferItems(S, index), 'Nu există exerciții de transfer.'); return true; }
-  if (mode === 'mixt') { root.append(h.el('h2', '', 'Recapitulare mixtă')); exerciseList(A, root, mixedItems(S, index), 'Recapitularea mixtă folosește exerciții deja încercate. Începe cu o lecție.'); return true; }
+  if (mode === 'sesiune') { sectionChooser(A, root); return true; }
+  if (mode === 'serie') { const s = A.seriesGet(arg); if (s) seriesView(A, root, s); else root.append(A.empty('Nicio sesiune în desfășurare', 'Alege secțiunile și pornește o sesiune nouă.', A.link('Alege secțiunile', 'practice/sesiune', ''))); return true; }
+  if (mode === 'greseli') { runMode(A, root, 'greseli', 'Greșelile mele', () => mistakeItems(S, index, { limit: 20 }), 'Nu ai greșeli recente la revizia curentă a exercițiilor. Bravo — continuă cu „Transfer” sau „Recapitulare mixtă”.'); return true; }
+  if (mode === 'transfer') { runMode(A, root, 'transfer', 'Exerciții de transfer', () => transferItems(S, index), 'Nu există exerciții de transfer.'); return true; }
+  if (mode === 'mixt') { runMode(A, root, 'mixt', 'Recapitulare mixtă', () => mixedItems(S, index), 'Recapitularea mixtă folosește exerciții deja încercate. Începe cu o lecție sau cu o sesiune pe secțiuni.'); return true; }
   if (mode === 'capitol') {
-    const m = index.modules.get(arg); root.append(h.el('h2', '', 'Recapitulare: ' + (m?.title ?? 'capitol necunoscut')));
-    if (m) root.append(h.el('p', '', 'Exercițiile capitolului, amestecate. Cele neîncercate sau greșite vin primele.'));
-    exerciseList(A, root, m ? chapterItems(S, index, arg) : [], 'Capitolul nu există sau nu are exerciții.'); return true;
+    const m = index.modules.get(arg);
+    runMode(A, root, 'capitol/' + arg, 'Recapitulare: ' + (m?.title ?? 'capitol necunoscut'), () => (m ? chapterItems(S, index, arg) : []), 'Capitolul nu există sau nu are exerciții.'); return true;
   }
   if (mode === 'vocabular') {
     root.append(h.el('h2', '', 'Vocabular activ'));
@@ -97,8 +134,8 @@ export function practiceHub(A, root, mode, arg) {
   if (mode === 'competenta') {
     const comps = [...index.competencies.values()].sort((a, b) => (a.name < b.name ? -1 : 1));
     if (!arg) { root.append(h.el('h2', '', 'Alege competența')); const mastery = A.engine().mastery; for (const c of comps) { const m = mastery.get(c.id); root.append(h.card(h.el('h3', '', c.name), h.el('small', '', m ? m.label : ''), A.link('Exersează', 'practice/competenta/' + c.id, 'secondary'))); } return true; }
-    const c = index.competencies.get(arg); root.append(h.el('h2', '', c ? c.name : 'Competență necunoscută'));
-    exerciseList(A, root, c ? competencyItems(S, index, arg) : [], 'Nu există exerciții pentru această competență.'); return true;
+    const c = index.competencies.get(arg);
+    runMode(A, root, 'competenta/' + arg, c ? c.name : 'Competență necunoscută', () => (c ? competencyItems(S, index, arg) : []), 'Nu există exerciții pentru această competență.'); return true;
   }
   root.append(h.card(h.el('p', '', 'Mod de antrenament necunoscut.'))); return true;
 }
