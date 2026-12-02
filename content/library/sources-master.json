@@ -1414,6 +1414,125 @@
    }
   },
   {
+   "id": "src.book-learning-to-see",
+   "type": "carte",
+   "volume": 6,
+   "title": "Learning to See: Value Stream Mapping to Add Value and Eliminate MUDA",
+   "authors": [
+    "Mike Rother",
+    "John Shook"
+   ],
+   "year": 1999,
+   "publisher": "Lean Enterprise Institute",
+   "edition": "ediția I (1999)",
+   "isbn": "9780966784305",
+   "doi": null,
+   "url": "https://www.lean.org/learningToSee",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://search.worldcat.org/title/54456550",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-book-lts"
+    ],
+    "lessons": [
+     "les.v6-waste-vsm",
+     "les.v6-guide-learning-to-see"
+    ]
+   }
+  },
+  {
+   "id": "src.book-managing-to-learn",
+   "type": "carte",
+   "volume": 6,
+   "title": "Managing to Learn: Using the A3 Management Process to Solve Problems, Gain Agreement, Mentor and Lead",
+   "authors": [
+    "John Shook"
+   ],
+   "year": 2008,
+   "publisher": "Lean Enterprise Institute",
+   "edition": "ediția I (2008)",
+   "isbn": "9781934109205",
+   "doi": null,
+   "url": "https://lean.org/?p=3342",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://search.worldcat.org/oclc/276865965",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-book-a3"
+    ],
+    "lessons": [
+     "les.v6-a3-prevent",
+     "les.v6-guide-managing-to-learn"
+    ]
+   }
+  },
+  {
+   "id": "src.book-the-goal",
+   "type": "carte",
+   "volume": 6,
+   "title": "The Goal: A Process of Ongoing Improvement",
+   "authors": [
+    "Eliyahu M. Goldratt",
+    "Jeff Cox"
+   ],
+   "year": 2004,
+   "publisher": "North River Press",
+   "edition": "ediție revizuită (ISBN-ul apare în cataloage atât pentru ediția a 3-a revizuită din 2004, cât și pentru cea din 2014; prima ediție: 1984)",
+   "isbn": "9780884271956",
+   "doi": null,
+   "url": "https://openlibrary.org/books/OL18245313M",
+   "verification": {
+    "method": "căutare în cataloage de bibliotecă / pagina editurii",
+    "checkedAt": "https://www.abebooks.com/products/isbn/9780884271956",
+    "at": "2026-12-02"
+   },
+   "bookAccess": "metadata",
+   "note": "Roman de afaceri (ficțiune didactică), nu cercetare.",
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea editorială și datele de catalog"
+   ],
+   "access": "paywalled",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-book-goal"
+    ],
+    "lessons": [
+     "les.v6-constraint-oee",
+     "les.v6-guide-the-goal"
+    ]
+   }
+  },
+  {
    "id": "src.weinstein-2018-teaching-science-learning",
    "type": "lucrare academică",
    "paperKind": "review",
@@ -4491,6 +4610,906 @@
     "lessons": [
      "les.v3-writing-evidence",
      "les.v3-guide-craft-of-research"
+    ]
+   }
+  },
+  {
+   "id": "src.card-2017-five-whys",
+   "type": "lucrare academică",
+   "paperKind": "theory",
+   "volume": 6,
+   "title": "The problem with '5 whys'",
+   "authors": [
+    "Alan J. Card"
+   ],
+   "year": 2017,
+   "venue": "BMJ Quality & Safety",
+   "doi": "10.1136/bmjqs-2016-005849",
+   "url": "https://doi.org/10.1136/bmjqs-2016-005849",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2509748459",
+    "at": "2026-12-02"
+   },
+   "note": "OpenAlex: 2016 (online); volumul 26, 2017",
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-five-whys-popular"
+    ],
+    "lessons": [
+     "les.v6-causes-tools"
+    ]
+   }
+  },
+  {
+   "id": "src.peerally-2017-rca",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 6,
+   "title": "The problem with root cause analysis",
+   "authors": [
+    "Mohammad Farhad Peerally",
+    "Sue Carr",
+    "Justin Waring",
+    "Mary Dixon-Woods"
+   ],
+   "year": 2017,
+   "venue": "BMJ Quality & Safety",
+   "doi": "10.1136/bmjqs-2016-005511",
+   "url": "https://doi.org/10.1136/bmjqs-2016-005511",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2475120410",
+    "at": "2026-12-02"
+   },
+   "note": "OpenAlex: 2016 (online); volumul 26, 2017",
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Text integral (PMC5530340): secțiunea «Introduction»",
+    "Text integral (PMC5530340): secțiunea «The unhealthy quest for 'the' root cause»",
+    "Text integral (PMC5530340): secțiunea «Poorly designed or implemented risk controls»",
+    "Text integral (PMC5530340): secțiunea «Box 1 Lessons not learnt»",
+    "Text integral (PMC5530340): secțiunea «Discussion»",
+    "Text integral (PMC5530340): secțiunea «Confusion about blame»",
+    "Text integral (PMC5530340): secțiunea «The problem of many hands»",
+    "Text integral (PMC5530340): secțiunea «Poorly functioning feedback loops»"
+   ],
+   "access": "open",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-rca-not-single",
+     "clm.v6-weak-actions",
+     "clm.v6-recurrence-example",
+     "clm.v6-proactive-fmea",
+     "clm.v6-blame",
+     "clm.v6-many-hands",
+     "clm.v6-feedback-loops"
+    ],
+    "lessons": [
+     "les.v6-define-problem",
+     "les.v6-causes-tools",
+     "les.v6-a3-prevent",
+     "les.v6-capability-fmea",
+     "les.v6-human-error",
+     "les.v6-safety-culture",
+     "les.v6-improvement-plan",
+     "les.v6-guide-managing-to-learn"
+    ]
+   }
+  },
+  {
+   "id": "src.woodall-2000-spc",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 6,
+   "title": "Controversies and Contradictions in Statistical Process Control",
+   "authors": [
+    "William H. Woodall"
+   ],
+   "year": 2000,
+   "venue": "Journal of Quality Technology",
+   "doi": "10.1080/00224065.2000.11980013",
+   "url": "https://doi.org/10.1080/00224065.2000.11980013",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2108623391",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-spc-debates"
+    ],
+    "lessons": [
+     "les.v6-variation"
+    ]
+   }
+  },
+  {
+   "id": "src.mohammed-2008-control-charts",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 6,
+   "title": "Plotting basic control charts: tutorial notes for healthcare practitioners",
+   "authors": [
+    "Mohammed A. Mohammed",
+    "P. Worthington",
+    "William H. Woodall"
+   ],
+   "year": 2008,
+   "venue": "Quality and Safety in Health Care",
+   "doi": "10.1136/qshc.2004.012047",
+   "url": "https://doi.org/10.1136/qshc.2004.012047",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2122891615",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-control-chart-types"
+    ],
+    "lessons": [
+     "les.v6-variation",
+     "les.v6-data-reading"
+    ]
+   }
+  },
+  {
+   "id": "src.nair-2006-qm-meta",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 6,
+   "title": "Meta-analysis of the relationship between quality management practices and firm performance—implications for quality management theory development",
+   "authors": [
+    "Anand Nair"
+   ],
+   "year": 2006,
+   "venue": "Journal of Operations Management",
+   "doi": "10.1016/j.jom.2005.11.005",
+   "url": "https://doi.org/10.1016/j.jom.2005.11.005",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1041534704",
+    "at": "2026-12-02"
+   },
+   "note": "OpenAlex: 2005 (online); volumul 24, 2006",
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-qm-meta"
+    ],
+    "lessons": [
+     "les.v6-capa-coq",
+     "les.v6-improvement-plan"
+    ]
+   }
+  },
+  {
+   "id": "src.schiffauerova-2006-coq",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 6,
+   "title": "A review of research on cost of quality models and best practices",
+   "authors": [
+    "Andrea Schiffauerova",
+    "Vince Thomson"
+   ],
+   "year": 2006,
+   "venue": "International Journal of Quality & Reliability Management",
+   "doi": "10.1108/02656710610672470",
+   "url": "https://doi.org/10.1108/02656710610672470",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1982870854",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-coq"
+    ],
+    "lessons": [
+     "les.v6-capa-coq"
+    ]
+   }
+  },
+  {
+   "id": "src.shah-2003-lean",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 6,
+   "title": "Lean manufacturing: context, practice bundles, and performance",
+   "authors": [
+    "Rachna Shah",
+    "Peter T. Ward"
+   ],
+   "year": 2003,
+   "venue": "Journal of Operations Management",
+   "doi": "10.1016/S0272-6963(02)00108-0",
+   "url": "https://doi.org/10.1016/S0272-6963(02)00108-0",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1984103729",
+    "at": "2026-12-02"
+   },
+   "note": "OpenAlex: 2002 (online); volumul 21, 2003",
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-lean-bundles"
+    ],
+    "lessons": [
+     "les.v6-waste-vsm",
+     "les.v6-guide-learning-to-see"
+    ]
+   }
+  },
+  {
+   "id": "src.little-1961-law",
+   "type": "lucrare academică",
+   "paperKind": "theory",
+   "volume": 6,
+   "title": "A Proof for the Queuing Formula: L = λW",
+   "authors": [
+    "John D. C. Little"
+   ],
+   "year": 1961,
+   "venue": "Operations Research",
+   "doi": "10.1287/opre.9.3.383",
+   "url": "https://doi.org/10.1287/opre.9.3.383",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2109341366",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-littles-law"
+    ],
+    "lessons": [
+     "les.v6-flow-metrics"
+    ]
+   }
+  },
+  {
+   "id": "src.muchiri-2008-oee",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 6,
+   "title": "Performance measurement using overall equipment effectiveness (OEE): literature review and practical application discussion",
+   "authors": [
+    "Peter Muchiri",
+    "Liliane Pintelon"
+   ],
+   "year": 2008,
+   "venue": "International Journal of Production Research",
+   "doi": "10.1080/00207540601142645",
+   "url": "https://doi.org/10.1080/00207540601142645",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2120068901",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-oee"
+    ],
+    "lessons": [
+     "les.v6-constraint-oee"
+    ]
+   }
+  },
+  {
+   "id": "src.mabin-2003-toc",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 6,
+   "title": "The performance of the theory of constraints methodology: Analysis and discussion of successful TOC applications",
+   "authors": [
+    "Victoria J. Mabin",
+    "Steven J. Balderstone"
+   ],
+   "year": 2003,
+   "venue": "International Journal of Operations & Production Management",
+   "doi": "10.1108/01443570310476636",
+   "url": "https://doi.org/10.1108/01443570310476636",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1584746503",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-toc"
+    ],
+    "lessons": [
+     "les.v6-constraint-oee",
+     "les.v6-guide-the-goal"
+    ]
+   }
+  },
+  {
+   "id": "src.christian-2009-safety",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 6,
+   "title": "Workplace safety: A meta-analysis of the roles of person and situation factors",
+   "authors": [
+    "Michael S. Christian",
+    "Jill C. Bradley",
+    "J. Craig Wallace",
+    "Michael J. Burke"
+   ],
+   "year": 2009,
+   "venue": "Journal of Applied Psychology",
+   "doi": "10.1037/a0016172",
+   "url": "https://doi.org/10.1037/a0016172",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1987699960",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-safety-meta"
+    ],
+    "lessons": [
+     "les.v6-safety-culture"
+    ]
+   }
+  },
+  {
+   "id": "src.clarke-2006-safety-climate",
+   "type": "lucrare academică",
+   "paperKind": "meta-analysis",
+   "volume": 6,
+   "title": "The relationship between safety climate and safety performance: A meta-analytic review",
+   "authors": [
+    "Sharon Clarke"
+   ],
+   "year": 2006,
+   "venue": "Journal of Occupational Health Psychology",
+   "doi": "10.1037/1076-8998.11.4.315",
+   "url": "https://doi.org/10.1037/1076-8998.11.4.315",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2019156465",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-climate-meta"
+    ],
+    "lessons": [
+     "les.v6-safety-culture"
+    ]
+   }
+  },
+  {
+   "id": "src.phimister-2003-near-miss",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 6,
+   "title": "Near-Miss Incident Management in the Chemical Process Industry",
+   "authors": [
+    "James R. Phimister",
+    "Ulku Oktem",
+    "Paul R. Kleindorfer",
+    "Howard Kunreuther"
+   ],
+   "year": 2003,
+   "venue": "Risk Analysis",
+   "doi": "10.1111/1539-6924.00326",
+   "url": "https://doi.org/10.1111/1539-6924.00326",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1996373657",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-near-miss"
+    ],
+    "lessons": [
+     "les.v6-near-miss"
+    ]
+   }
+  },
+  {
+   "id": "src.wang-1996-data-quality",
+   "type": "lucrare academică",
+   "paperKind": "primary",
+   "volume": 6,
+   "title": "Beyond Accuracy: What Data Quality Means to Data Consumers",
+   "authors": [
+    "Richard Y. Wang",
+    "Diane M. Strong"
+   ],
+   "year": 1996,
+   "venue": "Journal of Management Information Systems",
+   "doi": "10.1080/07421222.1996.11518099",
+   "url": "https://doi.org/10.1080/07421222.1996.11518099",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1567491469",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-data-quality"
+    ],
+    "lessons": [
+     "les.v6-data-reading"
+    ]
+   }
+  },
+  {
+   "id": "src.kerr-1975-folly",
+   "type": "lucrare academică",
+   "paperKind": "theory",
+   "volume": 6,
+   "title": "On the Folly of Rewarding A, While Hoping for B",
+   "authors": [
+    "Steven Kerr"
+   ],
+   "year": 1975,
+   "venue": "Academy of Management Journal",
+   "doi": "10.5465/255378",
+   "url": "https://doi.org/10.5465/255378",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2174179791",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Rezumat (abstract)"
+   ],
+   "access": "abstract-only",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-reward-folly"
+    ],
+    "lessons": [
+     "les.v6-kpi"
+    ]
+   }
+  },
+  {
+   "id": "src.liu-2013-fmea",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 6,
+   "title": "Risk evaluation approaches in failure mode and effects analysis: A literature review",
+   "authors": [
+    "Hu-Chen Liu",
+    "Long Liu",
+    "Nan Liu"
+   ],
+   "year": 2013,
+   "venue": "Expert Systems with Applications",
+   "doi": "10.1016/j.eswa.2012.08.010",
+   "url": "https://doi.org/10.1016/j.eswa.2012.08.010",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W1979872891",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.jardine-2006-cbm",
+   "type": "lucrare academică",
+   "paperKind": "review",
+   "volume": 6,
+   "title": "A review on machinery diagnostics and prognostics implementing condition-based maintenance",
+   "authors": [
+    "Andrew K. S. Jardine",
+    "Daming Lin",
+    "Dragan Banjevic"
+   ],
+   "year": 2006,
+   "venue": "Mechanical Systems and Signal Processing",
+   "doi": "10.1016/j.ymssp.2005.09.012",
+   "url": "https://doi.org/10.1016/j.ymssp.2005.09.012",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2045186954",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.reason-2000-human-error",
+   "type": "lucrare academică",
+   "paperKind": "theory",
+   "volume": 6,
+   "title": "Human error: models and management",
+   "authors": [
+    "James Reason"
+   ],
+   "year": 2000,
+   "venue": "BMJ",
+   "doi": "10.1136/bmj.320.7237.768",
+   "url": "https://doi.org/10.1136/bmj.320.7237.768",
+   "openAccess": true,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": "W2104969481",
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "verificat bibliografic, nefolosit încă",
+   "consulted": [],
+   "access": null,
+   "usedBy": null
+  },
+  {
+   "id": "src.nist-handbook-pmc",
+   "type": "lucrare academică",
+   "paperKind": "guideline",
+   "volume": 6,
+   "title": "e-Handbook of Statistical Methods, capitolul 6: Process or Product Monitoring and Control",
+   "authors": [
+    "NIST/SEMATECH"
+   ],
+   "year": 2003,
+   "venue": "National Institute of Standards and Technology (SUA)",
+   "doi": null,
+   "url": "https://doi.org/null",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": null,
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea publică a documentului (rezultate de căutare web; documentul nu a fost deschis)"
+   ],
+   "access": "open",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-control-chart-types",
+     "clm.v6-nist-pmc"
+    ],
+    "lessons": [
+     "les.v6-variation",
+     "les.v6-capability-fmea",
+     "les.v6-data-reading"
+    ]
+   }
+  },
+  {
+   "id": "src.nist-handbook-apr",
+   "type": "lucrare academică",
+   "paperKind": "guideline",
+   "volume": 6,
+   "title": "e-Handbook of Statistical Methods, capitolul 8: Assessing Product Reliability",
+   "authors": [
+    "NIST/SEMATECH"
+   ],
+   "year": 2003,
+   "venue": "National Institute of Standards and Technology (SUA)",
+   "doi": null,
+   "url": "https://doi.org/null",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": null,
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea publică a documentului (rezultate de căutare web; documentul nu a fost deschis)"
+   ],
+   "access": "open",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-nist-reliability"
+    ],
+    "lessons": [
+     "les.v6-reliability-metrics"
+    ]
+   }
+  },
+  {
+   "id": "src.hse-hsg245",
+   "type": "lucrare academică",
+   "paperKind": "guideline",
+   "volume": 6,
+   "title": "Investigating accidents and incidents: A workbook for employers, unions, safety representatives and safety professionals (HSG245)",
+   "authors": [
+    "Health and Safety Executive (Marea Britanie)"
+   ],
+   "year": 2004,
+   "venue": "HSE Books",
+   "doi": null,
+   "url": "https://doi.org/null",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": null,
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea publică a documentului (rezultate de căutare web; documentul nu a fost deschis)"
+   ],
+   "access": "open",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-hsg245"
+    ],
+    "lessons": [
+     "les.v6-near-miss"
+    ]
+   }
+  },
+  {
+   "id": "src.hse-hsg48",
+   "type": "lucrare academică",
+   "paperKind": "guideline",
+   "volume": 6,
+   "title": "Reducing error and influencing behaviour (HSG48)",
+   "authors": [
+    "Health and Safety Executive (Marea Britanie)"
+   ],
+   "year": 1999,
+   "venue": "HSE Books",
+   "doi": null,
+   "url": "https://doi.org/null",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": null,
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea publică a documentului (rezultate de căutare web; documentul nu a fost deschis)"
+   ],
+   "access": "open",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-hsg48"
+    ],
+    "lessons": [
+     "les.v6-human-error"
+    ]
+   }
+  },
+  {
+   "id": "src.osha-3885",
+   "type": "lucrare academică",
+   "paperKind": "guideline",
+   "volume": 6,
+   "title": "Recommended Practices for Safety and Health Programs (OSHA 3885)",
+   "authors": [
+    "Occupational Safety and Health Administration (SUA)"
+   ],
+   "year": 2016,
+   "venue": "U.S. Department of Labor",
+   "doi": null,
+   "url": "https://doi.org/null",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": null,
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea publică a documentului (rezultate de căutare web; documentul nu a fost deschis)"
+   ],
+   "access": "open",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-osha"
+    ],
+    "lessons": [
+     "les.v6-near-miss"
+    ]
+   }
+  },
+  {
+   "id": "src.nowlan-1978-rcm",
+   "type": "lucrare academică",
+   "paperKind": "guideline",
+   "volume": 6,
+   "title": "Reliability-Centered Maintenance (raport tehnic DTIC ADA066579)",
+   "authors": [
+    "F. Stanley Nowlan",
+    "Howard F. Heap"
+   ],
+   "year": 1978,
+   "venue": "United Airlines pentru Departamentul Apărării al SUA",
+   "doi": null,
+   "url": "https://doi.org/null",
+   "openAccess": false,
+   "verification": {
+    "method": "OpenAlex resolve_references (titlu, autori, an, DOI)",
+    "openalex": null,
+    "at": "2026-12-02"
+   },
+   "note": null,
+   "status": "în pachet: consultat și folosit",
+   "consulted": [
+    "Descrierea publică a documentului (rezultate de căutare web; documentul nu a fost deschis)"
+   ],
+   "access": "open",
+   "usedBy": {
+    "packs": [
+     "pack.vol6-operational"
+    ],
+    "claims": [
+     "clm.v6-rcm"
+    ],
+    "lessons": [
+     "les.v6-maintenance-strategies"
     ]
    }
   },

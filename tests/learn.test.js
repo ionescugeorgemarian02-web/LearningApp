@@ -12,17 +12,17 @@ const { index } = projectPacks(approved);
 const attempt = (itemId, result, at, extra = {}) => { const it = index.items.get(itemId); return { id: 'a-' + itemId + '-' + at, itemId, itemRev: it.rev, lessonId: null, lessonRev: null, packId: it.packId, type: it.type, at: new Date(at).toISOString(), result, score: result === 'correct' ? 1 : result === 'incorrect' ? 0 : 0.5, response: {}, ...extra }; };
 const S = attempts => ({ ...blankState(), attempts });
 
-test('proiecția include volumele, sursele, conceptele, vocabularul (toate cele 5 volume + Articulation)', () => {
+test('proiecția include volumele, sursele, conceptele, vocabularul (toate cele 6 volume + Elocvența)', () => {
   const v = volumes(index);
-  assert.equal(v.length, 6, 'cinci volume + traseul Articulation');
+  assert.equal(v.length, 7, 'șase volume + traseul Elocvență');
   assert.ok(v.every(x => x.modules.length >= 5 && x.modules.every(m => m.lessons.length >= 1)));
   assert.ok(index.sources.size >= 100, 'cel puțin 100 de surse consultate');
   assert.ok(index.terms.size >= 15 && index.concepts.size >= 40);
 });
 
-test('cărțile: 36, fiecare cu ghid, și niciuna nu e declarată citită integral fără text integral consultat', () => {
+test('cărțile: 39, fiecare cu ghid, și niciuna nu e declarată citită integral fără text integral consultat', () => {
   const b = books(index);
-  assert.equal(b.length, 36);
+  assert.equal(b.length, 39);
   assert.ok(b.every(x => x.guide), 'fiecare carte are ghidul ei');
   assert.ok(b.every(x => !x.readInFull), 'nicio carte nu a fost citită integral în această sesiune');
 });
@@ -124,7 +124,7 @@ test('rezultatul seriei: numără prima încercare de după start, o singură da
 
 test('progresul pe secțiuni: din încercări și lecții parcurse; totalurile se potrivesc cu biblioteca', () => {
   const empty = sectionProgress(S([]), index);
-  assert.equal(empty.length, 6);
+  assert.equal(empty.length, 7);
   assert.ok(empty.every(v => v.tried === 0 && v.lessonsDone === 0 && v.items > 0));
   const id = 'itm.v1-rp-best', st = { ...S([attempt(id, 'correct', NOW)]), completed: [{ id: 'les.v1-retrieval', at: new Date(NOW).toISOString(), rev: 1 }] };
   const v1 = sectionProgress(st, index).find(v => v.chapters.some(c => c.id === 'mod.v1-c2-mecanisme'));
@@ -148,4 +148,19 @@ test('G7: niciun pachet «private» nu este publicat cu aplicația; fișierul bi
   const built = buildAll({ write: false });
   assert.equal(built.manifest.bundle.packs.length, built.results.length);
   assert.ok(built.manifest.published.packs.every(p => p.distribution === 'public'));
+});
+
+test('Volumul VI: 18 lecții de bază cu 4–6 exerciții, transfer în fiecare, alegere unică ≤ 60%, ≥ 2 simulări și misiuni', () => {
+  const v6 = buildAll({ write: false }).results.find(r => r.pack.pack.id === 'pack.vol6-operational').pack;
+  const core = v6.lessons.filter(l => !l.guideFor), items = new Map(v6.items.map(i => [i.id, i]));
+  assert.equal(core.length, 18);
+  for (const l of core) {
+    assert.ok(l.itemIds.length >= 4 && l.itemIds.length <= 6, l.id + ': ' + l.itemIds.length + ' exerciții');
+    assert.ok(l.itemIds.some(id => items.get(id).purpose === 'transfer'), l.id + ' fără transfer');
+  }
+  const single = v6.items.filter(i => i.type === 'single-choice').length / v6.items.length;
+  assert.ok(single <= 0.6, 'alegere unică ' + Math.round(single * 100) + '%');
+  assert.ok(new Set(v6.items.map(i => i.type)).size === 8, 'toate cele 8 tipuri de exerciții');
+  assert.ok(v6.simulations.length >= 2 && v6.missions.length >= 2);
+  assert.ok(v6.sources.every(s => s.access && Array.isArray(s.consulted) && s.consulted.length), 'fiecare sursă are statut de acces și secțiuni consultate');
 });

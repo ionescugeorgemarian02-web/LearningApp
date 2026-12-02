@@ -25,7 +25,7 @@ export const BUILD_DATE = '2026-12-02';
 export const AI_REVIEWER = Object.freeze({ name: 'Claude (model AI)', kind: 'ai', role: 'model' });
 const RIGHTS = Object.freeze({ origin: 'original', license: 'Conținut original scris pentru LearningApp (cu asistență AI); citează sursele, nu le reproduce', licenseId: 'owner-original', distribution: 'private' });
 const PROV = () => ({ createdBy: 'ai', authors: [AI_REVIEWER.name] });
-const KIND = { 'meta-analysis': 'meta-analysis', primary: 'primary-study', replication: 'primary-study', review: 'other', theory: 'other', book: 'book' };
+const KIND = { 'meta-analysis': 'meta-analysis', primary: 'primary-study', replication: 'primary-study', review: 'other', theory: 'other', book: 'book', guideline: 'standard' };
 const REF = new Map([...BOOKS.map(b => [b.id, { ...b, _type: 'book' }]), ...PAPERS.map(p => [p.id, { ...p, _type: 'paper' }])]);
 
 function sourceEntity(id, vol) {
@@ -37,7 +37,7 @@ function sourceEntity(id, vol) {
   const isBook = r._type === 'book';
   const onlyAbstract = !isBook && consulted.every(c => c === ABS);
   const access = vol.access?.[id] ?? (isBook ? (r.access === 'full-text-available' ? 'open' : 'paywalled') : onlyAbstract ? 'abstract-only' : 'open');
-  const lic = r.license === 'CC-BY' ? { licenseId: 'CC-BY-4.0', license: 'CC BY 4.0 (lucrarea citată)' } : { licenseId: r.access === 'full-text-available' ? 'public-domain' : 'all-rights-reserved', license: r.access === 'full-text-available' ? 'Lucrare a guvernului SUA, domeniu public (lucrarea citată)' : 'Toate drepturile rezervate (lucrarea citată)' };
+  const lic = r.license === 'CC-BY' ? { licenseId: 'CC-BY-4.0', license: 'CC BY 4.0 (lucrarea citată)' } : (r.access === 'full-text-available' || r.license === 'public-domain') ? { licenseId: 'public-domain', license: 'Lucrare a guvernului SUA, domeniu public (lucrarea citată)' } : { licenseId: 'all-rights-reserved', license: 'Toate drepturile rezervate (lucrarea citată)' };
   const e = {
     id, rev: 1, status: 'validated',
     rights: { origin: lic.licenseId === 'public-domain' ? 'public-domain' : 'original', ...lic, distribution: 'private' },
@@ -46,6 +46,7 @@ function sourceEntity(id, vol) {
     authors: r.authors, title: r.title, year: r.year,
     ...(isBook ? { edition: [r.publisher, r.edition, r.isbn ? 'ISBN ' + r.isbn : null].filter(Boolean).join(' · ') } : { edition: r.venue }),
     doi: r.doi ?? null, url: r.doi ? 'https://doi.org/' + r.doi : r.url,
+    ...(r.kind === 'guideline' ? { publisher: r.venue } : {}),
     access, consulted, reuse: 'link-only', verifiedAt: BUILD_DATE,
     ...(note.method ? { method: note.method } : {}),
     limitations: [note.lim, isBook && r.access === 'metadata' ? 'Cartea NU a fost citită integral: am consultat doar pagina editurii/catalogului. Ideile cărții sunt prezentate prin cercetarea autorilor și prin literatura de specialitate.' : null, !isBook && onlyAbstract ? 'Consultat doar rezumatul; cifrele și condițiile din textul integral nu au fost verificate.' : null, r.kind === 'review' ? 'Articol de sinteză narativă (nu meta-analiză).' : null, r.yearNote ? 'An: ' + r.yearNote + '.' : null].filter(Boolean).join(' ') || undefined,

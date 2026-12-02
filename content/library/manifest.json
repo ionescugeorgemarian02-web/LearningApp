@@ -2,9 +2,9 @@
  "generatedAt": "2026-12-02",
  "builder": "tools/content/build-library.mjs",
  "registry": {
-  "total": 152,
-  "books": 36,
-  "papers": 82,
+  "total": 179,
+  "books": 39,
+  "papers": 106,
   "drive": 34,
   "driveRecords": 75,
   "driveRejected": [
@@ -14,7 +14,7 @@
    "src-04-protocol-operational",
    "src-02-ghid-curs-influenta"
   ],
-  "inPacks": 101,
+  "inPacks": 125,
   "byVolume": {
    "1": 45,
    "2": 21,
@@ -343,6 +343,70 @@
     "errors": 0,
     "warnings": 1
    }
+  },
+  {
+   "id": "pack.vol6-operational",
+   "title": "Volumul VI — Excelență operațională, calitate, fiabilitate și rezolvarea problemelor",
+   "version": "1.0.0",
+   "file": "content/build/pack.vol6-operational.json",
+   "counts": {
+    "sources": 24,
+    "claims": 30,
+    "concepts": 19,
+    "competencies": 6,
+    "tracks": 1,
+    "modules": 7,
+    "lessons": 21,
+    "items": 104,
+    "cards": 28,
+    "simulations": 2,
+    "missions": 3,
+    "rubrics": 6,
+    "terms": 0
+   },
+   "modules": [
+    {
+     "id": "mod.v6-c1-probleme",
+     "title": "Capitolul 1 · Rezolvarea problemelor și analiza cauzelor",
+     "lessons": 3
+    },
+    {
+     "id": "mod.v6-c2-calitate",
+     "title": "Capitolul 2 · Managementul calității și variația proceselor",
+     "lessons": 3
+    },
+    {
+     "id": "mod.v6-c3-lean",
+     "title": "Capitolul 3 · Lean, flux și productivitate",
+     "lessons": 3
+    },
+    {
+     "id": "mod.v6-c4-mentenanta",
+     "title": "Capitolul 4 · Fiabilitate și mentenanță",
+     "lessons": 3
+    },
+    {
+     "id": "mod.v6-c5-siguranta",
+     "title": "Capitolul 5 · Siguranță operațională și factor uman",
+     "lessons": 3
+    },
+    {
+     "id": "mod.v6-c6-date",
+     "title": "Capitolul 6 · Date, indicatori și decizii operaționale",
+     "lessons": 3
+    },
+    {
+     "id": "mod.v6-ghiduri",
+     "title": "Ghiduri de carte · Volumul VI",
+     "lessons": 3
+    }
+   ],
+   "validation": {
+    "mode": "authoring",
+    "ok": true,
+    "errors": 0,
+    "warnings": 3
+   }
   }
  ],
  "published": {
@@ -378,6 +442,11 @@
     "id": "pack.vol5-leadership",
     "version": "1.0.0",
     "hash": "a1ee8eada3b95e1bab9d3c39d3492533"
+   },
+   {
+    "id": "pack.vol6-operational",
+    "version": "1.0.0",
+    "hash": "d97849ad691d761cee540b99fd89539c"
    }
   ]
  }
