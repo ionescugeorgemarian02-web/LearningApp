@@ -1,13 +1,18 @@
 import { unsafeTextProblem, urlProblem } from "./tools/content/integrity.mjs";
 
-export const STATE_VERSION=2;
+export const STATE_VERSION=3;
 export const TOPICS=["Leadership","Negociere","Comunicare","Inteligență emoțională","Productivitate"];
 export const ATTEMPT_TYPES=["single-choice","multi-choice","error-spotting","ordering","matching","cloze","rewrite","open-response"];
 export const ATTEMPT_RESULTS=["correct","incorrect","self-assessed"];
-export function blankState(){return {version:2,theme:"midnight",goal:30,journal:[],sessions:[],completed:[],reviews:[],onboardDone:false,diagnosticDone:false,topics:[],recentLesson:null,bookmarks:[],notes:{},missions:[],simulations:[],personalCards:{},attempts:[],simulationRuns:[],legacyLearning:null};}
+export const PLAN_KINDS=["review","card","lesson","new","transfer","simulation","eloquence","mission"];
+export const GOALS=[15,20,30,45,60];
+export function blankState(){return {version:3,theme:"midnight",goal:30,journal:[],sessions:[],completed:[],reviews:[],onboardDone:false,diagnosticDone:false,topics:[],recentLesson:null,bookmarks:[],notes:{},missions:[],simulations:[],personalCards:{},attempts:[],simulationRuns:[],legacyLearning:null,diagnostics:[],dailyPlan:null};}
 
 // Progress state v1 (F2) -> v2 (F3C): purely additive; nothing is dropped and no pedagogical status is granted.
-export function migrateState1to2(s){const b=blankState();return {...b,...s,version:2,attempts:[],simulationRuns:[],legacyLearning:s.legacyLearning??null};}
+export function migrateState1to2(s){const b=blankState();delete b.diagnostics;delete b.dailyPlan;return {...b,...s,version:2,attempts:[],simulationRuns:[],legacyLearning:s.legacyLearning??null};}
+// v2 (F3C) -> v3 (F4): purely additive. Per-module diagnostic records start empty and no daily plan exists yet;
+// no mastery, unlock or diagnostic result is granted by the migration (all of them are derived from real attempts).
+export function migrateState2to3(s){return {...s,version:3,diagnostics:[],dailyPlan:null};}
 
 export function isId(x){return typeof x==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/.test(x);}
 
@@ -37,11 +42,12 @@ export function validateCatalog(c){
 export function validateState(input){
  let s=input;
  if(s&&s.version===1)s=migrateState1to2(s);
+ if(s&&s.version===2)s=migrateState2to3(s);
  const date=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));
  const isO=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
  const fin=x=>typeof x==="number"&&Number.isFinite(x);
  const bad=m=>{throw Error(m);};
- if(!s||s.version!==2||!["midnight","obsidian","aurora"].includes(s.theme)||![15,20,30,45,60].includes(s.goal)||!Array.isArray(s.journal)||!Array.isArray(s.sessions)||!Array.isArray(s.completed)||!Array.isArray(s.reviews))bad("Backup incompatibil.");
+ if(!s||s.version!==3||!["midnight","obsidian","aurora"].includes(s.theme)||!GOALS.includes(s.goal)||!Array.isArray(s.journal)||!Array.isArray(s.sessions)||!Array.isArray(s.completed)||!Array.isArray(s.reviews))bad("Backup incompatibil.");
  if(s.journal.length>10000||s.sessions.length>100000||s.completed.length>100000||s.reviews.length>100000)bad("Backup prea mare.");
  if(!s.journal.every(x=>x&&isId(x.id)&&date(x.at)&&isText(x.text,10000))||new Set(s.journal.map(x=>x.id)).size!==s.journal.length||!s.sessions.every(x=>x&&date(x.at)&&Number.isInteger(x.seconds)&&x.seconds>0&&x.seconds<=86400)||!s.completed.every(x=>x&&isId(x.id)&&date(x.at)&&(x.rev===undefined||x.rev===null||(Number.isInteger(x.rev)&&x.rev>=1)))||new Set(s.completed.map(x=>x.id)).size!==s.completed.length||!s.reviews.every(x=>x&&isId(x.id)&&date(x.due)&&Number.isInteger(x.step)&&x.step>=0&&x.step<=6)||new Set(s.reviews.map(x=>x.id)).size!==s.reviews.length)bad("Date de progres invalide.");
  // preferences and personal data carried over from the previously published version
@@ -57,14 +63,22 @@ export function validateState(input){
  if(!Array.isArray(s.attempts)||s.attempts.length>50000||!s.attempts.every(a=>a&&isId(a.id)&&isId(a.itemId)&&Number.isInteger(a.itemRev)&&a.itemRev>=1&&(a.lessonId===null||(isId(a.lessonId)&&Number.isInteger(a.lessonRev)&&a.lessonRev>=1))&&(a.packId===null||isId(a.packId))&&ATTEMPT_TYPES.includes(a.type)&&date(a.at)&&ATTEMPT_RESULTS.includes(a.result)&&(a.score===null||(fin(a.score)&&a.score>=0&&a.score<=1))&&isO(a.response)&&JSON.stringify(a.response).length<=30000&&(a.durationSec===undefined||a.durationSec===null||(Number.isInteger(a.durationSec)&&a.durationSec>=0&&a.durationSec<=86400)))||new Set(s.attempts.map(a=>a.id)).size!==s.attempts.length)bad("Încercări invalide.");
  const nodeId=x=>typeof x==="string"&&/^[a-z0-9-]{1,40}$/.test(x);
  if(!Array.isArray(s.simulationRuns)||s.simulationRuns.length>5000||!s.simulationRuns.every(r=>r&&isId(r.id)&&isId(r.simulationId)&&Number.isInteger(r.simulationRev)&&r.simulationRev>=1&&(r.packId===null||isId(r.packId))&&date(r.startedAt)&&date(r.updatedAt)&&["in-progress","finished"].includes(r.status)&&nodeId(r.nodeId)&&isO(r.vars)&&Object.keys(r.vars).length<=40&&Object.values(r.vars).every(fin)&&Array.isArray(r.path)&&r.path.length<=300&&r.path.every(p=>p&&nodeId(p.nodeId)&&Number.isInteger(p.choice)&&p.choice>=0&&p.choice<=20&&date(p.at))&&(r.endingNodeId===null||nodeId(r.endingNodeId))&&(r.status==="finished")===(r.endingNodeId!==null))||new Set(s.simulationRuns.map(r=>r.id)).size!==s.simulationRuns.length)bad("Parcurgeri de simulări invalide.");
- const out={version:2,theme:s.theme,goal:s.goal,journal:s.journal.map(({id,at,text})=>({id,at,text})),sessions:s.sessions.map(({at,seconds})=>({at,seconds})),
+ // diagnostics (F4): one record per diagnostic run of a module, linked to the exact attempts given during it
+ const attemptIds=new Set(s.attempts.map(a=>a.id)),uniq=xs=>new Set(xs).size===xs.length;
+ if(!Array.isArray(s.diagnostics)||s.diagnostics.length>2000||!s.diagnostics.every(d=>d&&isId(d.id)&&isId(d.moduleId)&&Number.isInteger(d.moduleRev)&&d.moduleRev>=1&&(d.packId===null||isId(d.packId))&&date(d.startedAt)&&(d.finishedAt===null||date(d.finishedAt))&&Array.isArray(d.itemIds)&&d.itemIds.length>=1&&d.itemIds.length<=100&&d.itemIds.every(isId)&&uniq(d.itemIds)&&Array.isArray(d.attemptIds)&&d.attemptIds.length<=200&&d.attemptIds.every(x=>isId(x)&&attemptIds.has(x))&&uniq(d.attemptIds))||new Set(s.diagnostics.map(d=>d.id)).size!==s.diagnostics.length)bad("Diagnostice invalide.");
+ // daily plan (F4): the composed session of one day; results are never stored here (they are the attempts themselves)
+ const dp=s.dailyPlan;
+ if(dp!==null&&(!isO(dp)||!/^\d{4}-\d{2}-\d{2}$/.test(dp.day)||!GOALS.includes(dp.goal)||!date(dp.createdAt)||!Array.isArray(dp.entries)||dp.entries.length>80||!dp.entries.every(e=>e&&PLAN_KINDS.includes(e.kind)&&isId(e.refId)&&(e.lessonId===null||isId(e.lessonId))&&fin(e.minutes)&&e.minutes>0&&e.minutes<=180&&isText(e.reason,400))||!uniq(dp.entries.map(e=>e.kind+":"+e.refId))))bad("Planul zilnic este invalid.");
+ const out={version:3,theme:s.theme,goal:s.goal,journal:s.journal.map(({id,at,text})=>({id,at,text})),sessions:s.sessions.map(({at,seconds})=>({at,seconds})),
   completed:s.completed.map(({id,at,rev})=>(rev==null?{id,at}:{id,at,rev})),reviews:s.reviews.map(({id,due,step})=>({id,due,step})),
   onboardDone:s.onboardDone,diagnosticDone:s.diagnosticDone,topics:[...s.topics],recentLesson:s.recentLesson,bookmarks:[...s.bookmarks],notes:{...s.notes},
   missions:s.missions.map(({id,day,status,note,rev})=>(rev==null?{id,day,status,note}:{id,day,status,note,rev})),
   simulations:s.simulations.map(({id,at,ending,scores,rubric})=>({id,at,ending,scores:{...scores},rubric:{...rubric}})),
   personalCards:structuredClone(pc),legacyLearning:ll===null?null:structuredClone(ll),
   attempts:s.attempts.map(({id,itemId,itemRev,lessonId,lessonRev,packId,type,at,result,score,response,durationSec})=>({id,itemId,itemRev,lessonId,lessonRev:lessonId===null?null:lessonRev,packId,type,at,result,score,response:structuredClone(response),...(durationSec==null?{}:{durationSec})})),
-  simulationRuns:s.simulationRuns.map(r=>({id:r.id,simulationId:r.simulationId,simulationRev:r.simulationRev,packId:r.packId,startedAt:r.startedAt,updatedAt:r.updatedAt,status:r.status,nodeId:r.nodeId,vars:{...r.vars},path:r.path.map(({nodeId,choice,at})=>({nodeId,choice,at})),endingNodeId:r.endingNodeId}))};
+  simulationRuns:s.simulationRuns.map(r=>({id:r.id,simulationId:r.simulationId,simulationRev:r.simulationRev,packId:r.packId,startedAt:r.startedAt,updatedAt:r.updatedAt,status:r.status,nodeId:r.nodeId,vars:{...r.vars},path:r.path.map(({nodeId,choice,at})=>({nodeId,choice,at})),endingNodeId:r.endingNodeId})),
+  diagnostics:s.diagnostics.map(d=>({id:d.id,moduleId:d.moduleId,moduleRev:d.moduleRev,packId:d.packId,startedAt:d.startedAt,finishedAt:d.finishedAt,itemIds:[...d.itemIds],attemptIds:[...d.attemptIds]})),
+  dailyPlan:dp===null?null:{day:dp.day,goal:dp.goal,createdAt:dp.createdAt,entries:dp.entries.map(({kind,refId,lessonId,minutes,reason})=>({kind,refId,lessonId,minutes,reason}))}};
  return out;
 }
 

@@ -85,7 +85,7 @@ for (const [name, make] of Object.entries(CORRUPT_CASES)) {
 }
 
 test('date mai noi decât aplicația (plic sau stare): recuperare «versiune mai nouă», nimic modificat', async () => {
-  for (const mutate of [env => ({ ...env, envelopeVersion: 9 }), async (env, s) => { const d = { ...env.data, version: 3 }; return s._makeEnvelope(d, 5, 'x'); }]) {
+  for (const mutate of [env => ({ ...env, envelopeVersion: 9 }), async (env, s) => { const d = { ...env.data, version: 4 }; return s._makeEnvelope(d, 5, 'x'); }]) {
     const { backend, mk } = setup(); const seed = mk(); await seed.open(); await seed.update(theme('aurora'));
     backend.setRaw('state', 'current', await mutate(backend.raw('state', 'current'), seed));
     const raw = backend.raw('state', 'current'); const s = mk(); const r = await s.open();

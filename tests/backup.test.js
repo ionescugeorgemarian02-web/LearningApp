@@ -78,7 +78,7 @@ test('negativ: versiuni incompatibile (backup nou, stare nouă, versiune invalid
   await rejects(parseBackupText(JSON.stringify({ ...b, backupVersion: 3 })), 'NEWER_VERSION');
   await rejects(parseBackupText(JSON.stringify({ ...b, backupVersion: 0 })), 'INCOMPATIBLE');
   await rejects(parseBackupText(JSON.stringify({ ...b, backupVersion: '1' })), 'INCOMPATIBLE');
-  const future = { ...rich(), version: 3 };
+  const future = { ...rich(), version: 4 };
   await rejects(parseBackupText(JSON.stringify(future)), 'NEWER_VERSION');
   const signedFuture = { ...b, data: future }; signedFuture.checksum = { alg: 'sha256', value: sha256HexSync(canonicalJSON(future)) };
   await rejects(parseBackupText(JSON.stringify(signedFuture)), 'NEWER_VERSION');

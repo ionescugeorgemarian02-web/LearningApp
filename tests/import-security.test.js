@@ -77,5 +77,6 @@ test('sw.js: toate modulele importate de aplicație (inclusiv validatorul comun)
   }
   for (const f of seen) if (!assets.includes(f)) assert.fail(`${f} este importat dar lipsește din sw.js ASSETS`);
   assert.ok(seen.has('tools/content/contract.mjs') && seen.has('tools/content/integrity.mjs'));
-  assert.match(sw, /learningapp-shell-'\s*;?\s*const CACHE=PREFIX\+'v5'/);
+  // the cache name must change whenever a shell file changes; v7 = F4 modules
+  const v = /learningapp-shell-'\s*;?\s*const CACHE=PREFIX\+'v(\d+)'/.exec(sw); assert.ok(v && Number(v[1]) >= 7, 'versiunea cache-ului nu a fost mărită: ' + (v && v[1]));
 });

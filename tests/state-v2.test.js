@@ -14,11 +14,13 @@ const bad = (o, re) => assert.throws(() => validateState(withState(o)), re || /.
 
 test('migrarea 1→2 este aditivă: datele F2 rămân identice, nu apare nicio încercare și nicio promovare', () => {
   const s = validateState(v1());
-  assert.equal(s.version, 2);
+  assert.equal(s.version, 3);   // F4: 1→2→3, each step additive
+  assert.deepEqual(s.diagnostics, []); assert.equal(s.dailyPlan, null);
   for (const k of ['theme', 'goal', 'journal', 'sessions', 'completed', 'reviews']) assert.deepEqual(s[k], v1()[k], k);
   assert.deepEqual(s.attempts, []); assert.deepEqual(s.simulationRuns, []); assert.deepEqual(s.notes, {}); assert.equal(s.legacyLearning, null);
   assert.deepEqual(migrateState1to2(v1()).completed, v1().completed);
-  assert.equal(validateState(blankState()).version, 2);
+  assert.equal(validateState(blankState()).version, 3);
+  assert.equal(migrateState1to2(v1()).version, 2); assert.equal('diagnostics' in migrateState1to2(v1()), false);
 });
 
 test('stare v2 validă: încercări, parcurgeri de simulări, rev la lecții/misiuni, fișe și date păstrate', () => {
@@ -42,8 +44,8 @@ test('parcurgeri de simulări invalide respinse', () => {
   bad({ simulationRuns: [run(), run()] }, /Parcurgeri/);
 });
 
-test('versiune necunoscută (3) și forme de stare greșite respinse', () => {
-  assert.throws(() => validateState({ ...blankState(), version: 3 }), /incompatibil/);
+test('versiune necunoscută (4) și forme de stare greșite respinse', () => {
+  assert.throws(() => validateState({ ...blankState(), version: 4 }), /incompatibil/);
   for (const x of [null, 5, 'x', [], { version: 2 }]) assert.throws(() => validateState(x));
   bad({ completed: [{ id: 'a', at: '2026-12-01T10:00:00.000Z', rev: 0 }] }); bad({ notes: { 'id rău': 'x' } }); bad({ topics: ['Altceva'] }); bad({ missions: [{ id: 'm', day: 'azi', status: 'done', note: '' }] });
   bad({ personalCards: { c1: { id: 'altul', front: 'F', back: 'B', review: null } } }, /Fișe/); bad({ legacyLearning: { questions: 1 } });
@@ -59,11 +61,11 @@ test('plic existent v1 (F2): se migrează la 2, cu instantaneu «pre-migration»
   const b = new MemoryBackend(), before = await seedV1Envelope(b);
   assert.equal(before.data.version, 1);
   const s = new ProgressStore(b, { legacy: { get: () => null, set() {} } }); const r = await s.open();
-  assert.equal(r.status, 'ok'); assert.equal(r.state.version, 2); assert.equal(r.state.goal, 60); assert.deepEqual(r.state.journal, v1().journal);
+  assert.equal(r.status, 'ok'); assert.equal(r.state.version, 3); assert.equal(r.state.goal, 60); assert.deepEqual(r.state.journal, v1().journal);
   assert.equal(r.notices.length, 1);
   const snap = b.keys('snapshots').find(k => k.includes('pre-migration')); assert.ok(snap);
   assert.deepEqual(b.raw('snapshots', snap).env.data, before.data, 'copia originală diferă');
-  assert.equal(b.raw('state', 'current').data.version, 2);
+  assert.equal(b.raw('state', 'current').data.version, 3);
   assert.equal((await new ProgressStore(b, { legacy: { get: () => null, set() {} } }).open()).notices.length, 0);
 });
 
@@ -72,18 +74,18 @@ test('migrare cu scriere eșuată: originalul v1 rămâne, aplicația intră în
   b.failNext({ op: 'put', store: 'state', key: 'current', mode: 'rw' }, domError('QuotaExceededError'), 1);
   const s = new ProgressStore(b, { legacy: { get: () => null, set() {} } }); const r = await s.open();
   assert.equal(r.status, 'recovery'); assert.equal(r.recovery.reason, 'migration-failed'); assert.deepEqual(b.raw('state', 'current'), before);
-  const again = await new ProgressStore(b, { legacy: { get: () => null, set() {} } }).open(); assert.equal(again.status, 'ok'); assert.equal(again.state.version, 2);
+  const again = await new ProgressStore(b, { legacy: { get: () => null, set() {} } }).open(); assert.equal(again.status, 'ok'); assert.equal(again.state.version, 3);
 });
 
 test('copia veche din localStorage (v1, F2) se migrează la v2 la prima rulare', async () => {
   const ls = { [LEGACY_KEY]: JSON.stringify(v1()) };
   const r = await new ProgressStore(new MemoryBackend(), { legacy: { get: k => ls[k] ?? null, set: (k, v) => { ls[k] = v; } } }).open();
-  assert.equal(r.status, 'ok'); assert.equal(r.state.version, 2); assert.equal(r.state.completed[0].id, 'les.a');
+  assert.equal(r.status, 'ok'); assert.equal(r.state.version, 3); assert.equal(r.state.completed[0].id, 'les.a');
   assert.equal(ls[LEGACY_KEY], JSON.stringify(v1()), 'copia veche trebuie să rămână neatinsă');
 });
 
-test('stare mai nouă (versiunea 3) în plic: recuperare «newer-version», plicul rămâne neatins', async () => {
-  const b = new MemoryBackend(), env = await seedV1Envelope(b), maker = new ProgressStore(b, {}), newer = await maker._makeEnvelope({ ...env.data, version: 3 }, env.revision + 1, 'x'); b.setRaw('state', 'current', newer);
+test('stare mai nouă (versiunea 4) în plic: recuperare «newer-version», plicul rămâne neatins', async () => {
+  const b = new MemoryBackend(), env = await seedV1Envelope(b), maker = new ProgressStore(b, {}), newer = await maker._makeEnvelope({ ...env.data, version: 4 }, env.revision + 1, 'x'); b.setRaw('state', 'current', newer);
   const r = await new ProgressStore(b, { legacy: { get: () => null, set() {} } }).open();
   assert.equal(r.status, 'recovery'); assert.equal(r.recovery.reason, 'newer-version'); assert.deepEqual(b.raw('state', 'current'), newer);
 });
@@ -92,9 +94,9 @@ test('stare mai nouă (versiunea 3) în plic: recuperare «newer-version», plic
 const f2Backup = async () => { const data = v1(); return { format: BACKUP_FORMAT, backupVersion: 1, app: 'LearningApp', createdAt: '2026-12-01T10:00:00.000Z', contents: 'progress', summary: {}, checksum: await checksumOf(data), data }; };
 test('backup F2 (progres v1, versiunea de backup 1) se citește și se ridică la v2; checksum-ul original rămâne valid', async () => {
   const doc = await f2Backup(); const p = await parseBackupText(JSON.stringify(doc));
-  assert.equal(p.kind, 'backup'); assert.equal(p.data.version, 2); assert.equal(p.data.completed.length, 1); assert.equal(p.summary.completed, 1);
+  assert.equal(p.kind, 'backup'); assert.equal(p.data.version, 3); assert.equal(p.data.completed.length, 1); assert.equal(p.summary.completed, 1);
   const tampered = { ...doc, data: { ...doc.data, goal: 60 } }; await assert.rejects(parseBackupText(JSON.stringify(tampered)), e => e.code === 'CHECKSUM');
-  const old = JSON.stringify(v1()); assert.equal((await parseBackupText(old)).data.version, 2);          // export vechi, fără format
+  const old = JSON.stringify(v1()); assert.equal((await parseBackupText(old)).data.version, 3);          // export vechi, fără format
 });
 test('restaurarea unui backup F2 într-un store v2 păstrează încercările?', async () => {
   const b = new MemoryBackend(), s = new ProgressStore(b, { legacy: { get: () => null, set() {} } }); await s.open();
