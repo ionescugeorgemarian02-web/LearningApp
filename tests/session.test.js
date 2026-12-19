@@ -120,3 +120,14 @@ test('performanță: compunerea pe o bibliotecă mare (2000 de itemi, 20 000 de 
   const t = performance.now(); const s = compose(stateWith({ attempts }), day(30), 60, index); const ms = performance.now() - t;
   assert.ok(s.entries.length > 0); assert.ok(ms < 5000, 'prea lent: ' + ms);
 });
+
+test('modulul meu de lucru: lecțiile noi vin întâi din volumul ales; restul păstrează ordinea; un volum necunoscut nu schimbă nimic', () => {
+  const L4 = lesson('les.4', 'mod.c', ['itm.c1']);
+  const index = idx({ items: [...its, item('itm.c1')], lessons: [L1, L2, L3, L4], modules: [module('mod.a', { competencyIds: ['cmp.a', 'cmp.e'], lessonIds: ['les.1', 'les.2'] }), module('mod.b', { title: 'Modulul avansat', competencyIds: ['cmp.b'], prerequisiteIds: ['mod.a'], lessonIds: ['les.3'] }), module('mod.c', { title: 'Locul meu de muncă', competencyIds: ['cmp.a'], lessonIds: ['les.4'] })] });
+  index.tracks = new Map([['trk.work', { id: 'trk.work', title: 'Lucru', moduleIds: ['mod.c'] }]]);
+  const state = stateWith(), availability = moduleAvailability(index, allMastery(state, index, day(10)));
+  const lessons = focusTrackId => kinds(composeSession({ state, index, now: day(10), goal: 30, cards: [], availability, focusTrackId })).filter(k => k.startsWith('lesson:'));
+  assert.equal(lessons(null)[0], 'lesson:les.1');
+  assert.deepEqual(lessons('trk.work').slice(0, 2), ['lesson:les.4', 'lesson:les.1'], 'volumul ales întâi, apoi ordinea catalogului');
+  assert.deepEqual(lessons('trk.inexistent'), lessons(null));
+});

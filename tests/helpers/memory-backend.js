@@ -4,7 +4,7 @@
 //  - failures can be injected per operation or at commit time; a second store instance on the same backend acts as another tab.
 // It cannot prove real IndexedDB behaviour; tests/e2e/phase2.e2e.cjs covers that in a browser.
 
-export const STORES = ['state', 'snapshots', 'quarantine', 'meta', 'packs'];
+export const STORES = ['state', 'snapshots', 'quarantine', 'meta', 'packs', 'team'];
 
 export function domError(name, message = name) { const e = new Error(message); e.name = name; return e; }
 

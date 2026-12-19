@@ -1,6 +1,30 @@
 # Starea proiectului
 
-## Punct de reluare (2026-12-02, după etapa G — integrată în `main` și publicată la cererea proprietarului)
+## Punct de reluare (2026-12-19, după etapa H — pe `main`)
+
+1. **Ce s-a schimbat:** aplicația devine unealta zilnică a șefului de schimb. Patru destinații: Astăzi · Învață · Echipa · Progres (Setările rămân în ⚙). „Echipa” citește pe telefon matricea de calificări și pontajul (Excel .xlsx sau CSV), propune repartizarea pe posturi și răspunde la „Am un blocaj” (lipsește cineva, un post fără om, un post oprit azi). „Învață” adună Biblioteca, Antrenamentul, Elocvența și Căutarea și permite alegerea „modulului meu de lucru”: lecțiile noi ale sesiunii zilnice vin întâi din el.
+2. **De verificat pe telefon:** importul matricei reale și al pontajului (Echipa → Importă din Excel). Dacă un fișier nu este recunoscut, proprietarul trimite doar rândul de antet, fără nume. Apoi: propunerile pe echipa reală, cardul „Tura mea” de pe Astăzi, alegerea modulului de lucru din Învață.
+3. **Datele echipei** stau în baza locală `learningapp.team.v1`, separată de progres și de bibliotecă. Nu intră în backupul învățării; se salvează explicit într-un fișier (Echipa → Datele echipei). Din pontaj se păstrează doar „lucrează / nu lucrează / schimbul”, nu motivul absenței.
+4. **Următorii pași posibili:** observațiile proprietarului de pe telefonul real; textul repartizării pentru predarea turei; reguli de timp de odihnă configurabile (acum aplicația doar atenționează).
+
+## Etapa H — unealta zilnică: Echipa, navigare simplificată, modulul de lucru (rezumat)
+
+| Livrabil | Fișier | Ce face |
+|---|---|---|
+| Cititor de foi de calcul | `xlsx.js` (+ `tests/xlsx.test.js`) | .xlsx (arhiva ZIP citită cu `DecompressionStream`, șiruri partajate, celule îmbinate, date Excel) și CSV (separator detectat, UTF-8 sau Windows-1250), pe telefon, fără rețea și fără bibliotecă externă; limite de mărime; mesaje clare pentru .xls vechi, fișiere cu parolă sau deteriorate |
+| Motorul echipei | `team.js` (+ `tests/team.test.js`) | Găsește matricea (oamenii pe rânduri, posturile pe coloane, rândul liniei de deasupra ca prefix, coloana de schimb; ignoră numărul curent, totalul, legenda și dublurile) și pontajul (zilele 1–31 sau date; luna din foaie, din numele fișierului sau din titlu) și alege între ele (`detectBook`). Niveluri ILUO 0–4. Repartizare cu cost minim (algoritmul maghiar): cine e „în instruire” nu lucrează singur, „cu sprijin” e semnalat, postul prioritar se acoperă primul, oamenii deja așezați rămân pe loc. Blocaj: cele mai puține mutări și opțiuni ordonate (liber, mutare în lanț, cu sprijin, din alt schimb). Riscuri de acoperire față de o țintă aleasă; propuneri de instruire |
+| Stocarea echipei | `team-store.js` | Bază separată `learningapp.team.v1`; salvare atomică, cu versiunea anterioară păstrată („Anulează ultima modificare”); datele stricate sunt puse deoparte, nu șterse |
+| Ecranele Echipa | `team-ui.js` | Tura de azi (zi, tură, prezenți, repartizare, fixare), „Cine e azi”, „Am un blocaj”, pagina omului și a postului (niveluri, necesar, prioritar, activ, ordinea priorității), instruire, adăugare manuală, import cu confirmare (posturi bifate, semnificația valorilor și a codurilor), salvare în fișier, ștergere; exemplu inventat (10 operatori, 6 posturi) |
+| Navigare | `app.js`, `styles.css` | Patru destinații: Astăzi · Învață · Echipa · Progres; rutele Bibliotecii, Antrenamentului și Elocvenței rămân și evidențiază „Învață” |
+| Modulul meu de lucru | `app.js` (`learnHub`), `session.js` (`focusTrackId`) | Alegi un volum (de exemplu un modul privat importat din fișier, care nu este în repository); lecțiile noi ale sesiunii zilnice vin întâi din el, restul păstrează ordinea catalogului |
+| Astăzi | `today-ui.js`, `app.js` | Cardul „Tura mea”: prezenți, posturi neacoperite, riscuri, „Am un blocaj”; apare și înainte de instalarea bibliotecii |
+| Offline | `sw.js` | Cache `v11`, cu modulele noi |
+
+**Executat (2026-12-19):** `npm run check` OK; `npm test` 387/387; `npm run test:py` 23/23; `npm run test:e2e`: D1, F2 14/14, F3B 10/10, F3C 9/9, F4 7/7, F7 8/8, F8 8/8, G 8/8 (actualizat la patru destinații), **H 18/18** (Chromium; Pixel 7 emulat și desktop 1280 px; import .xlsx real generat în test, offline după reîncărcare). Date de test exclusiv inventate („Operator A”, „Linia 1 · Post 10”).
+
+**Limitări H:** neverificat pe telefon real și pe fișierele reale ale proprietarului (detecția este testată pe tabele inventate cu structuri tipice); aplicația nu verifică timpul legal de odihnă, orele suplimentare sau regulile secției, doar atenționează; repartizarea este o propunere, decizia aparține șefului de schimb; fișierele .xls vechi și cele cu parolă trebuie salvate întâi ca .xlsx sau CSV; datele echipei nu se sincronizează între dispozitive; nu este „gata pentru producție”.
+
+## Punct de reluare anterior (2026-12-02, după etapa G — integrată în `main` și publicată la cererea proprietarului; istoric)
 
 1. **Publicat:** proprietarul a cerut publicarea; ramura a fost integrată în `main` (fast-forward, commit `bf0e2c4`). **Atenție:** integrarea retrage pachetele private de pe site (`content/library/packs/`); biblioteca deja instalată pe telefon rămâne, iar o instalare nouă se face din fișierul bibliotecii (`learningapp-biblioteca.json`, trimis separat).
 2. **De verificat pe telefon (după integrare):** Astăzi ca ecran de pornire, cele cinci destinații, o lecție parcursă pas cu pas (înapoi, ieșire, reluare), antrenamentul pe capitole cu capitolele blocate dezactivate, Elocvența, Progres → Evaluări, Setările din iconița ⚙.

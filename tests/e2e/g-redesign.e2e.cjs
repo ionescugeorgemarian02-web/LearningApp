@@ -1,4 +1,4 @@
-// G browser tests: five destinations and routing, guided lessons, one access policy, evaluations in Progress, phone and
+// G browser tests (updated in stage H to four destinations: Astăzi, Învață, Echipa, Progres): routing, guided lessons, one access policy, evaluations in Progress, phone and
 // desktop layouts. Real Chromium, IndexedDB and Service Worker; the phone is EMULATED (Pixel 7), not a real device.
 // Run: node tests/e2e/g-redesign.e2e.cjs
 const path = require('node:path');
@@ -46,10 +46,10 @@ async function noOverflow(page, where) { const r = await page.evaluate(() => ({ 
   const ctx = await browser.newContext({ ...devices['Pixel 7'] }), URL = server.url + 'index.html';
   let page = await open(ctx, URL);
 
-  await test('Astăzi se deschide implicit; meniul are exact cinci destinații cu etichete; Setările sunt în bara de sus', async () => {
+  await test('Astăzi se deschide implicit; meniul are exact patru destinații cu etichete; Setările sunt în bara de sus', async () => {
     assert(/^Astăzi/.test((await page.locator('main .heading .eyebrow').first().innerText()).trim().replace(/ASTĂZI/, 'Astăzi')) && await current(page, 'mobile-nav') === 'Astăzi', 'ecranul implicit nu este Astăzi');
     const labels = await page.locator('#mobile-nav .nav-item').allInnerTexts();
-    assert(JSON.stringify(labels.map(s => s.trim())) === JSON.stringify(['Astăzi', 'Bibliotecă', 'Antrenament', 'Elocvență', 'Progres']), 'meniu: ' + labels);
+    assert(JSON.stringify(labels.map(s => s.trim())) === JSON.stringify(['Astăzi', 'Învață', 'Echipa', 'Progres']), 'meniu: ' + labels);
     assert(await current(page, 'mobile-nav') === 'Astăzi', 'meniul activ');
     const heights = await page.locator('#mobile-nav .nav-item').evaluateAll(n => n.map(x => x.getBoundingClientRect().height));
     assert(heights.every(h => h >= 44), 'ținte tactile sub 44 px: ' + heights);
@@ -65,7 +65,7 @@ async function noOverflow(page, where) { const r = await page.evaluate(() => ({ 
 
   await test('rutele vechi sunt aliasuri; rutele secundare evidențiază destinația lor; logo-ul duce la Astăzi; înapoi/înainte', async () => {
     for (const [from, to] of [['home', '#today'], ['train', '#practice'], ['articulation', '#elocventa']]) { await go(page, from); assert(await hash(page) === to, from + ' → ' + await hash(page)); }
-    for (const [r, nav] of [['lesson/les.v1-memory-limits', 'Bibliotecă'], ['lesson/les.v1-memory-limits/sesiune', 'Astăzi'], ['practice/fise', 'Antrenament'], ['cards', 'Antrenament'], ['focus', 'Antrenament'], ['journal', 'Progres'], ['progress/evaluari', 'Progres'], ['elocventa/vocabular', 'Elocvență'], ['sources', 'Bibliotecă'], ['saved', 'Bibliotecă'], ['search/memorie', 'Bibliotecă'], ['ceva-inexistent', 'Astăzi']]) {
+    for (const [r, nav] of [['lesson/les.v1-memory-limits', 'Învață'], ['lesson/les.v1-memory-limits/sesiune', 'Astăzi'], ['practice/fise', 'Învață'], ['cards', 'Învață'], ['focus', 'Învață'], ['journal', 'Progres'], ['progress/evaluari', 'Progres'], ['elocventa/vocabular', 'Învață'], ['sources', 'Învață'], ['saved', 'Învață'], ['search/memorie', 'Învață'], ['library', 'Învață'], ['practice', 'Învață'], ['elocventa', 'Învață'], ['invata', 'Învață'], ['echipa', 'Echipa'], ['echipa/import', 'Echipa'], ['ceva-inexistent', 'Astăzi']]) {
       await go(page, r); assert(await current(page, 'mobile-nav') === nav, r + ' evidențiază ' + await current(page, 'mobile-nav'));
     }
     await go(page, 'library'); await go(page, 'library/trk.vol1');
@@ -144,10 +144,10 @@ async function noOverflow(page, where) { const r = await page.evaluate(() => ({ 
     assert(!/Zile consecutive/.test(p), 'serie gamificată afișată');
   });
 
-  await test('desktop (1280 px): bara laterală cu aceleași cinci destinații, fără depășire orizontală', async () => {
+  await test('desktop (1280 px): bara laterală cu aceleași patru destinații, fără depășire orizontală', async () => {
     const d = await browser.newContext({ viewport: { width: 1280, height: 860 } }), dp = await open(d, URL);
     const labels = await dp.locator('#desktop-nav .nav-item').allInnerTexts();
-    assert(labels.length === 5 && labels[0].trim() === 'Astăzi', 'bara laterală: ' + labels);
+    assert(labels.length === 4 && labels[0].trim() === 'Astăzi' && labels[2].trim() === 'Echipa', 'bara laterală: ' + labels);
     assert(await dp.locator('#mobile-nav').evaluate(n => getComputedStyle(n).display) === 'none', 'bara mobilă apare pe desktop');
     for (const r of ['today', 'library', 'practice', 'elocventa', 'progress', 'settings']) { await go(dp, r); await noOverflow(dp, 'desktop ' + r); }
     assert(!dp.errors.length, dp.errors.join('\n')); await d.close();

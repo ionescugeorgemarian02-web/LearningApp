@@ -23,10 +23,10 @@ function entryTitle(A, e) {
 // ---------------------------------------------------------------- Astăzi
 export function todayView(A, root) {
   const { h } = A, E = A.engine(), goal = A.raw().goal;
-  root.append(h.heading('Astăzi', 'Sesiunea de azi', 'Compusă din activitatea ta reală: recapitulări scadente, o lecție nouă, aplicare și elocvență.'));
+  root.append(h.heading('Astăzi', 'Sesiunea de azi', 'Câteva minute de învățare din activitatea ta reală (recapitulări, o lecție nouă, aplicare) și tura ta.'));
   let plan = A.raw().dailyPlan;
   if (!planIsCurrent(plan, E.now, goal)) {
-    const s = composeSession({ state: E.S, index: A.index(), now: E.now, goal, availability: E.avail, cards: A.dueCards(), ctx: E.ctx });
+    const s = composeSession({ state: E.S, index: A.index(), now: E.now, goal, availability: E.avail, cards: A.dueCards(), ctx: E.ctx, focusTrackId: A.focusTrack ? A.focusTrack() : null });
     if (s.empty) { root.append(A.empty('Nu există conținut disponibil', s.notes.join(' '), A.link('Gestionează biblioteca', 'settings'))); return; }
     lastNotes = { createdAt: s.createdAt, notes: s.notes }; plan = storedPlan(s);
     if (A.storeOk()) { root.append(h.card(h.el('p', '', 'Se pregătește sesiunea…'))); A.commit(st => ({ ...st, dailyPlan: plan }), 'plan zilnic').then(() => A.render()); return; }
@@ -50,6 +50,7 @@ export function todayView(A, root) {
   if (!next) root.append(summaryCard(A, P, skipped.length, plan));
   else root.append(nextCard(A, next, plan));
   root.append(head);
+  if (A.teamCard) root.append(A.teamCard());
 
   const list = h.el('details', 'plan-details'); list.append(h.el('summary', '', `Planul de azi (${P.total} activități)`));
   for (const e of P.entries) list.append(h.el('p', 'plan-row' + (e.done ? ' done' : ''), (e.done ? '✓ ' : skips.has(key(e)) && e.available ? '↷ ' : e.available ? '○ ' : '– ') + KIND_LABEL[e.kind] + ': ' + entryTitle(A, e) + ' · ~' + e.minutes + ' min'));
@@ -62,7 +63,7 @@ export function todayView(A, root) {
   // interrupted training series (device preference): one tap to resume
   const open = Object.values(A.prefs('series') ?? {}).filter(s => s && !s.finishedAt && s.pos < (s.itemIds ?? []).length).sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt))[0];
   if (open) root.append(h.box('resume-row', h.el('span', '', `Serie întreruptă: ${open.title} (${open.pos + 1}/${open.itemIds.length})`), A.link('Continuă', 'practice/serie/' + encodeURIComponent(open.key), 'secondary small')));
-  root.append(h.box('quick-links', A.link('Antrenament', 'practice', 'secondary'), A.link('Cronometru de concentrare', 'focus', 'secondary')));
+  root.append(h.box('quick-links', A.link('Învață', 'invata', 'secondary'), A.link('Echipa', 'echipa', 'secondary'), A.link('Antrenament', 'practice', 'secondary')));
 }
 
 function nextCard(A, e, plan) {

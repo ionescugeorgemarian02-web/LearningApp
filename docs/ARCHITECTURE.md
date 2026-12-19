@@ -74,7 +74,7 @@ Fără framework: `app.js` (17 KB) nu justifică React sau Vue. Un framework ar 
 
 ## 6. Livrare și actualizare
 
-- GitHub Pages din `main` (root), după aprobarea manuală a PR-ului de către proprietar.
+- GitHub Pages din `main` (root). Din decembrie 2026, la decizia proprietarului, modificările se fac direct pe `main` (fără PR); orice push pe `main` ajunge pe site.
 - `sw.js` cu versiune incrementată la fiecare schimbare a fișierelor shell. Noua versiune este anunțată în aplicație („Versiune nouă disponibilă — Reîncarcă”) și nu se activează forțat în timpul unei sesiuni.
 - Un pachet public, dacă va exista, este servit din `content/public/` și cache-uit. Pachetele private nu ajung niciodată în cache-ul de rețea, ci doar în IndexedDB.
 
@@ -85,3 +85,11 @@ Fără framework: `app.js` (17 KB) nu justifică React sau Vue. Un framework ar 
 3. **Ambalaj nativ** (TWA pentru Android, Capacitor pentru iOS): magazinele au taxe de cont și cerințe de revizuire. Se decide separat.
 
 Contractul de date are deja câmpul `rights.distribution`, deci separarea comercial/privat nu va necesita migrare.
+
+## 8. Echipa (etapa H, implementat)
+
+- **Module:** `xlsx.js` (citirea .xlsx/CSV pe telefon), `team.js` (logică pură: detecție, normalizare, repartizare, blocaj, acoperire, instruire), `team-store.js` (stocare), `team-ui.js` (ecrane). Toate sunt în `ASSETS` din `sw.js`, deci merg offline.
+- **Date:** bază IndexedDB separată, `learningapp.team.v1` (store `team`: `current`, `previous`, `quarantine`). Nu se amestecă cu progresul sau cu biblioteca și nu intră în backupul învățării, pentru că sunt date despre colegi. Ies de pe telefon doar prin exportul explicit (fișier JSON), iar importul acelui fișier trece prin aceeași validare (`normalizeTeam`).
+- **Forma datelor:** `format: "learningapp.team"`, `version: 1`; posturi (nume, necesar, activ, prioritar; ordinea = prioritatea), oameni (nume, schimb), niveluri 1–4 pe pereche om–post, pontaj pe zile (`w`, `1`, `2`, `3`, `off`, fără motivul absenței), zilele salvate de șeful de schimb (prezenți, repartizare fixată, posturi oprite), setări (ținta de acoperire, semnificația valorilor și a codurilor din fișiere).
+- **Repartizare:** problema de alocare se rezolvă exact cu algoritmul maghiar pe o matrice de costuri (nivelul, sprijinul necesar, polivalența păstrată în rezervă, prioritatea postului, fixările făcute de șeful de schimb). Rezultatul este o propunere; aplicația nu cunoaște regulile legale de timp de lucru și odihnă.
+- **Securitate:** fișierele sunt citite local, cu limite de mărime, rânduri, coloane și celule; textul este curățat de caractere de control și afișat numai prin `textContent`.

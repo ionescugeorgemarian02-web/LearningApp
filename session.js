@@ -39,8 +39,9 @@ function newStartedToday(ctx, now) {
  * @param {number} p.goal   minutes chosen by the learner (15/20/30/45/60)
  * @param {Map}    p.availability  moduleAvailability() result
  * @param {Array}  p.cards  due flash cards [{id, kind, group}]
+ * @param {string} [p.focusTrackId]  volume whose lessons come first (the learner's choice)
  */
-export function composeSession({ state, index, now, goal, availability, cards = [], ctx = buildContext(state, index) }) {
+export function composeSession({ state, index, now, goal, availability, cards = [], ctx = buildContext(state, index), focusTrackId = null }) {
   const notes = [], picked = []; let used = 0;
   const fits = m => used + m <= goal + 1e-9;
   const add = (e, m) => { picked.push({ ...e, minutes: round1(m) }); used += m; };
@@ -63,6 +64,9 @@ export function composeSession({ state, index, now, goal, availability, cards = 
     if (!availability?.get(m.id)?.available) { locked.push(m.title); continue; }
     for (const lid of m.lessonIds ?? []) { const l = index.lessons.get(lid); if (l && l.moduleId === m.id) lessons.push({ lesson: l, module: m }); }
   }
+  // the learner's chosen volume (for example the module about their own workplace) comes first; the rest keeps catalog order
+  const focus = focusTrackId ? index.tracks?.get(focusTrackId) : null;
+  if (focus) { const mods = new Set(focus.moduleIds ?? []); lessons.sort((a, b) => (mods.has(b.module.id) ? 1 : 0) - (mods.has(a.module.id) ? 1 : 0)); }
   const done = new Set(state.completed.map(c => c.id));
   const untouched = item => reviewable(item) && currentAttempts(ctx, item).length === 0;
   let newLeft = Math.max(0, SESSION.newCap - newStartedToday(ctx, now));
