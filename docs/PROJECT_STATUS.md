@@ -6,6 +6,7 @@
 2. **De verificat pe telefon:** importul matricei reale și al pontajului (Echipa → Importă din Excel). Dacă un fișier nu este recunoscut, proprietarul trimite doar rândul de antet, fără nume. Apoi: propunerile pe echipa reală, cardul „Tura mea” de pe Astăzi, alegerea modulului de lucru din Învață.
 3. **Datele echipei** stau în baza locală `learningapp.team.v1`, separată de progres și de bibliotecă. Nu intră în backupul învățării; se salvează explicit într-un fișier (Echipa → Datele echipei). Din pontaj se păstrează doar „lucrează / nu lucrează / schimbul”, nu motivul absenței.
 4. **Următorii pași posibili:** observațiile proprietarului de pe telefonul real; textul repartizării pentru predarea turei; reguli de timp de odihnă configurabile (acum aplicația doar atenționează).
+5. **28.12.2026:** nicio schimbare în aplicație. Antrenamentul personal al proprietarului se face într-o aplicație separată, privată, din afara acestui repository; nimic din ea nu se adaugă aici.
 
 ## Etapa H — unealta zilnică: Echipa, navigare simplificată, modulul de lucru (rezumat)
 
